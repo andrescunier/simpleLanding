@@ -21,6 +21,36 @@ Lighthouse mobile (preview local): **Perf 92 · A11y 100 · BP 100 · SEO 100**.
 
 Herramientas: captura `node C:\cumar\ops\tmp-pw\landing-shot.mjs <url> <tag>` (1440 + 390 con scroll para reveals) · Lighthouse `npx lighthouse … && python C:\cumar\ops\tmp-pw\lh-summary.py` · deploy `bash /mnt/c/cumar/ops/scripts/deploy/redeploy_landing.sh`.
 
+## Estado 2026-09-18 · loop 3 cerrado (10/10 revisiones)
+
+Home en producción: **~4.9k px desk / ~7.1k mob** (antes ~7.8k / ~11.4k). Lighthouse mobile: Perf 80 · A11y 100 · BP 100 · SEO 100 · CLS 0.001.
+
+| # | Hecho |
+|---|---|
+| 3.1 | Home = Hero → Proof → Staff → Showcase → Pillars → FAQ(4) → CTA. Stories+Concepts → `/plataforma`. Circuito solo desktop. Staff 4 cards. Fotos landscape→portrait. Branding PNG comprimidos. |
+| 3.2 | Pilares más bajos, OG regenerado con ●■▲, padding hero. |
+| 3.3 | Labels proof cortos, ActorPage sin glow radial, StaffGovernance compacto. |
+| 3.4 | Revisiones r1–r10 (home/casos/precios/contacto/actor/mobile). Fronts pesados PNG→JPG (~3.5 MB → ~0.6 MB). |
+
+Commits: `2e9bb82` · `aaa124d` · `b9ee869` · (+ fronts).
+
+### Calidad agentes (19/19)
+| Check | Resultado |
+|---|---|
+| JPG propios | 19/19 |
+| MD5 únicos | 19/19 (Sofía ≠ Nidia) |
+| Tamaño | 40–78 KB c/u |
+| Dimensiones | 720×720 o 720×900 portrait |
+| Featured home | andi, mateo, francisco, sofía |
+
+### Deuda loop 4
+- Screenshot SimpleDash real ≥1280px (hoy `preview-dashboard.png` 640×250 se ve blanda).
+- `/plataforma` sigue larga (v8 + stories).
+- Self-host fonts (Syne/Outfit) para Perf >80.
+- Testimonio real cuando exista.
+
+---
+
 ## Estado 2026-09-17 (noche) · loop 2 completo — sitio entero en la paleta nueva
 
 Cada iteración se commiteó y desplegó (`d1f22ba` → `59d171d`). Lighthouse mobile **en producción**: Perf 80 · A11y 100 · BP 100 · SEO 100.
