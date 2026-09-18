@@ -54,7 +54,7 @@ export const en = {
       subtitle: 'Each one has a role, a system it reads from and a clear limit on what it can do alone.',
       cta: 'See full staff',
       hireCta: 'Put {name} to work',
-      featured: ['andi', 'mateo', 'francisco', 'augusto', 'sofia'],
+      featured: ['andi', 'mateo', 'francisco', 'sofia'],
     },
     stories: {
       items: [
@@ -259,16 +259,8 @@ export const en = {
           a: 'Cloud infrastructure, the full agent staff, SimpleDash (the dashboard) and Brainiac. Plus a monthly allowance of AI model usage.',
         },
         {
-          q: 'What if I exceed the token allowance?',
-          a: 'Overage is billed on real consumption, without cutting the service. You track usage on the dashboard; if it grows steadily, we adjust the plan.',
-        },
-        {
           q: 'Who approves sensitive actions?',
           a: 'Someone on your team. Publishing, invoicing, transferring or blocking an account requires your OK. The agent prepares everything with the evidence; you decide.',
-        },
-        {
-          q: 'Which countries does it operate in?',
-          a: 'Argentina and Uruguay today, with one account running both. Taxes and documents follow your company’s country.',
         },
       ],
     },

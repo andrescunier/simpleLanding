@@ -6,14 +6,14 @@ import Footer from './components/Footer'
 import MobileCtaBar from './components/MobileCtaBar'
 import HomeStaffPreview from './components/HomeStaffPreview'
 import HomePillars from './components/HomePillars'
-import HomeStories from './components/HomeStories'
-import HomeConcepts from './components/HomeConcepts'
 import HomeFaq from './components/HomeFaq'
 import HomeClosingCta from './components/HomeClosingCta'
 import HomeProof from './components/HomeProof'
 import HomeShowcase from './components/HomeShowcase'
 
 // Páginas secundarias: code-split (no pesan en el home)
+const HomeStories = lazy(() => import('./components/HomeStories'))
+const HomeConcepts = lazy(() => import('./components/HomeConcepts'))
 const Channels = lazy(() => import('./components/Channels'))
 const IntegrationsCloud = lazy(() => import('./components/IntegrationsCloud'))
 const Problem = lazy(() => import('./components/Problem'))
@@ -90,15 +90,14 @@ function useInAppNavigation() {
 }
 
 function HomePage() {
+  // Home corto: una idea por bloque. Stories/Concepts viven en /plataforma.
   return (
     <>
       <Hero />
       <HomeProof />
-      <HomeShowcase />
       <HomeStaffPreview />
+      <HomeShowcase />
       <HomePillars />
-      <HomeStories />
-      <HomeConcepts />
       <HomeFaq />
       <HomeClosingCta />
     </>
@@ -143,6 +142,8 @@ function PlatformPage({ isEs }) {
       />
       <Dashboard />
       <PlatformReportsAlerts />
+      <HomeStories />
+      <HomeConcepts />
       <Channels compact />
       <IntegrationsCloud />
       <SimpleBotsHub compact />

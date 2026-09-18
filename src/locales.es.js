@@ -55,7 +55,7 @@ export const es = {
       subtitle: 'Cada uno tiene un puesto, un sistema del que lee y un límite claro de lo que puede hacer solo.',
       cta: 'Ver todo el staff',
       hireCta: 'Poné a {name} a trabajar',
-      featured: ['andi', 'mateo', 'francisco', 'augusto', 'sofia'],
+      featured: ['andi', 'mateo', 'francisco', 'sofia'],
     },
     stories: {
       items: [
@@ -260,16 +260,8 @@ export const es = {
           a: 'Infraestructura cloud, el staff completo de agentes, SimpleDash (el tablero) y Brainiac. Más un cupo mensual de uso de los modelos de IA.',
         },
         {
-          q: '¿Qué pasa si me paso del cupo de tokens?',
-          a: 'Se factura el excedente por consumo real, sin cortar el servicio. Vas viendo el uso en el tablero; si crece de forma sostenida, ajustamos el plan.',
-        },
-        {
           q: '¿Quién aprueba lo sensible?',
           a: 'Una persona de tu equipo. Publicar, facturar, transferir o bloquear una cuenta requiere tu OK. El agente prepara todo con la evidencia; vos decidís.',
-        },
-        {
-          q: '¿En qué países opera?',
-          a: 'Hoy Argentina y Uruguay, con una misma cuenta operando ambos. Impuestos y comprobantes según el país de tu empresa.',
         },
       ],
     },

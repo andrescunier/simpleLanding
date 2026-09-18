@@ -50,17 +50,17 @@ export default function HomeFaq() {
   const baseId = useId()
 
   return (
-    <section className="bg-[var(--paper)] py-20 md:py-28 border-b border-black/[0.05]">
-      <div className="mx-auto grid max-w-[1180px] grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
+    <section className="bg-[var(--paper)] py-14 md:py-20 border-b border-black/[0.05]">
+      <div className="mx-auto grid max-w-[1180px] grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14">
         <Reveal className="lg:sticky lg:top-28 lg:self-start">
-          <Eyebrow className="!mb-4">{f.eyebrow}</Eyebrow>
+          <Eyebrow className="!mb-3">{f.eyebrow}</Eyebrow>
           <h2
-            className="m-0 mb-4 text-[clamp(1.85rem,4vw,2.85rem)] font-semibold tracking-[-0.035em] text-[var(--ink)]"
+            className="m-0 mb-3 text-[clamp(1.75rem,3.8vw,2.6rem)] font-semibold tracking-[-0.035em] text-[var(--ink)]"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             {f.title}
           </h2>
-          <p className="m-0 mb-6 text-base leading-relaxed text-[#4b5563] sm:text-lg">{f.body}</p>
+          <p className="m-0 mb-5 text-base leading-relaxed text-[#4b5563] sm:text-lg">{f.body}</p>
           <Button href="/contacto" variant="secondary">{f.cta}</Button>
         </Reveal>
 

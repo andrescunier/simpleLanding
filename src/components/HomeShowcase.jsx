@@ -103,7 +103,7 @@ export default function HomeShowcase() {
   const actor = t.actors.list.find((a) => a.id === copy.actor) || t.actors.list[0]
 
   return (
-    <section className="relative overflow-hidden bg-[var(--paper)] py-20 md:py-28 border-b border-black/[0.05]">
+    <section className="relative overflow-hidden bg-[var(--paper)] py-14 md:py-20 border-b border-black/[0.05]">
       <div
         className="pointer-events-none absolute inset-0 opacity-60"
         aria-hidden="true"

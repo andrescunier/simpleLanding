@@ -1,10 +1,10 @@
 const VARIANTS = {
-  primary: 'text-[#10131a] border border-transparent bg-[var(--voltage)] hover:bg-[var(--voltage-deep)] hover:text-white shadow-[0_10px_26px_rgba(30,201,138,0.28)]',
-  secondary: 'text-[var(--ink)] bg-white border border-[var(--ink)]/12 hover:bg-[var(--ink)]/[0.03] shadow-[0_8px_18px_rgba(16,19,26,0.06)]',
+  primary: 'text-[#10131a] border border-transparent bg-[var(--voltage)] hover:bg-[var(--voltage-deep)] hover:text-white shadow-[0_6px_18px_rgba(30,201,138,0.18)]',
+  secondary: 'text-[var(--ink)] bg-white border border-[var(--ink)]/12 hover:bg-[var(--ink)]/[0.03] shadow-[0_4px_12px_rgba(16,19,26,0.05)]',
   ghost: 'text-text-secondary hover:text-text-primary border border-transparent',
-  dark: 'text-white bg-white/10 border border-white/20 hover:bg-white/16 shadow-[0_8px_20px_rgba(4,10,18,0.25)]',
+  dark: 'text-white bg-white/10 border border-white/20 hover:bg-white/16 shadow-[0_6px_16px_rgba(4,10,18,0.2)]',
   outline: 'text-white/85 bg-transparent border border-white/25 hover:bg-white/[0.1] hover:text-white',
-  pill: 'text-[#10131a] border border-transparent bg-[var(--voltage)] hover:bg-[var(--voltage-deep)] hover:text-white shadow-[0_10px_26px_rgba(30,201,138,0.28)]',
+  pill: 'text-[#10131a] border border-transparent bg-[var(--voltage)] hover:bg-[var(--voltage-deep)] hover:text-white shadow-[0_6px_18px_rgba(30,201,138,0.18)]',
 }
 
 function ArrowIcon({ size = 'md' }) {

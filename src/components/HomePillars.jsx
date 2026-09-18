@@ -57,19 +57,19 @@ export default function HomePillars() {
   const p = t.home.pillars
 
   return (
-    <section className="relative overflow-hidden bg-[var(--paper)] py-20 md:py-28 border-b border-black/[0.05]">
+    <section className="relative overflow-hidden bg-[var(--paper)] py-14 md:py-20 border-b border-black/[0.05]">
       <div className="relative z-[1] max-w-[1180px] mx-auto px-4 sm:px-6">
         <Reveal className="max-w-[60ch]">
-          <Eyebrow className="!mb-4">{p.eyebrow}</Eyebrow>
+          <Eyebrow className="!mb-3">{p.eyebrow}</Eyebrow>
           <h2
-            className="text-[clamp(1.85rem,4vw,2.85rem)] font-semibold tracking-[-0.035em] text-[var(--ink)] m-0"
+            className="text-[clamp(1.75rem,3.8vw,2.6rem)] font-semibold tracking-[-0.035em] text-[var(--ink)] m-0"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             {p.title}
           </h2>
         </Reveal>
 
-        <Reveal stagger={110} className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+        <Reveal stagger={100} className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
           {p.items.map((item) => (
             <article
               key={item.id}

@@ -12,35 +12,35 @@ export default function HomeStaffPreview() {
     .filter(Boolean)
 
   return (
-    <section className="relative overflow-hidden bg-white py-20 md:py-28 border-b border-black/[0.05]">
+    <section className="relative overflow-hidden bg-white py-14 md:py-20 border-b border-black/[0.05]">
       <div className="relative z-[1] max-w-[1180px] mx-auto px-4 sm:px-6 min-w-0">
-        <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-[52ch]">
-            <Eyebrow className="!mb-4">{staff.eyebrow}</Eyebrow>
+        <Reveal className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-[48ch]">
+            <Eyebrow className="!mb-3">{staff.eyebrow}</Eyebrow>
             <h2
-              className="text-[clamp(1.85rem,4vw,2.85rem)] font-semibold tracking-[-0.035em] m-0 mb-3 text-[var(--ink)]"
+              className="text-[clamp(1.75rem,3.8vw,2.6rem)] font-semibold tracking-[-0.035em] m-0 mb-2 text-[var(--ink)]"
               style={{ fontFamily: 'var(--font-display)' }}
             >
               {staff.title}
             </h2>
-            <p className="m-0 text-base sm:text-lg leading-relaxed text-[#5b6370]">{staff.subtitle}</p>
+            <p className="m-0 text-base leading-relaxed text-[#5b6370] sm:text-lg">{staff.subtitle}</p>
           </div>
           <Button href="/staff" variant="secondary" className="shrink-0 self-start md:self-auto">
             {staff.cta}
           </Button>
         </Reveal>
 
-        <div className="-mx-4 px-4 sm:mx-0 sm:px-0 mt-10">
+        <div className="-mx-4 px-4 sm:mx-0 sm:px-0 mt-8">
           <Reveal
-            stagger={80}
-            className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible lg:pb-0"
+            stagger={70}
+            className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:pb-0"
           >
             {featured.map((actor) => (
               <StaffCard
                 key={actor.id}
                 actor={actor}
                 cta={staff.hireCta.replace('{name}', actor.name.split(' · ')[0])}
-                className="w-[72%] xs:w-[58%] sm:w-[42%] md:w-[31%] shrink-0 snap-start lg:w-auto"
+                className="w-[74%] xs:w-[60%] sm:w-[44%] md:w-[34%] shrink-0 snap-start lg:w-auto"
               />
             ))}
           </Reveal>
