@@ -23,14 +23,14 @@ export const es = {
   home: {
     proof: {
       stats: [
-        { value: 'USD 200', label: 'por mes en cloud · staff, tablero y Brainiac incluidos' },
-        { value: '{modules}', label: 'módulos en producción hoy' },
-        { value: '{agents}', label: 'agentes con puesto y límite definidos' },
-        { value: 'AR · UY', label: 'países operando en una sola cuenta' },
+        { value: 'USD 200', label: 'por mes · staff y tablero incluidos' },
+        { value: '{modules}', label: 'módulos en producción' },
+        { value: '{agents}', label: 'agentes con puesto definido' },
+        { value: 'AR · UY', label: 'países en una sola cuenta' },
       ],
       modulesLabel: 'En producción',
       modules: ['SimpleDash', 'Hotel', 'Tienda', 'Marketplace', 'Fintech', 'RMA', 'Campañas', 'Xubio', 'Tango', 'API pública'],
-      note: 'Tokens con cupo mensual; el excedente se factura aparte. Sin logos de clientes hasta que cada uno lo autorice.',
+      note: '',
       testimonial: { enabled: false, quote: '', name: '', role: '' },
     },
     showcase: {

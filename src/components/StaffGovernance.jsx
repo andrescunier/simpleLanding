@@ -7,13 +7,13 @@ export default function StaffGovernance() {
   if (!g) return null
 
   return (
-    <section className="relative overflow-hidden border-b border-black/[0.05] bg-[#f2f3f0] py-20 md:py-28">
+    <section className="relative overflow-hidden border-b border-black/[0.05] bg-[#f2f3f0] py-14 md:py-16">
       <div className="relative z-[1] max-w-[1180px] mx-auto px-4 sm:px-6 min-w-0">
-        <Eyebrow className="!mb-4">{g.eyebrow}</Eyebrow>
-        <h2 className="text-[clamp(1.75rem,3.8vw,2.6rem)] font-semibold tracking-[-0.035em] text-[#10131a] m-0 mb-4 max-w-[22ch]">
+        <Eyebrow className="!mb-3">{g.eyebrow}</Eyebrow>
+        <h2 className="text-[clamp(1.75rem,3.8vw,2.6rem)] font-semibold tracking-[-0.035em] text-[#10131a] m-0 mb-3 max-w-[22ch]">
           {g.title}
         </h2>
-        <p className="m-0 mb-10 max-w-[58ch] text-base sm:text-lg leading-relaxed text-[#5b6577]">
+        <p className="m-0 mb-8 max-w-[58ch] text-base sm:text-lg leading-relaxed text-[#5b6577]">
           {g.para}
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">

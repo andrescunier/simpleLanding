@@ -22,14 +22,14 @@ export const en = {
   home: {
     proof: {
       stats: [
-        { value: 'USD 200', label: 'per month on cloud · staff, dashboard and Brainiac included' },
-        { value: '{modules}', label: 'modules in production today' },
-        { value: '{agents}', label: 'agents with a defined role and limit' },
-        { value: 'AR · UY', label: 'countries running on a single account' },
+        { value: 'USD 200', label: 'per month · staff and dashboard included' },
+        { value: '{modules}', label: 'modules in production' },
+        { value: '{agents}', label: 'agents with a defined role' },
+        { value: 'AR · UY', label: 'countries on one account' },
       ],
       modulesLabel: 'In production',
       modules: ['SimpleDash', 'Hotel', 'Store', 'Marketplace', 'Fintech', 'RMA', 'Campaigns', 'Xubio', 'Tango', 'Public API'],
-      note: 'Tokens come with a monthly allowance; overage is billed separately. No client logos until each one authorizes it.',
+      note: '',
       testimonial: { enabled: false, quote: '', name: '', role: '' },
     },
     showcase: {

@@ -79,8 +79,15 @@ export default function ActorPage({ actor }) {
           }}
         />
         <div
-          className="pointer-events-none absolute -right-20 -top-28 h-[360px] w-[360px] rounded-full"
-          style={{ background: 'radial-gradient(circle, rgba(30,201,138,0.18), transparent 65%)' }}
+          className="pointer-events-none absolute -right-16 top-20 hidden h-48 w-48 rounded-full border border-[var(--voltage)]/20 lg:block"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute right-[12%] bottom-16 hidden h-24 w-24 rotate-6 rounded-[1rem] border border-white/10 lg:block"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute left-[48%] top-24 hidden h-0 w-0 border-x-[28px] border-b-[48px] border-x-transparent border-b-white/[0.06] lg:block"
           aria-hidden="true"
         />
         <div className="relative z-[1] max-w-[1180px] mx-auto px-4 sm:px-6">
