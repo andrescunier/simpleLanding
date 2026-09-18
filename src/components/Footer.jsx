@@ -67,7 +67,7 @@ export default function Footer() {
 
       <div className="relative z-[1] border-t border-white/10">
         <div className="mx-auto flex max-w-[1180px] flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p className="m-0 text-xs text-white/60">Simple Intelligent Innovation Â· {new Date().getFullYear()}</p>
+          <p className="m-0 text-xs text-white/60">Simple Intelligent Innovation · {new Date().getFullYear()}</p>
           <nav aria-label={f.legalNav || 'Legal'} className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <a href="/privacidad" className="text-xs text-white/60 no-underline hover:text-white">{f.privacy}</a>
             <a href="/terminos" className="text-xs text-white/60 no-underline hover:text-white">{f.terms}</a>

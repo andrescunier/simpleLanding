@@ -22,7 +22,7 @@ function WhatsAppThread({ thread, badge }) {
             <span className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
           </div>
           <span className="flex-1 text-center text-[11px] truncate px-3 py-1 rounded-md bg-white/[0.06] text-white/60">
-            WhatsApp Â· {thread.tab}
+            WhatsApp · {thread.tab}
           </span>
         </div>
         <div className="px-4 sm:px-8 py-5 sm:py-8 min-h-[220px] sm:min-h-[300px] flex flex-col justify-end gap-3">
@@ -194,7 +194,7 @@ export default function Fronts() {
                     <p className="text-sm sm:text-[15px] leading-relaxed text-text-secondary m-0 mt-2">{f.dashBody}</p>
                     <div className="mt-4">
                       <Button href={LIVE.dash} variant="secondary">
-                        {f.openLive} â†’
+                        {f.openLive} →
                       </Button>
                     </div>
                   </>
@@ -256,7 +256,7 @@ export default function Fronts() {
         <p className="text-xs sm:text-sm text-text-secondary m-0">
           {f.apiLine}{' '}
           <a href={f.swaggerHref} className="text-blue-600 font-medium no-underline hover:underline">
-            {f.swaggerCta} â†’
+            {f.swaggerCta} →
           </a>
         </p>
       </div>

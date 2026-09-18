@@ -2,7 +2,7 @@ import { useLang } from '../i18n'
 import Reveal from './ui/Reveal'
 import { Avatar } from './Actors'
 
-/* ---------- Mocks HTML (pantallas compuestas en la paleta, sin imÃ¡genes) ---------- */
+/* ---------- Mocks HTML (pantallas compuestas en la paleta, sin imágenes) ---------- */
 
 function Frame({ children, title }) {
   return (
@@ -118,7 +118,7 @@ function HotelMock({ m, actor }) {
 
 const MOCKS = { chat: ChatMock, collections: CollectionsMock, hotel: HotelMock }
 
-/* ---------- SecciÃ³n ---------- */
+/* ---------- Sección ---------- */
 
 export default function HomeStories() {
   const { t } = useLang()

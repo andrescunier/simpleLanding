@@ -57,7 +57,7 @@ export default function SimpleBotsHub({ compact = false }) {
                 className="no-underline group rounded-xl border border-white/10 bg-white/[0.04] p-3 hover:bg-white/[0.08] hover:border-white/20 transition-colors"
               >
                 <Avatar actor={actor} size="md" ring />
-                <p className="mt-2 mb-0.5 text-xs font-semibold text-white truncate">{actor.name.split(' Â· ')[0]}</p>
+                <p className="mt-2 mb-0.5 text-xs font-semibold text-white truncate">{actor.name.split(' · ')[0]}</p>
                 <p className="m-0 text-[10px] text-white/60 truncate">{actor.badge}</p>
               </a>
             ))}

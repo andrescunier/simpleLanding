@@ -4,7 +4,7 @@ import Reveal from './ui/Reveal'
 import { Avatar } from './Actors'
 
 function WhatsAppCard({ actor, copy, ill }) {
-  const name = actor.name.split(' Â· ')[0]
+  const name = actor.name.split(' · ')[0]
   return (
     <div className="card-hover overflow-hidden rounded-[1.4rem] border border-black/[0.08] bg-white shadow-[0_24px_60px_-28px_rgba(16,19,26,0.35)]">
       <div className="flex items-center gap-3 bg-[var(--ink)] px-4 py-3 text-white">

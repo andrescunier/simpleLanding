@@ -56,7 +56,7 @@ svg {
   max-width: 100%;
 }
 
-/* No pisar alturas fijas de Tailwind en Ã­conos/logos */
+/* No pisar alturas fijas de Tailwind en íconos/logos */
 img[class*="h-"],
 img[class*="w-"] {
   max-width: none;
@@ -228,7 +228,7 @@ a {
   transform: translateY(-1px) scale(0.995);
 }
 
-/* Botones: feedback tÃ¡ctil */
+/* Botones: feedback táctil */
 a[class*="rounded-full"]:active,
 button[class*="rounded-full"]:active {
   transform: scale(0.98);
@@ -255,6 +255,23 @@ button[class*="rounded-full"]:active {
   mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
 }
 
+/* Marquee de chips (HomeProof): loop continuo, pausa en hover, estático sin motion */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+  will-change: transform;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+  .marquee-track { animation: none; flex-wrap: wrap; width: auto; }
+  .marquee-track > [aria-hidden="true"] { display: none; }
+}
+
 .feed-in { animation: fadeSlideIn 0.45s ease both; }
 .feed-in-1 { animation-delay: 0.05s; }
 .feed-in-2 { animation-delay: 0.35s; }
@@ -269,7 +286,7 @@ button[class*="rounded-full"]:active {
     radial-gradient(ellipse 50% 35% at 0% 80%, rgba(29, 78, 216, 0.05), transparent 45%);
 }
 
-/* Fondo de circuitos â€” deriva lenta */
+/* Fondo de circuitos — deriva lenta */
 @keyframes flowBgDrift {
   0%, 100% { transform: translate(0, 0) scale(1); }
   33% { transform: translate(-1.5%, 0.8%) scale(1.02); }
@@ -289,7 +306,7 @@ button[class*="rounded-full"]:active {
   animation: flowBgDriftFast 18s ease-in-out infinite;
 }
 
-/* Pulso de energÃ­a en fondos de alta intensidad */
+/* Pulso de energía en fondos de alta intensidad */
 @keyframes flowEnergy {
   0%, 100% {
     opacity: 0.35;
@@ -447,7 +464,7 @@ button[class*="rounded-full"]:active {
   }
 }
 
-/* Paquetes de luz sobre la cuadrÃ­cula: dato que va y vuelve */
+/* Paquetes de luz sobre la cuadrícula: dato que va y vuelve */
 @keyframes gridPacketH {
   0% { transform: translateX(-12vw); opacity: 0; }
   8% { opacity: 1; }

@@ -25,10 +25,6 @@ export default function Hero() {
         style={{ background: 'radial-gradient(circle, rgba(30,201,138,0.22), transparent 65%)' }}
         aria-hidden="true"
       />
-      <div
-        className="pointer-events-none absolute right-[8%] top-[6%] hidden h-24 w-24 rotate-12 rounded-xl border border-white/10 lg:block"
-        aria-hidden="true"
-      />
 
       <div className="relative z-[1] mx-auto max-w-[1180px] min-w-0 px-4 sm:px-6">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10">

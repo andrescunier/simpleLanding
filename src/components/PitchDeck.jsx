@@ -108,7 +108,7 @@ function Circuit() {
         ))}
       </div>
       <p className="mt-6 text-center text-sm text-white/50">
-        Los agentes no terminan en Brainiac: <span className="text-white/80">lo alimentan</span>. Brainiac no termina en sÃ­ mismo:{' '}
+        Los agentes no terminan en Brainiac: <span className="text-white/80">lo alimentan</span>. Brainiac no termina en sí mismo:{' '}
         <span className="text-emerald-200">apunta al objetivo del negocio</span>.
       </p>
     </div>
@@ -116,8 +116,8 @@ function Circuit() {
 }
 
 function FrontsMap() {
-  const left = ['Hotel Â· reserva directa', 'Tienda B2B Â· holding', 'Marketplace Â· AR / UY']
-  const right = ['Fintech Â· prÃ©stamos', 'Retail Â· skate', 'ConstrucciÃ³n Â· UY']
+  const left = ['Hotel · reserva directa', 'Tienda B2B · holding', 'Marketplace · AR / UY']
+  const right = ['Fintech · préstamos', 'Retail · skate', 'Construcción · UY']
   return (
     <div className="mx-auto grid max-w-[820px] grid-cols-1 items-center gap-6 md:grid-cols-[1fr_auto_1fr]">
       <ul className="m-0 grid grid-cols-1 gap-2 p-0 md:gap-3">
@@ -147,7 +147,7 @@ function FrontsMap() {
           </li>
         ))}
         <li className="rounded-xl border border-dashed border-white/20 bg-transparent px-4 py-3 text-sm text-white/60">
-          CampaÃ±a Â· RMA Â· el que el objetivo pida
+          Campaña · RMA · el que el objetivo pida
         </li>
       </ul>
     </div>
@@ -156,7 +156,7 @@ function FrontsMap() {
 
 function SlideCover() {
   return (
-    <Shell dark kicker="Pitch Â· v8">
+    <Shell dark kicker="Pitch · v8">
       <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-blue-200/70">
         IA + data first
       </p>
@@ -170,10 +170,10 @@ function SlideCover() {
         Flujos, tablero y WhatsApp. Un cerebro.
       </p>
       <p className="mt-8 max-w-[640px] text-lg text-white/55">
-        Se enchufa a tu ecosistema, absorbe lo que no suma e integra lo que falta â€” con datos y APIs.
+        Se enchufa a tu ecosistema, absorbe lo que no suma e integra lo que falta — con datos y APIs.
       </p>
       <p className="mt-6 text-sm text-white/60">
-        10 mÃ³dulos en producciÃ³n. Una API pÃºblica en vivo.
+        10 módulos en producción. Una API pública en vivo.
       </p>
     </Shell>
   )
@@ -181,7 +181,7 @@ function SlideCover() {
 
 function SlideProblem() {
   const cards = [
-    { t: 'Responder', d: 'WhatsApp, email, redes: el dÃ­a se va en lo mismo.' },
+    { t: 'Responder', d: 'WhatsApp, email, redes: el día se va en lo mismo.' },
     { t: 'Copiar datos', d: 'CRM, ERP, planillas: cada uno una verdad distinta.' },
     { t: 'Cobrar a mano', d: 'Perseguir pagos en lugar de construir relaciones.' },
     { t: 'Decidir a ojo', d: 'Proveedores y canales se eligen por costumbre.' },
@@ -189,10 +189,10 @@ function SlideProblem() {
   return (
     <Shell dark kicker="El problema">
       <h2 className="max-w-[18ch] text-[clamp(2rem,5vw,3.6rem)] font-semibold leading-[1.05] tracking-[-0.045em]">
-        Tu gente hace el trabajo de las mÃ¡quinas.
+        Tu gente hace el trabajo de las máquinas.
       </h2>
       <p className="mt-5 max-w-[640px] text-base text-white/55">
-        No es un problema de talento. Es de asignaciÃ³n: el trabajo de staff se comiÃ³ el tiempo del trabajo de valor.
+        No es un problema de talento. Es de asignación: el trabajo de staff se comió el tiempo del trabajo de valor.
       </p>
       <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {cards.map((c) => (
@@ -217,18 +217,18 @@ function SlideThesis() {
         <article className="rounded-xl border border-white/10 bg-white/[0.04] p-6">
           <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-white/60">Staff digital</p>
           <p className="m-0 text-lg leading-relaxed text-white/75">
-            Estudiar la tarea, estandarizarla, medirla. Brainiac planifica. Los agentes ejecutan â€” y al ejecutar, alimentan a Brainiac.
+            Estudiar la tarea, estandarizarla, medirla. Brainiac planifica. Los agentes ejecutan — y al ejecutar, alimentan a Brainiac.
           </p>
         </article>
         <article className="rounded-xl border border-white/10 bg-white/[0.04] p-6">
           <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-white/60">Tu gente</p>
           <p className="m-0 text-lg leading-relaxed text-white/75">
-            Cuando la base operativa estÃ¡ cubierta, las personas suben: empatÃ­a, criterio, producto, relaciones, estrategia.
+            Cuando la base operativa está cubierta, las personas suben: empatía, criterio, producto, relaciones, estrategia.
           </p>
         </article>
       </div>
       <p className="mt-8 text-sm text-white/60">
-        Taylor deshumanizÃ³ el trabajo porque lo aplicÃ³ sobre personas. Simple lo humaniza porque lo aplica sobre agentes.
+        Taylor deshumanizó el trabajo porque lo aplicó sobre personas. Simple lo humaniza porque lo aplica sobre agentes.
       </p>
     </Shell>
   )
@@ -236,16 +236,16 @@ function SlideThesis() {
 
 function SlideStaff() {
   const rows = [
-    ['Andi Â· ERP', 'Ops Â· gestiÃ³n'],
+    ['Andi · ERP', 'Ops · gestión'],
     ['Francisco', 'Mystery shopper'],
-    ['NicolÃ¡s', 'Ventas'],
-    ['Mateo', 'HotelerÃ­a'],
-    ['Hermes', 'IngenierÃ­a'],
+    ['Nicolás', 'Ventas'],
+    ['Mateo', 'Hotelería'],
+    ['Hermes', 'Ingeniería'],
     ['Augusto', 'Ops hub'],
-    ['SofÃ­a', 'Contenido'],
-    ['TomÃ¡s', 'AuditorÃ­a'],
+    ['Sofía', 'Contenido'],
+    ['Tomás', 'Auditoría'],
     ['Clara', 'Cumplimiento'],
-    ['MarÃ­a Eugenia', 'Normativa'],
+    ['María Eugenia', 'Normativa'],
   ]
   return (
     <Shell dark kicker="Staff digital">
@@ -253,7 +253,7 @@ function SlideStaff() {
         Puestos. No bots.
       </h2>
       <p className="mt-4 max-w-[620px] text-base text-white/55">
-        Cada agente tiene ficha de puesto: objetivo, herramientas, lÃ­mites e indicadores. Gana autonomÃ­a como cualquier empleado.
+        Cada agente tiene ficha de puesto: objetivo, herramientas, límites e indicadores. Gana autonomía como cualquier empleado.
       </p>
       <div className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-5">
         {rows.map(([name, role]) => (
@@ -271,10 +271,10 @@ function SlideCircuit() {
   return (
     <Shell dark kicker="El circuito">
       <h2 className="text-[clamp(2rem,5vw,3.4rem)] font-semibold tracking-[-0.045em]">
-        APIs â†’ fronts â†’ agentes â†’ Brainiac â†’ objetivo.
+        APIs → fronts → agentes → Brainiac → objetivo.
       </h2>
       <p className="mt-4 max-w-[680px] text-base text-white/55">
-        Simple no es un chatbot con integraciones. Es un circuito cerrado cuyo Ãºnico destino es el objetivo del negocio.
+        Simple no es un chatbot con integraciones. Es un circuito cerrado cuyo único destino es el objetivo del negocio.
       </p>
       <div className="mt-10">
         <Circuit />
@@ -287,10 +287,10 @@ function SlideFronts() {
   return (
     <Shell dark kicker="Un cerebro, N fronts">
       <h2 className="text-[clamp(2rem,5vw,3.4rem)] font-semibold tracking-[-0.045em]">
-        Un ecosistema Ãºnico. Los fronts que el objetivo pida.
+        Un ecosistema único. Los fronts que el objetivo pida.
       </h2>
       <p className="mt-4 max-w-[680px] text-base text-white/55">
-        9 rubros en producciÃ³n. 2 paÃ­ses en un marketplace. 3 caras en un holding. Gracias a las APIs, componÃ©s la operaciÃ³n de <em>tu</em> negocio â€” no un molde â€” sin duplicar el cerebro ni el staff.
+        9 rubros en producción. 2 países en un marketplace. 3 caras en un holding. Gracias a las APIs, componés la operación de <em>tu</em> negocio — no un molde — sin duplicar el cerebro ni el staff.
       </p>
       <div className="mt-10">
         <FrontsMap />
@@ -301,9 +301,9 @@ function SlideFronts() {
 
 function SlideBrainiac() {
   const steps = [
-    { n: '01', t: 'El hecho', d: 'Digital o fÃ­sico: depÃ³sito, habitaciÃ³n, factura, hilo. Si existe, Simple se enchufa.' },
-    { n: '02', t: 'DeterminÃ­stico primero', d: 'Se consulta. No se inventa. Si no hay dato, se dice.' },
-    { n: '03', t: 'IA cuando amerita', d: 'Lenguaje, comparaciÃ³n, criterio. Brainiac decide esa frontera.' },
+    { n: '01', t: 'El hecho', d: 'Digital o físico: depósito, habitación, factura, hilo. Si existe, Simple se enchufa.' },
+    { n: '02', t: 'Determinístico primero', d: 'Se consulta. No se inventa. Si no hay dato, se dice.' },
+    { n: '03', t: 'IA cuando amerita', d: 'Lenguaje, comparación, criterio. Brainiac decide esa frontera.' },
   ]
   return (
     <Shell dark kicker="Brainiac">
@@ -311,7 +311,7 @@ function SlideBrainiac() {
         Brainiac es la IA de Simple.
       </h2>
       <p className="mt-4 max-w-[640px] text-base text-white/55">
-        El cerebro del producto. Come de todos los hechos de la operaciÃ³n. Usa modelos cuando amerita â€” no para calcular un stock.
+        El cerebro del producto. Come de todos los hechos de la operación. Usa modelos cuando amerita — no para calcular un stock.
       </p>
       <div className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-3">
         {steps.map((s) => (
@@ -328,20 +328,20 @@ function SlideBrainiac() {
 
 function SlideHuman() {
   const items = [
-    'Lenguaje natural, no menÃºs',
+    'Lenguaje natural, no menús',
     'El tono de tu marca',
     'Contexto que no se pierde',
-    'Continuidad IA â†” humano',
+    'Continuidad IA ↔ humano',
     'Escalamiento a tiempo',
-    'El estÃ¡ndar del mejor empleado',
+    'El estándar del mejor empleado',
   ]
   return (
-    <Shell dark kicker="ComunicaciÃ³n">
+    <Shell dark kicker="Comunicación">
       <h2 className="text-[clamp(2rem,5vw,3.4rem)] font-semibold tracking-[-0.045em]">
         El mundo es humano.
       </h2>
       <p className="mt-4 max-w-[640px] text-base text-white/55">
-        Hablar con la IA y hablar con un humano es una misma conversaciÃ³n, sin costuras. Toda interfaz pasa una prueba: Â¿la firmarÃ­a el mejor empleado de tu empresa?
+        Hablar con la IA y hablar con un humano es una misma conversación, sin costuras. Toda interfaz pasa una prueba: ¿la firmaría el mejor empleado de tu empresa?
       </p>
       <div className="mt-10 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item) => (
@@ -356,31 +356,31 @@ function SlideHuman() {
 
 function SlideHonest() {
   return (
-    <Shell dark kicker="Honestidad tÃ©cnica">
+    <Shell dark kicker="Honestidad técnica">
       <h2 className="text-[clamp(1.8rem,4.4vw,3rem)] font-semibold tracking-[-0.04em]">
         La IA interpreta y decide.{' '}
-        <span className="text-emerald-300">La automatizaciÃ³n ejecuta.</span>
+        <span className="text-emerald-300">La automatización ejecuta.</span>
       </h2>
       <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
         <article className="rounded-xl border border-blue-400/30 bg-blue-500/10 p-6">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-blue-300">IA â€” Brainiac</p>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-blue-300">IA — Brainiac</p>
           <ul className="m-0 space-y-2 p-0 text-sm leading-relaxed text-white/70">
             <li>Decide si alcanza un hecho o hace falta el modelo</li>
             <li>Compara alternativas con evidencia</li>
-            <li>Decide cuÃ¡ndo escalar a una persona</li>
+            <li>Decide cuándo escalar a una persona</li>
           </ul>
         </article>
         <article className="rounded-xl border border-emerald-400/30 bg-emerald-500/10 p-6">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-emerald-300">AutomatizaciÃ³n</p>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-emerald-300">Automatización</p>
           <ul className="m-0 space-y-2 p-0 text-sm leading-relaxed text-white/70">
-            <li>Consulta depÃ³sito, habitaciÃ³n, factura, obra</li>
+            <li>Consulta depósito, habitación, factura, obra</li>
             <li>Registra, cobra, sincroniza, avisa</li>
             <li>Si el hecho existe, no pasa por el modelo</li>
           </ul>
         </article>
       </div>
       <p className="mt-8 text-sm text-white/60">
-        Te decimos cuÃ¡l es cuÃ¡l. La diferencia define confianza, costo y control.
+        Te decimos cuál es cuál. La diferencia define confianza, costo y control.
       </p>
     </Shell>
   )
@@ -389,12 +389,12 @@ function SlideHonest() {
 function SlideHire() {
   const steps = ['Descubrir', 'Conectar', 'Parametrizar', 'Activar', 'Medir', 'Ascender']
   return (
-    <Shell dark kicker="ImplementaciÃ³n">
+    <Shell dark kicker="Implementación">
       <h2 className="text-[clamp(2rem,5vw,3.4rem)] font-semibold tracking-[-0.045em]">
-        ContratÃ¡s staff, no instalÃ¡s software.
+        Contratás staff, no instalás software.
       </h2>
       <p className="mt-4 max-w-[640px] text-base text-white/55">
-        Onboarding laboral: perÃ­odo de prueba, evaluaciÃ³n de desempeÃ±o, promociÃ³n por mÃ©rito. El go-live es el primer dÃ­a de trabajo.
+        Onboarding laboral: período de prueba, evaluación de desempeño, promoción por mérito. El go-live es el primer día de trabajo.
       </p>
       <div className="mt-10 grid grid-cols-2 gap-2 sm:grid-cols-6">
         {steps.map((s, i) => (
@@ -412,15 +412,15 @@ function SlidePricing() {
   const tiers = [
     { tag: 'Cloud', price: 'USD 200 /mes', d: 'Infraestructura Simple, cupo de tokens, staff y Brainiac incluidos.' },
     { tag: 'On-premise', price: 'A medida', d: 'En tu entorno. Datos y red bajo tu control.' },
-    { tag: 'Grandes cuentas', price: '% por transacciÃ³n', d: 'El costo se alinea al resultado, no a una licencia fija.' },
+    { tag: 'Grandes cuentas', price: '% por transacción', d: 'El costo se alinea al resultado, no a una licencia fija.' },
   ]
   return (
     <Shell dark kicker="Modelo">
       <h2 className="text-[clamp(2rem,5vw,3.4rem)] font-semibold tracking-[-0.045em]">
-        ContratÃ¡s staff, no licencias.
+        Contratás staff, no licencias.
       </h2>
       <p className="mt-4 max-w-[640px] text-base text-white/55">
-        EmpezÃ¡s en cloud. On-prem y porcentaje cuando hay volumen o compliance.
+        Empezás en cloud. On-prem y porcentaje cuando hay volumen o compliance.
       </p>
       <div className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-3">
         {tiers.map((t) => (
@@ -442,7 +442,7 @@ function SlideClose() {
         Tu primer puesto digital, en 30 minutos.
       </h2>
       <p className="mt-6 max-w-[560px] text-lg text-white/55">
-        Contanos quÃ© objetivo querÃ©s cumplir. Te mostramos el circuito sobre tu operaciÃ³n real.
+        Contanos qué objetivo querés cumplir. Te mostramos el circuito sobre tu operación real.
       </p>
       <p className="mt-10 text-sm font-medium text-white/70">simple.cumar.com.ar</p>
       <p className="mt-2 text-sm text-white/35">

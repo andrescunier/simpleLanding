@@ -33,7 +33,7 @@ export default function Augmented() {
             <ul className="space-y-2.5 m-0 p-0 list-none">
               {t.augmented.before.map((item, i) => (
                 <li key={i} className="flex items-start gap-2.5 text-sm text-white/55 leading-relaxed">
-                  <span className="text-white/30 mt-0.5 shrink-0">â€”</span>
+                  <span className="text-white/30 mt-0.5 shrink-0">—</span>
                   {item}
                 </li>
               ))}
@@ -45,7 +45,7 @@ export default function Augmented() {
             <ul className="space-y-2.5 m-0 p-0 list-none">
               {t.augmented.after.map((item, i) => (
                 <li key={i} className="flex items-start gap-2.5 text-sm text-white/70 leading-relaxed">
-                  <span className="text-accent mt-0.5 shrink-0">Â·</span>
+                  <span className="text-accent mt-0.5 shrink-0">·</span>
                   {item}
                 </li>
               ))}

@@ -39,7 +39,7 @@ export default function HomeStaffPreview() {
               <StaffCard
                 key={actor.id}
                 actor={actor}
-                cta={staff.hireCta.replace('{name}', actor.name.split(' Â· ')[0])}
+                cta={staff.hireCta.replace('{name}', actor.name.split(' · ')[0])}
                 className="w-[72%] xs:w-[58%] sm:w-[42%] md:w-[31%] shrink-0 snap-start lg:w-auto"
               />
             ))}

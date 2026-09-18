@@ -3,20 +3,19 @@ import { LangProvider, useLang } from './i18n'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import Footer from './components/Footer'
-import IntegrationsCloud from './components/IntegrationsCloud'
 import MobileCtaBar from './components/MobileCtaBar'
 import HomeStaffPreview from './components/HomeStaffPreview'
 import HomePillars from './components/HomePillars'
 import HomeStories from './components/HomeStories'
 import HomeConcepts from './components/HomeConcepts'
 import HomeFaq from './components/HomeFaq'
-import HomeRubros from './components/HomeRubros'
 import HomeClosingCta from './components/HomeClosingCta'
 import HomeProof from './components/HomeProof'
 import HomeShowcase from './components/HomeShowcase'
-import Channels from './components/Channels'
 
 // Páginas secundarias: code-split (no pesan en el home)
+const Channels = lazy(() => import('./components/Channels'))
+const IntegrationsCloud = lazy(() => import('./components/IntegrationsCloud'))
 const Problem = lazy(() => import('./components/Problem'))
 const Thesis = lazy(() => import('./components/Thesis'))
 const Solution = lazy(() => import('./components/Solution'))
@@ -100,9 +99,6 @@ function HomePage() {
       <HomePillars />
       <HomeStories />
       <HomeConcepts />
-      <Channels />
-      <IntegrationsCloud />
-      <HomeRubros />
       <HomeFaq />
       <HomeClosingCta />
     </>
@@ -148,6 +144,7 @@ function PlatformPage({ isEs }) {
       <Dashboard />
       <PlatformReportsAlerts />
       <Channels compact />
+      <IntegrationsCloud />
       <SimpleBotsHub compact />
       <Solution />
       <Fronts />

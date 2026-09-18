@@ -18,7 +18,7 @@ export default function HomeClosingCta() {
           maskImage: 'radial-gradient(ellipse 60% 70% at 50% 50%, black, transparent)',
         }}
       />
-      {/* GeometrÃ­a: â— â–  â–² grandes, muy tenues */}
+      {/* Geometría: círculo, cuadrado y triángulo grandes, muy tenues */}
       <div className="pointer-events-none absolute -left-16 top-1/2 hidden h-72 w-72 -translate-y-1/2 rounded-full bg-[var(--voltage)]/[0.12] lg:block" aria-hidden="true" />
       <div className="pointer-events-none absolute -right-10 top-10 hidden h-56 w-56 rotate-12 rounded-[2rem] border border-white/10 lg:block" aria-hidden="true" />
       <div

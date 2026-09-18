@@ -20,7 +20,7 @@ export default function Brainiac() {
               <span className="text-blue-300 font-medium">{b.liveTitle}</span>
               {b.liveText}{' '}
               <a href="/contacto" className="text-blue-300 hover:text-blue-200 font-medium">
-                {b.link} â†’
+                {b.link} →
               </a>
             </p>
           </div>

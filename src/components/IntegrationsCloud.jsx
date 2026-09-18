@@ -18,8 +18,8 @@ export default function IntegrationsCloud() {
   const copy = isEs
     ? {
         eyebrow: 'Integraciones',
-        title: 'Conectado a las herramientas que ya usÃ¡s',
-        body: 'Simple no reemplaza tu operaciÃ³n: se conecta encima para que el staff trabaje con datos reales.',
+        title: 'Conectado a las herramientas que ya usás',
+        body: 'Simple no reemplaza tu operación: se conecta encima para que el staff trabaje con datos reales.',
       }
     : {
         eyebrow: 'Integrations',

@@ -2,7 +2,7 @@ import { useLang } from '../i18n'
 import Eyebrow from './ui/Eyebrow'
 import Reveal from './ui/Reveal'
 
-/* Micro-ilustraciones geomÃ©tricas: â— agente Â· â–  API Â· â–² decisiÃ³n humana */
+/* Micro-ilustraciones geométricas: círculo = agente, cuadrado = API, triángulo = decisión humana */
 const ART = {
   agents: (
     <svg viewBox="0 0 160 120" className="h-full w-full" fill="none" aria-hidden="true">
@@ -75,7 +75,7 @@ export default function HomePillars() {
               key={item.id}
               className="card-hover flex flex-col overflow-hidden rounded-[1.4rem] border border-black/[0.06] bg-white shadow-[0_4px_24px_rgba(15,23,42,0.04)]"
             >
-              <div className="relative aspect-[4/3] bg-[var(--ink)] p-6">
+              <div className="relative aspect-[16/9] bg-[var(--ink)] p-5 md:aspect-[4/3] md:p-6">
                 <div
                   className="pointer-events-none absolute inset-0 opacity-40"
                   aria-hidden="true"

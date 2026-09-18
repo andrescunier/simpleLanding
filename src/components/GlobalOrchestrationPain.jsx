@@ -66,7 +66,7 @@ export default function GlobalOrchestrationPain() {
             tone: 'amber',
           },
         ],
-        closing: 'Simple nace para ayudarte a llevar ese negocio: la IA que maneja tu empresa, absorbe fricciÃ³n, conecta sistemas y deja a las personas en trabajo de valor.',
+        closing: 'Simple nace para ayudarte a llevar ese negocio: la IA que maneja tu empresa, absorbe fricción, conecta sistemas y deja a las personas en trabajo de valor.',
         cta: 'Quiero que Simple me ayude a llevar mi negocio',
       }
     : {

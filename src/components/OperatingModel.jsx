@@ -12,7 +12,7 @@ export default function OperatingModel() {
     : ['Standardize repeatable processes', 'Measure time, cost, and error', 'Turn know-how into system logic']
 
   const maslowItems = isEs
-    ? ['Protege foco y energÃ­a del equipo', 'Escala con menos carga operativa', 'Sostiene decisiones humanas de alto valor']
+    ? ['Protege foco y energía del equipo', 'Escala con menos carga operativa', 'Sostiene decisiones humanas de alto valor']
     : ['Protect team focus and energy', 'Scale with less operational load', 'Enable high-value human decisions']
 
   return (
@@ -39,7 +39,7 @@ export default function OperatingModel() {
               {isEs ? 'Taylor' : 'Taylor'}
             </p>
             <h3 className="text-white text-xl tracking-[-0.02em] mb-4 m-0">
-              {isEs ? 'Disciplina operativa para absorber fricciÃ³n' : 'Operational discipline to absorb friction'}
+              {isEs ? 'Disciplina operativa para absorber fricción' : 'Operational discipline to absorb friction'}
             </h3>
             <ul className="m-0 p-0 list-none space-y-2.5">
               {taylorItems.map((item) => (
@@ -56,7 +56,7 @@ export default function OperatingModel() {
               {isEs ? 'Maslow' : 'Maslow'}
             </p>
             <h3 className="text-white text-xl tracking-[-0.02em] mb-4 m-0">
-              {isEs ? 'EnergÃ­a humana en lo que sÃ­ genera valor' : 'Human energy for what truly generates value'}
+              {isEs ? 'Energía humana en lo que sí genera valor' : 'Human energy for what truly generates value'}
             </h3>
             <ul className="m-0 p-0 list-none space-y-2.5">
               {maslowItems.map((item) => (
