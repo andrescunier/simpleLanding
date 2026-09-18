@@ -21,9 +21,26 @@ Lighthouse mobile (preview local): **Perf 92 · A11y 100 · BP 100 · SEO 100**.
 
 Herramientas: captura `node C:\cumar\ops\tmp-pw\landing-shot.mjs <url> <tag>` (1440 + 390 con scroll para reveals) · Lighthouse `npx lighthouse … && python C:\cumar\ops\tmp-pw\lh-summary.py` · deploy `bash /mnt/c/cumar/ops/scripts/deploy/redeploy_landing.sh`.
 
-## Loop 2 (candidatos)
+## Estado 2026-09-17 (noche) · loop 2 completo — sitio entero en la paleta nueva
 
-- Home largo (~9.8k px desktop): medir scroll-depth; si `Channels`/`IntegrationsCloud` no aportan, fusionar o mover a `/plataforma`.
+Cada iteración se commiteó y desplegó (`d1f22ba` → `59d171d`). Lighthouse mobile **en producción**: Perf 80 · A11y 100 · BP 100 · SEO 100.
+
+| # | Hecho | Componente |
+|---|---|---|
+| 2.0 | Repo saneado: `node_modules`/`dist` fuera de git, `.gitignore`, identidad de commit | `.gitignore` |
+| 2.1 | **Mojibake** (`usÃ¡s`, `Â·`) corregido en 14 archivos; rompía también `split(' · ')` → cards decían «Andi · ERP». Home recortada (Canales/Integraciones/Rubros → `/plataforma`), proof compacta con marquee, hero sin figura suelta | `HomeProof.jsx`, `App.jsx`, `Hero.jsx` |
+| 2.2 | Interiores: `PageIntro` oscuro (mismo lenguaje que el hero), remapeo sistemático azul→verde y slate→ink en 33 archivos, `/contacto` oscuro con form blanco, `/staff` con `StaffCard` | `PageIntro.jsx`, `Contact.jsx`, `Actors.jsx` |
+| 2.3 | `ActorPage` y `CasePage` con hero oscuro, antes/después en voltage | `ActorPage.jsx`, `CasePage.jsx` |
+| 2.4 | Pitch con logo nuevo, `PitchBackdrop` ink+voltage (sin navy), Simple Bots / OperatingModel en `--ink` | `PitchBackdrop.jsx`, `PitchDeck.jsx` |
+
+Lección: **no editar fuentes con `Get-Content`/`Set-Content` de PowerShell** (lee ANSI → mojibake). Usar Python con `encoding='utf-8'` o el editor.
+
+Captura por pantallas: `node C:\cumar\ops\tmp-pw\landing-slices.mjs <url> <tag> [desk|mob]` → `%TEMP%\landing-shots\<tag>\`.
+
+## Loop 3 (candidatos)
+
+- `/plataforma` sigue larga (~10.5k px, 12 pantallas): Solution/Fronts/Brainiac/Human son v8; fusionar o mover Brainiac + Human a `/enfoque`.
+- Perf mobile 80 en prod: render-blocking (fonts de Google), bfcache, `Cache-Control` en `index.html`. Self-host de Syne/Outfit.
 - Screenshot real de SimpleDash a 1280px (hoy 640px, se ve blanda) — requiere cuenta demo.
 - OG image desde el hero real (hoy PIL).
 - Testimonio real → `home.proof.testimonial.enabled = true`.
