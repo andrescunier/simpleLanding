@@ -1,13 +1,14 @@
 import { useLang } from '../i18n'
 import { Avatar } from './Actors'
 import Button from './ui/Button'
+import Reveal from './ui/Reveal'
 
 const LANE_PILL = {
-  ops: 'bg-[#f0fbf6] text-[#085c40] border-[#e8f7f0]',
-  sales: 'bg-cyan-50 text-cyan-800 border-cyan-100',
-  content: 'bg-amber-50 text-amber-800 border-amber-100',
-  eng: 'bg-slate-100 text-slate-700 border-slate-200',
-  compliance: 'bg-[#f0fbf6] text-[#06452f] border-[#e8f7f0]',
+  ops: 'bg-[var(--voltage)]',
+  sales: 'bg-[#ffb454]',
+  content: 'bg-[#ff7a9a]',
+  eng: 'bg-[#7dd3fc]',
+  compliance: 'bg-[#c4b5fd]',
 }
 
 function ChatExample({ actor, labels }) {
@@ -66,49 +67,64 @@ export default function ActorPage({ actor }) {
 
   return (
     <div className="bg-white">
-      <section className="relative overflow-hidden bg-[#f7f8f5] pt-24 pb-16 md:pt-32 md:pb-24 border-b border-black/[0.05]">
+      <section className="relative overflow-hidden bg-[var(--ink)] text-white pt-10 pb-16 md:pt-14 md:pb-24">
         <div
-          className="pointer-events-none absolute -top-40 right-[-10%] h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(30,201,138,0.10),transparent_65%)]"
-          aria-hidden
+          className="pointer-events-none absolute inset-0 opacity-[0.5]"
+          aria-hidden="true"
+          style={{
+            backgroundImage:
+              'linear-gradient(rgba(244,245,240,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(244,245,240,0.05) 1px, transparent 1px)',
+            backgroundSize: '56px 56px',
+            maskImage: 'radial-gradient(ellipse 80% 80% at 30% 20%, black, transparent)',
+          }}
+        />
+        <div
+          className="pointer-events-none absolute -right-20 -top-28 h-[360px] w-[360px] rounded-full"
+          style={{ background: 'radial-gradient(circle, rgba(30,201,138,0.18), transparent 65%)' }}
+          aria-hidden="true"
         />
         <div className="relative z-[1] max-w-[1180px] mx-auto px-4 sm:px-6">
-          <nav className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-8 text-sm text-[#6f7680]" aria-label="Breadcrumb">
-            <a href="/" className="hover:text-[#10131a] no-underline">{labels.breadcrumbHome}</a>
+          <nav className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-8 text-sm text-white/50" aria-label="Breadcrumb">
+            <a href="/" className="hover:text-white no-underline">{labels.breadcrumbHome}</a>
             <span aria-hidden="true">/</span>
-            <a href="/staff" className="hover:text-[#10131a] no-underline">{labels.breadcrumbActors}</a>
+            <a href="/staff" className="hover:text-white no-underline">{labels.breadcrumbActors}</a>
             <span aria-hidden="true">/</span>
-            <span className="text-[#10131a]">{page.hi}</span>
+            <span className="text-white">{page.hi}</span>
           </nav>
 
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-12 lg:gap-16 items-center">
-            <div className="flex flex-col sm:flex-row gap-7 sm:gap-8 items-start">
+            <Reveal stagger={80} fade={false} className="flex flex-col sm:flex-row gap-7 sm:gap-8 items-start">
               <div className="shrink-0">
-                <Avatar actor={actor} size="xl" ring ringOffset="light" />
+                <Avatar actor={actor} size="xl" ring ringOffset="dark" />
               </div>
               <div className="min-w-0 flex-1">
-                <span className={`inline-block mb-4 rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] ${pill}`}>
+                <span className="inline-flex items-center gap-2 mb-4 rounded-full border border-white/12 bg-white/[0.06] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-white">
+                  <span className={`inline-block h-1.5 w-1.5 rounded-full ${pill}`} aria-hidden="true" />
                   {actor.badge || page.subtitle}
                 </span>
-                <h1 className="text-[clamp(2.2rem,4.6vw,3.4rem)] font-semibold tracking-[-0.045em] leading-[1.02] text-[#10131a] mb-2 m-0">
+                <h1
+                  className="text-[clamp(2.4rem,5vw,3.8rem)] font-extrabold tracking-[-0.04em] leading-[1] mb-2 m-0"
+                  style={{ fontFamily: 'var(--font-display)' }}
+                >
                   {page.hi}
                 </h1>
-                <p className="text-base font-medium text-[#0a7350] mb-4 m-0">{actor.role}</p>
-                <p className="text-lg text-[#4b5563] leading-[1.6] mb-5 m-0 max-w-[46ch]">{page.heroText}</p>
+                <p className="text-base font-semibold text-[var(--voltage)] mb-4 m-0">{actor.role}</p>
+                <p className="text-lg text-white/70 leading-[1.55] mb-5 m-0 max-w-[46ch]">{page.heroText}</p>
                 <div className="flex flex-wrap gap-1.5 mb-7">
                   {actor.personality.map((trait) => (
-                    <span key={trait} className="rounded-full border border-black/[0.08] bg-white px-3 py-1 text-xs font-semibold text-[#2b3038]">
+                    <span key={trait} className="rounded-full border border-white/12 bg-white/[0.05] px-3 py-1 text-xs font-semibold text-white/85">
                       {trait}
                     </span>
                   ))}
                 </div>
                 <Button href="/contacto" variant="pill" className="w-full sm:w-auto !h-12 !px-7">{labels.cta}</Button>
-                <p className="text-sm text-[#6f7680] m-0 mt-3">{labels.platformNote}</p>
+                <p className="text-sm text-white/50 m-0 mt-3">{labels.platformNote}</p>
               </div>
-            </div>
+            </Reveal>
 
-            <div className="w-full max-w-[420px] mx-auto lg:ml-auto">
+            <Reveal delay={150} fade={false} className="w-full max-w-[420px] mx-auto lg:ml-auto">
               <ChatExample actor={actor} labels={t.actors} />
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -167,7 +183,7 @@ export default function ActorPage({ actor }) {
 
       <section className="bg-[#10131a] py-20 md:py-24 text-white text-center">
         <div className="max-w-[1180px] mx-auto px-4 sm:px-6">
-          <p className="text-[clamp(1.6rem,3.2vw,2.4rem)] font-semibold tracking-[-0.03em] m-0 mb-8 max-w-[26ch] mx-auto leading-[1.15]">{labels.closingNote}</p>
+          <p className="text-[clamp(1.6rem,3.2vw,2.4rem)] font-bold tracking-[-0.035em] m-0 mb-8 max-w-[26ch] mx-auto leading-[1.1]" style={{ fontFamily: 'var(--font-display)' }}>{labels.closingNote}</p>
           <Button href="/contacto" variant="pill" className="mx-auto !h-12 !px-8">{labels.cta}</Button>
         </div>
       </section>

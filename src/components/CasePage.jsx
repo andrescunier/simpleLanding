@@ -1,6 +1,7 @@
 import { useLang } from '../i18n'
 import Button from './ui/Button'
-import DarwinStaffCard from './DarwinStaffCard'
+import Reveal from './ui/Reveal'
+import StaffCard from './StaffCard'
 
 function splitResult(result) {
   if (!result) return null
@@ -30,55 +31,72 @@ export default function CasePage({ story }) {
 
   return (
     <div className="bg-white">
-      <section className="relative overflow-hidden bg-[#f7f8f5] pt-24 pb-14 md:pt-32 md:pb-20 border-b border-black/[0.05]">
+      <section className="relative overflow-hidden bg-[var(--ink)] text-white pt-10 pb-14 md:pt-14 md:pb-20">
         <div
-          className="pointer-events-none absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(30,201,138,0.10),transparent_65%)]"
-          aria-hidden
+          className="pointer-events-none absolute inset-0 opacity-[0.5]"
+          aria-hidden="true"
+          style={{
+            backgroundImage:
+              'linear-gradient(rgba(244,245,240,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(244,245,240,0.05) 1px, transparent 1px)',
+            backgroundSize: '56px 56px',
+            maskImage: 'radial-gradient(ellipse 80% 80% at 30% 20%, black, transparent)',
+          }}
+        />
+        <div
+          className="pointer-events-none absolute -right-20 -top-28 h-[360px] w-[360px] rounded-full"
+          style={{ background: 'radial-gradient(circle, rgba(30,201,138,0.18), transparent 65%)' }}
+          aria-hidden="true"
         />
         <div className="relative z-[1] max-w-[1180px] mx-auto px-4 sm:px-6">
-          <nav className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-8 text-sm text-[#6f7680]" aria-label="Breadcrumb">
-            <a href="/" className="hover:text-[#10131a] no-underline">{labels.breadcrumbHome}</a>
+          <nav className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-8 text-sm text-white/50" aria-label="Breadcrumb">
+            <a href="/" className="hover:text-white no-underline">{labels.breadcrumbHome}</a>
             <span aria-hidden="true">/</span>
-            <a href="/casos" className="hover:text-[#10131a] no-underline">{labels.breadcrumbCases}</a>
+            <a href="/casos" className="hover:text-white no-underline">{labels.breadcrumbCases}</a>
             <span aria-hidden="true">/</span>
-            <span className="text-[#10131a]">{story.sector}</span>
+            <span className="text-white">{story.sector}</span>
           </nav>
 
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-10 lg:gap-16 items-start">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6f7680] m-0 mb-4">{story.sector}</p>
-              <h1 className="text-[clamp(2.1rem,4.6vw,3.4rem)] font-semibold tracking-[-0.045em] text-[#10131a] mb-5 m-0 leading-[1.05]">
+            <Reveal stagger={80} fade={false} className="min-w-0">
+              <p className="m-0 mb-4 inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60">
+                <span className="inline-block h-2 w-2 rounded-full bg-[var(--voltage)]" aria-hidden="true" />
+                {story.sector}
+              </p>
+              <h1
+                className="text-[clamp(2.2rem,4.8vw,3.6rem)] font-extrabold tracking-[-0.04em] mb-5 m-0 leading-[1.02]"
+                style={{ fontFamily: 'var(--font-display)' }}
+              >
                 {story.headline}
               </h1>
               {story.metric && (
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#0a7350]/20 bg-[#e8f7f0] px-3.5 py-1.5 text-xs font-semibold text-[#0a7350] mb-6">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#0a7350]" aria-hidden />
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.06] px-3.5 py-1.5 text-xs font-semibold text-white mb-6">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--voltage)]" aria-hidden />
                   {story.metric}
                 </span>
               )}
-              <p className="text-lg sm:text-xl text-[#4b5563] leading-[1.6] mb-8 max-w-[52ch] m-0">{story.summary}</p>
+              <p className="text-lg sm:text-xl text-white/70 leading-[1.55] mb-8 max-w-[52ch] m-0">{story.summary}</p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <Button href="/contacto" variant="pill" className="w-full sm:w-auto !h-12 !px-7">{labels.cta}</Button>
-                <Button href="/staff" variant="secondary" className="w-full sm:w-auto !h-12 !px-6">
+                <Button href="/staff" variant="outline" className="w-full sm:w-auto !h-12 !px-6">
                   {isEs ? 'Ver el staff' : 'See the staff'}
                 </Button>
               </div>
-            </div>
+            </Reveal>
 
             {ba ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:self-center">
-                <div className="rounded-2xl border border-black/[0.07] bg-white p-6 sm:p-7 shadow-[0_4px_24px_rgba(15,23,42,0.04)]">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6f7680] m-0 mb-3">{isEs ? 'Antes' : 'Before'}</p>
-                  <p className="m-0 text-[1rem] leading-relaxed text-[#5b6577]">{ba.before}</p>
+              <Reveal delay={150} fade={false} className="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:self-center">
+                <div className="rounded-2xl border border-white/10 bg-white/[0.05] p-6 sm:p-7">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/50 m-0 mb-3">{isEs ? 'Antes' : 'Before'}</p>
+                  <p className="m-0 text-[1rem] leading-relaxed text-white/70">{ba.before}</p>
                 </div>
-                <div className="rounded-2xl border border-[#0a7350]/20 bg-[#e8f7f0] p-6 sm:p-7 shadow-[0_12px_32px_rgba(30,201,138,0.10)]">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0a7350] m-0 mb-3">{isEs ? 'Después' : 'After'}</p>
-                  <p className="m-0 text-[1rem] leading-relaxed text-[#10131a] font-medium">{ba.after}</p>
+                <div className="rounded-2xl border border-[var(--voltage)]/40 bg-[var(--voltage)]/[0.12] p-6 sm:p-7">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--voltage)] m-0 mb-3">{isEs ? 'Después' : 'After'}</p>
+                  <p className="m-0 text-[1rem] leading-relaxed text-white font-medium">{ba.after}</p>
                 </div>
-              </div>
+              </Reveal>
             ) : story.result ? (
-              <div className="rounded-2xl border border-[#0a7350]/20 bg-[#e8f7f0] p-6">
-                <p className="m-0 text-[0.95rem] leading-relaxed text-[#10131a] font-medium">{story.result}</p>
+              <div className="rounded-2xl border border-[var(--voltage)]/40 bg-[var(--voltage)]/[0.12] p-6">
+                <p className="m-0 text-[0.95rem] leading-relaxed text-white font-medium">{story.result}</p>
               </div>
             ) : null}
           </div>
@@ -109,7 +127,7 @@ export default function CasePage({ story }) {
               <h2 className="text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.03em] text-[#10131a] m-0 mb-8">{labels.actorsTitle}</h2>
               <div className="grid grid-cols-2 gap-4 max-w-[440px]">
                 {actors.map((a) => (
-                  <DarwinStaffCard key={a.id} actor={a} cta={`${t.actors.compactCta} →`} />
+                  <StaffCard key={a.id} actor={a} cta={t.actors.compactCta} />
                 ))}
               </div>
             </div>
@@ -130,7 +148,7 @@ export default function CasePage({ story }) {
 
       <section className="bg-[#10131a] py-20 md:py-24 text-white text-center">
         <div className="max-w-[1180px] mx-auto px-4 sm:px-6">
-          <p className="text-[clamp(1.6rem,3.2vw,2.4rem)] font-semibold tracking-[-0.03em] m-0 mb-8 max-w-[24ch] mx-auto leading-[1.15]">{labels.closingNote}</p>
+          <p className="text-[clamp(1.6rem,3.2vw,2.4rem)] font-bold tracking-[-0.035em] m-0 mb-8 max-w-[24ch] mx-auto leading-[1.1]" style={{ fontFamily: 'var(--font-display)' }}>{labels.closingNote}</p>
           <Button href="/contacto" variant="pill" className="mx-auto !h-12 !px-8">{labels.cta}</Button>
         </div>
       </section>
