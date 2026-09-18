@@ -1,4 +1,5 @@
 import { useLang } from '../i18n'
+import { LogoMark } from './BrandLogo'
 
 function ProcessingLine({ text }) {
   return (
@@ -17,7 +18,7 @@ export default function AgentFeed({ embedded = false }) {
 
       <div className="flex items-center justify-between px-3 sm:px-4 py-3 border-b border-border-dark gap-2 min-w-0">
         <div className="flex items-center gap-2 min-w-0">
-          <img src="/simple-icon.png" alt="" className="w-6 h-6 object-contain shrink-0" />
+          <LogoMark className="h-6 w-6" dark />
           <span className="text-sm font-semibold text-white/80 truncate">Simple</span>
         </div>
         <span className="text-[10px] sm:text-xs shrink-0 flex items-center gap-1.5">

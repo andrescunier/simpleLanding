@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import BrandLogo from './BrandLogo'
 
 const TOTAL = 12
 
@@ -47,12 +48,7 @@ function Shell({ dark, kicker, children }) {
         }}
       />
       <header className="relative z-[1] flex items-center justify-between px-8 pt-6 md:px-14">
-        <span className="inline-flex items-center gap-2">
-          <img src="/simple-icon.png" alt="" className="h-7 w-7 object-contain" />
-          <span className={`text-sm font-semibold tracking-tight ${dark ? 'text-white' : 'text-[#0F1419]'}`}>
-            Simple
-          </span>
-        </span>
+        <BrandLogo size="sm" dark={dark} />
         {kicker && (
           <span className={`text-[11px] font-semibold uppercase tracking-[0.16em] ${dark ? 'text-white/60' : 'text-[#8B939E]'}`}>
             {kicker}
@@ -530,7 +526,7 @@ export default function PitchDeck() {
           href="/"
           className="pointer-events-auto text-xs text-white/60 transition-colors hover:text-white/80"
         >
-          â† Landing
+          ← Landing
         </a>
         <div className="pointer-events-auto flex items-center gap-3">
           <button

@@ -12,7 +12,7 @@ export default function SimpleBotsHub({ compact = false }) {
     .filter(Boolean)
 
   return (
-    <section id="simple-bots" className={`relative overflow-hidden ${compact ? 'py-12 md:py-16' : 'py-16 md:py-24'} bg-[#09111c] text-white`}>
+    <section id="simple-bots" className={`relative overflow-hidden ${compact ? 'py-12 md:py-16' : 'py-16 md:py-24'} bg-[var(--ink)] text-white`}>
       <PitchBackdrop />
       <div className="relative z-[1] max-w-[1180px] mx-auto px-4 sm:px-6 min-w-0">
         <SectionHeader

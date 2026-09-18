@@ -16,7 +16,7 @@ export default function OperatingModel() {
     : ['Protect team focus and energy', 'Scale with less operational load', 'Enable high-value human decisions']
 
   return (
-    <section className="relative overflow-hidden bg-[#09111c] py-16 md:py-20 border-b border-white/10">
+    <section className="relative overflow-hidden bg-[var(--ink)] py-16 md:py-20 border-b border-white/10">
       <PitchBackdrop />
       <div className="relative z-[1] max-w-[1180px] mx-auto px-4 sm:px-6">
         <div className="max-w-[860px] mb-10">
