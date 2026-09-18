@@ -75,7 +75,7 @@ export default function HomePillars() {
               key={item.id}
               className="card-hover flex flex-col overflow-hidden rounded-[1.4rem] border border-black/[0.06] bg-white shadow-[0_4px_24px_rgba(15,23,42,0.04)]"
             >
-              <div className="relative aspect-[16/9] bg-[var(--ink)] p-5 md:aspect-[4/3] md:p-6">
+              <div className="relative aspect-[2/1] bg-[var(--ink)] p-4 md:aspect-[5/3] md:p-5">
                 <div
                   className="pointer-events-none absolute inset-0 opacity-40"
                   aria-hidden="true"

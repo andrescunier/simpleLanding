@@ -8,7 +8,7 @@ export default function Hero() {
   const h = t.hero
 
   return (
-    <section className="relative overflow-hidden bg-[var(--ink)] text-white pt-14 sm:pt-18 md:pt-20 pb-12 md:pb-20">
+    <section className="relative overflow-hidden bg-[var(--ink)] text-white pt-14 sm:pt-16 md:pt-20 pb-12 md:pb-20">
       {/* Geometría estructural ● ■ ▲ — no glow */}
       <div
         className="pointer-events-none absolute -left-20 top-16 hidden h-64 w-64 rounded-full border border-white/[0.07] lg:block"
