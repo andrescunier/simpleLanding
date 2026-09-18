@@ -17,7 +17,7 @@ export default function Difference() {
         aria-hidden="true"
         style={{
           background:
-            'radial-gradient(ellipse 70% 45% at 15% 20%, rgba(29,78,216,0.06), transparent 55%), radial-gradient(ellipse 50% 40% at 90% 80%, rgba(15,20,25,0.04), transparent 50%)',
+            'radial-gradient(ellipse 70% 45% at 15% 20%, rgba(30,201,138,0.06), transparent 55%), radial-gradient(ellipse 50% 40% at 90% 80%, rgba(15,20,25,0.04), transparent 50%)',
         }}
       />
 

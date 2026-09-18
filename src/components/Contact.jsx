@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useLang } from '../i18n'
 import SectionHeader from './ui/SectionHeader'
 import Button from './ui/Button'
+import Reveal from './ui/Reveal'
 
 export default function Contact() {
   const { t } = useLang()
@@ -29,40 +30,52 @@ export default function Contact() {
     setSuccess(t.contact.success(form.name))
   }
 
-  const inputCls = 'h-12 px-4 w-full rounded-xl border border-black/[0.1] bg-white text-[#0f172a] text-sm placeholder:text-[#94a3b8] focus:outline-none focus:border-[#0f6cbd] focus:ring-4 focus:ring-[#0f6cbd]/10 transition-shadow'
-  const labelCls = 'grid gap-1.5 text-sm font-semibold text-[#334155]'
+  const inputCls = 'h-12 px-4 w-full rounded-xl border border-black/[0.1] bg-white text-[#10131a] text-sm placeholder:text-[#6f7680] focus:outline-none focus:border-[#0a7350] focus:ring-4 focus:ring-[#0a7350]/10 transition-shadow'
+  const labelCls = 'grid gap-1.5 text-sm font-semibold text-[#2b3038]'
 
   return (
-    <section id="contacto" className="relative overflow-hidden bg-[#fafbfd] pt-28 pb-20 md:pt-36 md:pb-28">
+    <section id="contacto" className="relative overflow-hidden bg-[var(--ink)] text-white pt-14 pb-20 md:pt-20 md:pb-28">
       <div
-        className="pointer-events-none absolute -top-40 right-[-10%] h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(15,108,189,0.10),transparent_65%)]"
-        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-[0.5]"
+        aria-hidden="true"
+        style={{
+          backgroundImage:
+            'linear-gradient(rgba(244,245,240,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(244,245,240,0.05) 1px, transparent 1px)',
+          backgroundSize: '56px 56px',
+          maskImage: 'radial-gradient(ellipse 70% 70% at 20% 20%, black, transparent)',
+        }}
+      />
+      <div
+        className="pointer-events-none absolute -left-24 top-1/3 h-[420px] w-[420px] rounded-full"
+        style={{ background: 'radial-gradient(circle, rgba(30,201,138,0.16), transparent 65%)' }}
+        aria-hidden="true"
       />
       <div className="relative z-[1] max-w-[1180px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-[1fr_1.05fr] gap-10 lg:gap-20 items-start min-w-0">
-        <div>
+        <Reveal stagger={80} fade={false} className="min-w-0">
           <SectionHeader
+            dark
             eyebrow={t.contact.eyebrow}
             title={t.contact.h2}
             para={t.contact.para}
             className="mb-8"
           />
-          <ul className="grid gap-3 m-0 p-0 list-none">
+          <ul className="grid gap-2.5 m-0 p-0 list-none">
             {t.contact.trust.map((item) => (
-              <li key={item} className="flex items-start gap-3.5 rounded-2xl border border-black/[0.07] bg-white px-5 py-4 shadow-[0_4px_24px_rgba(15,23,42,0.04)]">
-                <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#eef4ff] text-[#0f6cbd]" aria-hidden="true">
+              <li key={item} className="flex items-start gap-3.5 rounded-2xl border border-white/10 bg-white/[0.05] px-5 py-3.5">
+                <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--voltage)] text-[#10131a]" aria-hidden="true">
                   <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
-                    <path d="M3 7.5l2.5 2.5L11 4.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M3 7.5l2.5 2.5L11 4.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </span>
-                <p className="text-[0.95rem] text-[#0f172a] m-0 leading-snug font-medium">{item}</p>
+                <p className="text-[0.95rem] text-white/85 m-0 leading-snug font-medium">{item}</p>
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
 
-        <div className="rounded-[1.4rem] border border-black/[0.07] bg-white p-6 sm:p-9 shadow-[0_24px_60px_-20px_rgba(15,23,42,0.22)]">
+        <div className="order-first rounded-[1.4rem] border border-white/10 bg-white p-6 text-[var(--ink)] sm:p-9 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.6)] lg:order-none">
           {success ? (
-            <p className="text-base text-[#0f172a] font-medium leading-relaxed m-0">{success}</p>
+            <p className="text-base text-[#10131a] font-medium leading-relaxed m-0">{success}</p>
           ) : (
             <form onSubmit={handleSubmit} className="grid gap-4">
               <label className={labelCls}>
@@ -92,9 +105,9 @@ export default function Contact() {
                 </select>
               </label>
               <Button type="submit" variant="pill" className="w-full mt-1 !h-12">{t.contact.submit}</Button>
-              <p className="text-xs text-[#94a3b8] m-0">
+              <p className="text-xs text-[#6f7680] m-0">
                 {t.contact.smallPrint}{' '}
-                <a href="/privacidad" className="text-[#0f6cbd] hover:underline">
+                <a href="/privacidad" className="text-[#0a7350] hover:underline">
                   {t.footer.privacy}
                 </a>
                 .

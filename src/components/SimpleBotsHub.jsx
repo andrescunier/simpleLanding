@@ -29,7 +29,7 @@ export default function SimpleBotsHub({ compact = false }) {
               <p className="text-sm leading-relaxed text-white/55 m-0 mb-4">{mode.body}</p>
               <ul className="m-0 p-0 list-none space-y-2">
                 {mode.examples.map((ex) => (
-                  <li key={ex} className="text-xs font-mono text-sky-200/90 bg-white/[0.06] rounded-lg px-3 py-2 border border-white/10">
+                  <li key={ex} className="text-xs font-mono text-[#d9f5ea]/90 bg-white/[0.06] rounded-lg px-3 py-2 border border-white/10">
                     {ex}
                   </li>
                 ))}

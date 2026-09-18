@@ -5,28 +5,28 @@ import { FlowDefs, TracePath, FlowElectron, ActiveNodePulse } from './flow/share
 
 const THEMES = {
   light: {
-    trace: 'rgba(29, 78, 216, 0.18)',
-    traceBright: 'rgba(29, 78, 216, 0.4)',
-    traceActive: 'rgba(29, 78, 216, 0.55)',
-    core: '#1D4ED8',
+    trace: 'rgba(30,201,138,0.18)',
+    traceBright: 'rgba(30,201,138,0.4)',
+    traceActive: 'rgba(30,201,138,0.55)',
+    core: '#0a7350',
     textActive: '#0F1419',
-    textHighlight: '#1D4ED8',
+    textHighlight: '#0a7350',
     nodeBg: '#FFFFFF',
     nodeBorder: '#E5E7EB',
-    nodeActiveFill: 'rgba(29,78,216,0.1)',
-    nodeActiveStroke: '#1D4ED8',
+    nodeActiveFill: 'rgba(30,201,138,0.1)',
+    nodeActiveStroke: '#0a7350',
   },
   dark: {
     trace: 'rgba(255, 255, 255, 0.08)',
     traceBright: 'rgba(147, 197, 253, 0.32)',
     traceActive: 'rgba(96, 165, 250, 0.5)',
-    core: '#60A5FA',
+    core: '#1ec98a',
     textActive: '#FFFFFF',
-    textHighlight: '#93C5FD',
+    textHighlight: '#1ec98a',
     nodeBg: '#181B22',
     nodeBorder: 'rgba(255,255,255,0.1)',
     nodeActiveFill: 'rgba(59,130,246,0.14)',
-    nodeActiveStroke: '#60A5FA',
+    nodeActiveStroke: '#1ec98a',
   },
 }
 

@@ -17,16 +17,16 @@ const PADS = [
 
 const THEMES = {
   light: {
-    trace: 'rgba(29, 78, 216, 0.16)',
-    traceBright: 'rgba(29, 78, 216, 0.35)',
-    pad: 'rgba(29, 78, 216, 0.45)',
-    core: '#1D4ED8',
+    trace: 'rgba(30,201,138,0.16)',
+    traceBright: 'rgba(30,201,138,0.35)',
+    pad: 'rgba(30,201,138,0.45)',
+    core: '#0a7350',
   },
   dark: {
     trace: 'rgba(147, 197, 253, 0.1)',
     traceBright: 'rgba(96, 165, 250, 0.3)',
     pad: 'rgba(147, 197, 253, 0.45)',
-    core: '#60A5FA',
+    core: '#1ec98a',
   },
 }
 

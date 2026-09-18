@@ -1,7 +1,7 @@
 // Utilidades SVG compartidas para animaciones de flujo (SMIL) — versión liviana.
 
 export function FlowDefs({ variant = 'light', filterId = 'flow-glow' }) {
-  const glow = variant === 'dark' ? '#60A5FA' : '#1D4ED8'
+  const glow = variant === 'dark' ? '#1ec98a' : '#0a7350'
   const gradId = `${filterId}-grad`
   return (
     <defs>
@@ -51,7 +51,7 @@ export function FlowElectron({ path, dur, delay, theme, size = 1 }) {
   )
 }
 
-export function ActiveNodePulse({ x, y, active, color = '#1D4ED8' }) {
+export function ActiveNodePulse({ x, y, active, color = '#0a7350' }) {
   if (!active) return null
   return (
     <circle cx={x} cy={y} r="10" fill="none" stroke={color} strokeWidth="1.5" opacity="0">

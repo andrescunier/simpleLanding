@@ -4,7 +4,7 @@ const CHANNELS = [
   { id: 'wa', label: 'WhatsApp', angle: -90, color: '#25D366' },
   { id: 'ig', label: 'Instagram', angle: -35, color: '#E1306C' },
   { id: 'ml', label: 'Mercado Libre', angle: 15, color: '#FFE600' },
-  { id: 'mail', label: 'Email', angle: 65, color: '#1D4ED8' },
+  { id: 'mail', label: 'Email', angle: 65, color: '#0a7350' },
   { id: 'web', label: 'Web Chat', angle: 115, color: '#6366F1' },
   { id: 'erp', label: 'ERP / CRM', angle: 165, color: '#8B939E' },
 ]
@@ -31,8 +31,8 @@ export default function ChannelHub({ centerLabel, sublabel }) {
       <svg viewBox="0 0 320 320" className="w-full h-auto" aria-hidden="true">
         <defs>
           <radialGradient id="hub-core-glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#1D4ED8" stopOpacity="0.2" />
-            <stop offset="100%" stopColor="#1D4ED8" stopOpacity="0" />
+            <stop offset="0%" stopColor="#0a7350" stopOpacity="0.2" />
+            <stop offset="100%" stopColor="#0a7350" stopOpacity="0" />
           </radialGradient>
         </defs>
 
@@ -40,7 +40,7 @@ export default function ChannelHub({ centerLabel, sublabel }) {
           const d = hubPath(cx, cy, hubR, orbitR, ch.angle)
           return (
             <g key={ch.id}>
-              <path d={d} fill="none" stroke="rgba(29,78,216,0.15)" strokeWidth="1.5" strokeDasharray="5 5" />
+              <path d={d} fill="none" stroke="rgba(30,201,138,0.15)" strokeWidth="1.5" strokeDasharray="5 5" />
               <circle r="3.5" fill={ch.color} opacity="0.9">
                 <animateMotion dur={`${4 + i * 0.4}s`} begin={`-${i * 0.7}s`} repeatCount="indefinite" path={d} />
               </circle>
@@ -49,7 +49,7 @@ export default function ChannelHub({ centerLabel, sublabel }) {
         })}
 
         <circle cx={cx} cy={cy} r={hubR + 18} fill="url(#hub-core-glow)" />
-        <circle cx={cx} cy={cy} r={hubR} fill="white" stroke="rgba(29,78,216,0.35)" strokeWidth="1.5" />
+        <circle cx={cx} cy={cy} r={hubR} fill="white" stroke="rgba(30,201,138,0.35)" strokeWidth="1.5" />
         <text x={cx} y={cy - 4} textAnchor="middle" fill="#0F1419" fontSize="11" fontWeight="600" fontFamily="Inter,sans-serif">{centerLabel}</text>
         <text x={cx} y={cy + 12} textAnchor="middle" fill="#8B939E" fontSize="8" fontFamily="Inter,sans-serif">{sublabel}</text>
 

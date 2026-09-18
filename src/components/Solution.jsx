@@ -4,7 +4,7 @@ import SectionHeader from './ui/SectionHeader'
 function Arrow() {
   return (
     <span
-      className="hidden lg:flex absolute top-1/2 -right-[22px] z-[2] h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-black/[0.08] bg-white text-[#94a3b8] shadow-[0_2px_8px_rgba(15,23,42,0.06)]"
+      className="hidden lg:flex absolute top-1/2 -right-[22px] z-[2] h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-black/[0.08] bg-white text-[#6f7680] shadow-[0_2px_8px_rgba(15,23,42,0.06)]"
       aria-hidden
     >
       <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
@@ -19,7 +19,7 @@ export default function Solution() {
   const steps = t.solution.steps || t.solution.connectionNodes
 
   return (
-    <section id="circuito" className="relative overflow-hidden bg-[#f6f7fb] py-20 md:py-28 border-b border-black/[0.05]">
+    <section id="circuito" className="relative overflow-hidden bg-[#f2f3f0] py-20 md:py-28 border-b border-black/[0.05]">
       <div className="relative z-[1] max-w-[1180px] mx-auto px-4 sm:px-6 min-w-0">
         <SectionHeader
           center
@@ -39,20 +39,20 @@ export default function Solution() {
                 key={n.title || n.id}
                 className={`relative rounded-2xl border p-6 ${
                   last
-                    ? 'border-amber-200 bg-[#fff8ea]'
+                    ? 'border-amber-200 bg-[#fbf6ea]'
                     : brain
-                      ? 'border-[#0f6cbd]/25 bg-[#eef4ff]'
+                      ? 'border-[#0a7350]/25 bg-[#e8f7f0]'
                       : 'border-black/[0.07] bg-white shadow-[0_4px_24px_rgba(15,23,42,0.04)]'
                 }`}
               >
                 <span
                   className={`inline-flex h-8 w-8 items-center justify-center rounded-full text-[11px] font-semibold tabular-nums ${
-                    last ? 'bg-[#b45309] text-white' : 'bg-[#0f6cbd] text-white'
+                    last ? 'bg-[#b45309] text-white' : 'bg-[#0a7350] text-white'
                   }`}
                 >
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <h3 className="mt-5 mb-1.5 text-[1.05rem] font-semibold text-[#0f172a] m-0 tracking-[-0.01em]">{n.title || n.label}</h3>
+                <h3 className="mt-5 mb-1.5 text-[1.05rem] font-semibold text-[#10131a] m-0 tracking-[-0.01em]">{n.title || n.label}</h3>
                 {n.body && <p className="m-0 text-[0.92rem] leading-relaxed text-[#5b6577]">{n.body}</p>}
                 {!last && <Arrow />}
               </div>

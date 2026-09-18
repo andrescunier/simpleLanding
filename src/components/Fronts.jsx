@@ -26,13 +26,13 @@ function WhatsAppThread({ thread, badge }) {
           </span>
         </div>
         <div className="px-4 sm:px-8 py-5 sm:py-8 min-h-[220px] sm:min-h-[300px] flex flex-col justify-end gap-3">
-          <div className="self-end max-w-[85%] rounded-2xl rounded-br-md bg-[#2563EB] px-4 py-3">
+          <div className="self-end max-w-[85%] rounded-2xl rounded-br-md bg-[#0a7350] px-4 py-3">
             <p className="text-sm leading-relaxed text-white m-0">{thread.ask}</p>
           </div>
           <div className="self-start max-w-[90%] rounded-2xl rounded-bl-md bg-white/[0.08] border border-white/10 px-4 py-3">
             <p className="text-sm leading-relaxed text-white/90 m-0">{thread.answer}</p>
           </div>
-          <p className="text-[11px] text-sky-300/80 m-0 mt-1">{thread.note}</p>
+          <p className="text-[11px] text-[#1ec98a]/80 m-0 mt-1">{thread.note}</p>
         </div>
       </div>
     </PreviewShell>
@@ -86,12 +86,12 @@ export default function Fronts() {
                 onClick={() => setLane(op.id)}
                 className={`text-left rounded-2xl border px-5 py-5 transition-all min-h-[132px] ${
                   on
-                    ? 'border-[#0f6cbd]/40 bg-[#eef4ff] shadow-[0_12px_32px_rgba(15,108,189,0.10)]'
-                    : 'border-black/[0.07] bg-[#fafbfd] hover:bg-white hover:shadow-[0_8px_24px_rgba(15,23,42,0.06)]'
+                    ? 'border-[#0a7350]/40 bg-[#e8f7f0] shadow-[0_12px_32px_rgba(30,201,138,0.10)]'
+                    : 'border-black/[0.07] bg-[#f7f8f5] hover:bg-white hover:shadow-[0_8px_24px_rgba(15,23,42,0.06)]'
                 }`}
               >
                 <p className={`text-[11px] font-semibold uppercase tracking-[0.14em] m-0 mb-1.5 ${
-                  on ? 'text-blue-600' : 'text-text-muted'
+                  on ? 'text-[#0a7350]' : 'text-text-muted'
                 }`}>
                   {op.tag}
                 </p>
@@ -178,19 +178,19 @@ export default function Fronts() {
               <div className="mt-5 sm:mt-6 max-w-[720px]">
                 {lane === 'flows' && (
                   <>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-blue-600 m-0 mb-1">{flow.kind}</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0a7350] m-0 mb-1">{flow.kind}</p>
                     <h3 className="text-xl sm:text-2xl font-semibold text-text-primary m-0 tracking-tight">{flow.title}</h3>
                     {flow.metric && (
-                      <p className="text-sm font-medium text-[#0f6cbd] m-0 mt-2 sm:mt-3">{flow.metric}</p>
+                      <p className="text-sm font-medium text-[#0a7350] m-0 mt-2 sm:mt-3">{flow.metric}</p>
                     )}
                     <p className="text-sm sm:text-[15px] leading-relaxed text-text-secondary m-0 mt-2">{flow.body}</p>
                   </>
                 )}
                 {lane === 'dash' && dash && (
                   <>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-blue-600 m-0 mb-1">{f.dashKind}</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0a7350] m-0 mb-1">{f.dashKind}</p>
                     <h3 className="text-xl sm:text-2xl font-semibold text-text-primary m-0 tracking-tight">{f.dashTitle}</h3>
-                    <p className="text-sm font-medium text-[#0f6cbd] m-0 mt-2 sm:mt-3">{f.dashMetric}</p>
+                    <p className="text-sm font-medium text-[#0a7350] m-0 mt-2 sm:mt-3">{f.dashMetric}</p>
                     <p className="text-sm sm:text-[15px] leading-relaxed text-text-secondary m-0 mt-2">{f.dashBody}</p>
                     <div className="mt-4">
                       <Button href={LIVE.dash} variant="secondary">
@@ -201,9 +201,9 @@ export default function Fronts() {
                 )}
                 {lane === 'whatsapp' && (
                   <>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-blue-600 m-0 mb-1">{f.waKind}</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0a7350] m-0 mb-1">{f.waKind}</p>
                     <h3 className="text-xl sm:text-2xl font-semibold text-text-primary m-0 tracking-tight">{f.waTitle}</h3>
-                    <p className="text-sm font-medium text-[#0f6cbd] m-0 mt-2 sm:mt-3">{f.waMetric}</p>
+                    <p className="text-sm font-medium text-[#0a7350] m-0 mt-2 sm:mt-3">{f.waMetric}</p>
                     <p className="text-sm sm:text-[15px] leading-relaxed text-text-secondary m-0 mt-2">{f.waBody}</p>
                   </>
                 )}
@@ -215,7 +215,7 @@ export default function Fronts() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 mb-10 md:mb-12">
           {f.proof.map((p) => (
             <PitchCard key={p.stat + p.label} className="p-4 sm:p-5">
-              <p className="text-2xl sm:text-3xl font-semibold tracking-tight text-blue-600 m-0 tabular-nums">{p.stat}</p>
+              <p className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#0a7350] m-0 tabular-nums">{p.stat}</p>
               <p className="text-xs sm:text-sm font-semibold text-text-primary m-0 mt-1.5 sm:mt-2">{p.label}</p>
               <p className="hidden sm:block text-xs leading-relaxed text-text-secondary m-0 mt-1.5">{p.detail}</p>
             </PitchCard>
@@ -226,10 +226,10 @@ export default function Fronts() {
           {f.split.map((s, i) => (
             <PitchCard
               key={s.tag}
-              className={`p-5 sm:p-6 ${i === 0 ? 'border-blue-200/80' : 'border-amber-200/80'}`}
+              className={`p-5 sm:p-6 ${i === 0 ? 'border-[#d9f5ea]/80' : 'border-amber-200/80'}`}
             >
               <p className={`text-[11px] font-semibold uppercase tracking-[0.14em] mb-2 m-0 ${
-                i === 0 ? 'text-blue-600' : 'text-amber-700'
+                i === 0 ? 'text-[#0a7350]' : 'text-amber-700'
               }`}>
                 {s.tag}
               </p>
@@ -241,9 +241,9 @@ export default function Fronts() {
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 mb-10">
           {f.channels.map((c, i) => (
-            <PitchCard key={c.tag} className={`p-5 ${i === 2 ? 'border-amber-200/80' : 'border-blue-200/60'}`}>
+            <PitchCard key={c.tag} className={`p-5 ${i === 2 ? 'border-amber-200/80' : 'border-[#d9f5ea]/60'}`}>
               <p className={`text-[11px] font-semibold uppercase tracking-[0.12em] m-0 mb-2 ${
-                i === 2 ? 'text-amber-700' : 'text-blue-600'
+                i === 2 ? 'text-amber-700' : 'text-[#0a7350]'
               }`}>
                 {c.tag}
               </p>
@@ -255,7 +255,7 @@ export default function Fronts() {
 
         <p className="text-xs sm:text-sm text-text-secondary m-0">
           {f.apiLine}{' '}
-          <a href={f.swaggerHref} className="text-blue-600 font-medium no-underline hover:underline">
+          <a href={f.swaggerHref} className="text-[#0a7350] font-medium no-underline hover:underline">
             {f.swaggerCta} →
           </a>
         </p>

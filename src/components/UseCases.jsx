@@ -20,16 +20,16 @@ export default function UseCases() {
               <a
                 key={s.id}
                 href={`/casos/${s.id}`}
-                className="group no-underline flex flex-col rounded-2xl border border-black/[0.07] bg-[#fafbfd] p-7 hover:bg-white hover:border-[#0f6cbd]/30 hover:shadow-[0_14px_36px_rgba(15,108,189,0.10)] hover:-translate-y-0.5 transition-all"
+                className="group no-underline flex flex-col rounded-2xl border border-black/[0.07] bg-[#f7f8f5] p-7 hover:bg-white hover:border-[#0a7350]/30 hover:shadow-[0_14px_36px_rgba(30,201,138,0.10)] hover:-translate-y-0.5 transition-all"
               >
                 <div className="flex items-center justify-between gap-3 mb-5">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#94a3b8]">{s.sector}</span>
-                  <span className="text-[11px] font-semibold tabular-nums text-[#0f6cbd]">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6f7680]">{s.sector}</span>
+                  <span className="text-[11px] font-semibold tabular-nums text-[#0a7350]">{String(i + 1).padStart(2, '0')}</span>
                 </div>
-                <h3 className="text-[1.35rem] font-semibold tracking-[-0.025em] leading-snug text-[#0f172a] m-0 mb-2">
+                <h3 className="text-[1.35rem] font-semibold tracking-[-0.025em] leading-snug text-[#10131a] m-0 mb-2">
                   {s.headline}
                 </h3>
-                {s.metric && <p className="text-sm font-semibold text-[#0f6cbd] m-0 mb-4">{s.metric}</p>}
+                {s.metric && <p className="text-sm font-semibold text-[#0a7350] m-0 mb-4">{s.metric}</p>}
                 {s.result && <p className="text-[0.95rem] leading-relaxed text-[#5b6577] m-0 mb-7">{s.result}</p>}
                 <div className="mt-auto flex items-center justify-between gap-3">
                   <div className="flex -space-x-2">
@@ -39,7 +39,7 @@ export default function UseCases() {
                       </span>
                     ))}
                   </div>
-                  <span className="text-sm font-semibold text-[#0f6cbd]">{t.useCases.viewCase} →</span>
+                  <span className="text-sm font-semibold text-[#0a7350]">{t.useCases.viewCase} →</span>
                 </div>
               </a>
             )

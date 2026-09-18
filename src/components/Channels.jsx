@@ -49,7 +49,7 @@ const ICONS = {
     ),
   },
   store: {
-    bg: 'bg-[#f1f5f9] text-[#334155]',
+    bg: 'bg-[#eceee9] text-[#2b3038]',
     svg: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden>
         <path d="M3 9l1.5-4h15L21 9M3 9h18v3a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0V9z" strokeLinejoin="round" />
@@ -98,7 +98,7 @@ function ChannelNode({ item, style }) {
       <span className={`inline-flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-2xl border border-black/[0.06] bg-white shadow-[0_10px_24px_-12px_rgba(15,23,42,0.35)] ${icon.bg}`}>
         <span className="h-6 w-6 sm:h-7 sm:w-7">{icon.svg}</span>
       </span>
-      <span className="whitespace-nowrap text-[11px] font-semibold text-[#334155]">{item.label}</span>
+      <span className="whitespace-nowrap text-[11px] font-semibold text-[#2b3038]">{item.label}</span>
     </div>
   )
 }
@@ -116,7 +116,7 @@ export default function Channels({ compact = false }) {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-12 lg:gap-16 items-center">
           <div className="order-2 lg:order-1">
             <Eyebrow className="!mb-4">{c.eyebrow}</Eyebrow>
-            <h2 className="text-[clamp(1.85rem,4vw,2.85rem)] font-semibold tracking-[-0.035em] text-[#0f172a] m-0 mb-4 max-w-[18ch]">
+            <h2 className="text-[clamp(1.85rem,4vw,2.85rem)] font-semibold tracking-[-0.035em] text-[#10131a] m-0 mb-4 max-w-[18ch]">
               {c.title}
             </h2>
             <p className="m-0 mb-8 text-base sm:text-lg leading-relaxed text-[#5b6577] max-w-[50ch]">
@@ -125,11 +125,11 @@ export default function Channels({ compact = false }) {
             <ul className="m-0 p-0 list-none space-y-4 mb-9">
               {c.bullets.map((b, i) => (
                 <li key={b.title} className="flex gap-3.5">
-                  <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#eef4ff] text-[#0f6cbd] text-[11px] font-semibold tabular-nums">
+                  <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#e8f7f0] text-[#0a7350] text-[11px] font-semibold tabular-nums">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <div>
-                    <p className="m-0 text-[1rem] font-semibold text-[#0f172a] tracking-[-0.01em]">{b.title}</p>
+                    <p className="m-0 text-[1rem] font-semibold text-[#10131a] tracking-[-0.01em]">{b.title}</p>
                     <p className="m-0 mt-0.5 text-[0.93rem] leading-relaxed text-[#5b6577]">{b.body}</p>
                   </div>
                 </li>
@@ -145,11 +145,11 @@ export default function Channels({ compact = false }) {
           <div className="order-1 lg:order-2 mx-auto w-full max-w-[460px] px-7 sm:px-5">
             <div className="relative aspect-square w-full">
               <div
-                className="pointer-events-none absolute inset-[9%] rounded-full border border-dashed border-[#0f6cbd]/25"
+                className="pointer-events-none absolute inset-[9%] rounded-full border border-dashed border-[#0a7350]/25"
                 aria-hidden
               />
               <div
-                className="pointer-events-none absolute inset-[24%] rounded-full bg-[radial-gradient(circle,rgba(15,108,189,0.12),transparent_70%)]"
+                className="pointer-events-none absolute inset-[24%] rounded-full bg-[radial-gradient(circle,rgba(30,201,138,0.12),transparent_70%)]"
                 aria-hidden
               />
 
@@ -161,7 +161,7 @@ export default function Channels({ compact = false }) {
                     </span>
                   ))}
                 </div>
-                <span className="mt-2.5 rounded-full bg-[#0f172a] px-3 py-1 text-[11px] font-semibold text-white whitespace-nowrap">
+                <span className="mt-2.5 rounded-full bg-[#10131a] px-3 py-1 text-[11px] font-semibold text-white whitespace-nowrap">
                   {c.centerLabel}
                 </span>
               </div>

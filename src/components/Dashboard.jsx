@@ -45,7 +45,7 @@ export default function Dashboard() {
 
         <div className="flex flex-wrap justify-center gap-2 mt-8">
           {t.dashboard.pills.map(f => (
-            <span key={f} className="px-3.5 py-1.5 rounded-full border border-black/[0.08] bg-[#fafbfd] text-[#334155] text-xs font-semibold">
+            <span key={f} className="px-3.5 py-1.5 rounded-full border border-black/[0.08] bg-[#f7f8f5] text-[#2b3038] text-xs font-semibold">
               {f}
             </span>
           ))}

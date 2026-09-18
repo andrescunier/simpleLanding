@@ -33,8 +33,8 @@ function Shell({ dark, kicker, children }) {
         aria-hidden="true"
         style={{
           background: dark
-            ? 'radial-gradient(ellipse 70% 48% at 50% 0%, rgba(37,99,235,0.22), transparent 62%), radial-gradient(ellipse 40% 28% at 88% 70%, rgba(16,185,129,0.08), transparent 68%)'
-            : 'radial-gradient(ellipse 60% 40% at 10% 0%, rgba(29,78,216,0.06), transparent 55%)',
+            ? 'radial-gradient(ellipse 70% 48% at 50% 0%, rgba(30,201,138,0.22), transparent 62%), radial-gradient(ellipse 40% 28% at 88% 70%, rgba(16,185,129,0.08), transparent 68%)'
+            : 'radial-gradient(ellipse 60% 40% at 10% 0%, rgba(30,201,138,0.06), transparent 55%)',
         }}
       />
       <div
@@ -82,7 +82,7 @@ function Circuit() {
             <div
               className={`flex h-16 w-full items-center justify-center rounded-xl border px-2 text-center text-sm font-semibold tracking-tight md:h-20 md:text-base ${
                 n.id === 'brainiac'
-                  ? 'border-blue-400/50 bg-blue-500/15 text-blue-100'
+                  ? 'border-[#1ec98a]/50 bg-[#0f9f6c]/15 text-[#e8f7f0]'
                   : n.id === 'objetivo'
                     ? 'border-emerald-400/40 bg-emerald-500/10 text-emerald-100'
                     : 'border-white/15 bg-white/[0.04] text-white'
@@ -100,7 +100,7 @@ function Circuit() {
         {nodes.map((n, i) => (
           <div key={n.id} className="flex items-center justify-center">
             {i < nodes.length - 1 ? (
-              <span className="h-px w-[70%] bg-gradient-to-r from-white/10 via-blue-400/50 to-white/10" />
+              <span className="h-px w-[70%] bg-gradient-to-r from-white/10 via-[#1ec98a]/50 to-white/10" />
             ) : (
               <span />
             )}
@@ -131,8 +131,8 @@ function FrontsMap() {
         ))}
       </ul>
       <div className="flex flex-col items-center justify-center">
-        <div className="flex h-36 w-36 flex-col items-center justify-center rounded-full border-2 border-blue-400/50 bg-blue-500/10 text-center shadow-[0_0_60px_rgba(37,99,235,0.25)] md:h-44 md:w-44">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-blue-200/70">Un cerebro</span>
+        <div className="flex h-36 w-36 flex-col items-center justify-center rounded-full border-2 border-[#1ec98a]/50 bg-[#0f9f6c]/10 text-center shadow-[0_0_60px_rgba(30,201,138,0.25)] md:h-44 md:w-44">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#d9f5ea]/70">Un cerebro</span>
           <span className="mt-1 text-lg font-semibold text-white">Brainiac</span>
           <span className="mt-1 text-xs text-white/60">+ staff + APIs</span>
         </div>
@@ -157,12 +157,12 @@ function FrontsMap() {
 function SlideCover() {
   return (
     <Shell dark kicker="Pitch · v8">
-      <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-blue-200/70">
+      <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-[#d9f5ea]/70">
         IA + data first
       </p>
       <h1 className="max-w-[18ch] text-[clamp(2.4rem,6.5vw,5.2rem)] font-semibold leading-[0.95] tracking-[-0.06em]">
         La IA del negocio.{' '}
-        <span className="bg-gradient-to-r from-blue-300 via-blue-500 to-emerald-300 bg-clip-text text-transparent">
+        <span className="bg-gradient-to-r from-[#1ec98a] via-[#0f9f6c] to-emerald-300 bg-clip-text text-transparent">
           Se conecta, absorbe e integra.
         </span>
       </h1>
@@ -211,7 +211,7 @@ function SlideThesis() {
     <Shell dark kicker="La tesis">
       <h2 className="max-w-[20ch] text-[clamp(2rem,5vw,3.4rem)] font-semibold leading-[1.05] tracking-[-0.045em]">
         Taylor para los agentes.{' '}
-        <span className="text-blue-300">Maslow para las personas.</span>
+        <span className="text-[#1ec98a]">Maslow para las personas.</span>
       </h2>
       <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
         <article className="rounded-xl border border-white/10 bg-white/[0.04] p-6">
@@ -316,7 +316,7 @@ function SlideBrainiac() {
       <div className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-3">
         {steps.map((s) => (
           <article key={s.n} className="rounded-xl border border-white/10 bg-white/[0.04] p-5">
-            <p className="mb-3 text-xs font-semibold tracking-[0.14em] text-blue-300">{s.n}</p>
+            <p className="mb-3 text-xs font-semibold tracking-[0.14em] text-[#1ec98a]">{s.n}</p>
             <h3 className="mb-2 text-lg font-semibold text-white">{s.t}</h3>
             <p className="m-0 text-sm leading-relaxed text-white/50">{s.d}</p>
           </article>
@@ -362,8 +362,8 @@ function SlideHonest() {
         <span className="text-emerald-300">La automatización ejecuta.</span>
       </h2>
       <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
-        <article className="rounded-xl border border-blue-400/30 bg-blue-500/10 p-6">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-blue-300">IA — Brainiac</p>
+        <article className="rounded-xl border border-[#1ec98a]/30 bg-[#0f9f6c]/10 p-6">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#1ec98a]">IA — Brainiac</p>
           <ul className="m-0 space-y-2 p-0 text-sm leading-relaxed text-white/70">
             <li>Decide si alcanza un hecho o hace falta el modelo</li>
             <li>Compara alternativas con evidencia</li>
@@ -399,7 +399,7 @@ function SlideHire() {
       <div className="mt-10 grid grid-cols-2 gap-2 sm:grid-cols-6">
         {steps.map((s, i) => (
           <article key={s} className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-4 text-center">
-            <p className="m-0 text-xs font-semibold text-blue-300">{String(i + 1).padStart(2, '0')}</p>
+            <p className="m-0 text-xs font-semibold text-[#1ec98a]">{String(i + 1).padStart(2, '0')}</p>
             <p className="m-0 mt-2 text-sm font-medium text-white">{s}</p>
           </article>
         ))}
@@ -425,7 +425,7 @@ function SlidePricing() {
       <div className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-3">
         {tiers.map((t) => (
           <article key={t.tag} className="rounded-xl border border-white/10 bg-white/[0.04] p-6">
-            <p className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-blue-300">{t.tag}</p>
+            <p className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#1ec98a]">{t.tag}</p>
             <p className="mb-3 text-xl font-semibold text-white">{t.price}</p>
             <p className="m-0 text-sm leading-relaxed text-white/50">{t.d}</p>
           </article>

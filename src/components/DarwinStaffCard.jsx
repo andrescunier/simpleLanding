@@ -1,11 +1,11 @@
 import { Avatar } from './Actors'
 
 const LANE_PILL = {
-  ops: 'bg-blue-50 text-blue-700 border-blue-100',
+  ops: 'bg-[#f0fbf6] text-[#085c40] border-[#e8f7f0]',
   sales: 'bg-cyan-50 text-cyan-800 border-cyan-100',
   content: 'bg-amber-50 text-amber-800 border-amber-100',
   eng: 'bg-slate-100 text-slate-700 border-slate-200',
-  compliance: 'bg-sky-50 text-sky-800 border-sky-100',
+  compliance: 'bg-[#f0fbf6] text-[#06452f] border-[#e8f7f0]',
 }
 
 export default function DarwinStaffCard({

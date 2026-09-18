@@ -19,7 +19,7 @@ export default function Agents() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           {t.agents.levels.map((l, i) => (
             <PitchCard key={l.name} className="p-4">
-              <p className="text-[11px] font-semibold tabular-nums text-blue-600 mb-2 m-0">
+              <p className="text-[11px] font-semibold tabular-nums text-[#0a7350] mb-2 m-0">
                 {String(i + 1).padStart(2, '0')}
               </p>
               <h3 className="text-sm font-semibold text-text-primary mb-1.5 m-0">{l.name}</h3>

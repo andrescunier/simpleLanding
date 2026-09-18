@@ -7,7 +7,7 @@ function RegionCard({ title, context, bullets, tone }) {
     ? 'border-emerald-300/28 bg-emerald-400/[0.06]'
     : tone === 'amber'
       ? 'border-amber-300/30 bg-amber-400/[0.06]'
-      : 'border-blue-300/28 bg-blue-400/[0.06]'
+      : 'border-[#1ec98a]/28 bg-[#1ec98a]/[0.06]'
 
   return (
     <article className={`rounded-2xl border p-5 sm:p-6 ${toneClass}`}>

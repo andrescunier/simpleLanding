@@ -7,7 +7,7 @@ export default function PlatformReportsAlerts() {
   const { reports, alerts } = t.platformOps
 
   return (
-    <section className="relative overflow-hidden border-y border-black/[0.05] bg-[#f6f7fb] py-20 md:py-28">
+    <section className="relative overflow-hidden border-y border-black/[0.05] bg-[#f2f3f0] py-20 md:py-28">
       <div className="relative z-[1] max-w-[1180px] mx-auto px-4 sm:px-6 min-w-0">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
           <div>
@@ -52,13 +52,13 @@ export default function PlatformReportsAlerts() {
               {alerts.examples.map((ex) => (
                 <div key={ex.type} className="rounded-2xl border border-black/[0.07] bg-white p-4 shadow-[0_4px_24px_rgba(15,23,42,0.04)]">
                   <div className="flex flex-wrap items-center gap-2 mb-2.5">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fff4e0] px-2.5 py-1 text-[11px] font-semibold text-[#b45309]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f8efdc] px-2.5 py-1 text-[11px] font-semibold text-[#b45309]">
                       <span className="h-1.5 w-1.5 rounded-full bg-[#b45309]" aria-hidden />
                       {ex.type}
                     </span>
                     <span className="text-[11px] font-medium text-text-muted">{ex.channel}</span>
                   </div>
-                  <pre className="m-0 text-[12px] leading-relaxed whitespace-pre-wrap font-sans text-[#334155] bg-[#f6f7fb] rounded-xl p-3.5 border border-black/[0.05]">
+                  <pre className="m-0 text-[12px] leading-relaxed whitespace-pre-wrap font-sans text-[#2b3038] bg-[#f2f3f0] rounded-xl p-3.5 border border-black/[0.05]">
                     {ex.message}
                   </pre>
                 </div>

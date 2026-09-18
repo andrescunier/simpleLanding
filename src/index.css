@@ -73,10 +73,10 @@ a {
 }
 
 .section-title {
-  font-size: clamp(1.85rem, 4vw, 2.85rem);
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 1.08;
+  font-size: clamp(1.9rem, 4vw, 2.9rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
 }
 
 .section-para {
@@ -281,9 +281,9 @@ button[class*="rounded-full"]:active {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(29, 78, 216, 0.07), transparent 55%),
-    radial-gradient(ellipse 60% 40% at 100% 50%, rgba(29, 78, 216, 0.04), transparent 50%),
-    radial-gradient(ellipse 50% 35% at 0% 80%, rgba(29, 78, 216, 0.05), transparent 45%);
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(30,201,138,0.07), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 100% 50%, rgba(30,201,138,0.04), transparent 50%),
+    radial-gradient(ellipse 50% 35% at 0% 80%, rgba(30,201,138,0.05), transparent 45%);
 }
 
 /* Fondo de circuitos — deriva lenta */
@@ -311,14 +311,14 @@ button[class*="rounded-full"]:active {
   0%, 100% {
     opacity: 0.35;
     background:
-      radial-gradient(ellipse 45% 35% at 20% 30%, rgba(29, 78, 216, 0.12), transparent 55%),
-      radial-gradient(ellipse 40% 30% at 80% 70%, rgba(29, 78, 216, 0.1), transparent 50%);
+      radial-gradient(ellipse 45% 35% at 20% 30%, rgba(30,201,138,0.12), transparent 55%),
+      radial-gradient(ellipse 40% 30% at 80% 70%, rgba(30,201,138,0.1), transparent 50%);
   }
   50% {
     opacity: 0.7;
     background:
-      radial-gradient(ellipse 50% 40% at 25% 35%, rgba(29, 78, 216, 0.18), transparent 55%),
-      radial-gradient(ellipse 45% 35% at 75% 65%, rgba(29, 78, 216, 0.15), transparent 50%);
+      radial-gradient(ellipse 50% 40% at 25% 35%, rgba(30,201,138,0.18), transparent 55%),
+      radial-gradient(ellipse 45% 35% at 75% 65%, rgba(30,201,138,0.15), transparent 50%);
   }
 }
 
@@ -355,7 +355,7 @@ button[class*="rounded-full"]:active {
 }
 
 .flow-scanline {
-  background: linear-gradient(180deg, transparent, rgba(29, 78, 216, 0.1), transparent);
+  background: linear-gradient(180deg, transparent, rgba(30,201,138,0.1), transparent);
   animation: flowScan 8s ease-in-out infinite;
   pointer-events: none;
 }
@@ -370,16 +370,16 @@ button[class*="rounded-full"]:active {
 }
 
 .flow-progress-glow {
-  box-shadow: 0 0 12px rgba(29, 78, 216, 0.45);
+  box-shadow: 0 0 12px rgba(30,201,138,0.45);
 }
 
 .flow-card-active {
-  box-shadow: 0 0 0 1px rgba(29, 78, 216, 0.12), 0 8px 32px rgba(29, 78, 216, 0.08);
+  box-shadow: 0 0 0 1px rgba(30,201,138,0.12), 0 8px 32px rgba(30,201,138,0.08);
 }
 
 @keyframes flowStepPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(29, 78, 216, 0.35); }
-  50% { box-shadow: 0 0 0 6px rgba(29, 78, 216, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(30,201,138,0.35); }
+  50% { box-shadow: 0 0 0 6px rgba(30,201,138,0); }
 }
 
 .flow-step-badge {
@@ -396,8 +396,8 @@ button[class*="rounded-full"]:active {
 }
 
 @keyframes flowActorGlow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(29, 78, 216, 0.4); }
-  50% { box-shadow: 0 0 0 8px rgba(29, 78, 216, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(30,201,138,0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(30,201,138,0); }
 }
 
 .flow-actor-glow {
@@ -405,12 +405,12 @@ button[class*="rounded-full"]:active {
 }
 
 .flow-diagram {
-  filter: drop-shadow(0 0 2px rgba(29, 78, 216, 0.2));
+  filter: drop-shadow(0 0 2px rgba(30,201,138,0.2));
 }
 
 @keyframes flowDotPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(29, 78, 216, 0.5); transform: scale(1); }
-  50% { box-shadow: 0 0 0 4px rgba(29, 78, 216, 0); transform: scale(1.15); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(30,201,138,0.5); transform: scale(1); }
+  50% { box-shadow: 0 0 0 4px rgba(30,201,138,0); transform: scale(1.15); }
 }
 
 .flow-dot-active {
@@ -436,8 +436,8 @@ button[class*="rounded-full"]:active {
 }
 
 @keyframes flowLadderActive {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(29, 78, 216, 0.25); }
-  50% { box-shadow: 0 0 0 1px rgba(29, 78, 216, 0.15), 0 4px 20px rgba(29, 78, 216, 0.12); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(30,201,138,0.25); }
+  50% { box-shadow: 0 0 0 1px rgba(30,201,138,0.15), 0 4px 20px rgba(30,201,138,0.12); }
 }
 
 .flow-ladder-active {
@@ -526,12 +526,12 @@ button[class*="rounded-full"]:active {
 }
 
 .grid-packet-blue {
-  background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.15), #60A5FA, #93C5FD, transparent);
-  box-shadow: 0 0 8px 1px rgba(37, 99, 235, 0.22);
+  background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.15), #1ec98a, #1ec98a, transparent);
+  box-shadow: 0 0 8px 1px rgba(30,201,138,0.22);
 }
 
 .grid-packet-v.grid-packet-blue {
-  background: linear-gradient(180deg, transparent, rgba(96, 165, 250, 0.15), #60A5FA, #93C5FD, transparent);
+  background: linear-gradient(180deg, transparent, rgba(96, 165, 250, 0.15), #1ec98a, #1ec98a, transparent);
 }
 
 .grid-packet-emerald {
@@ -544,12 +544,12 @@ button[class*="rounded-full"]:active {
 }
 
 .grid-packet-light.grid-packet-blue {
-  background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.08), #2563EB, transparent);
-  box-shadow: 0 0 8px 1px rgba(37, 99, 235, 0.22);
+  background: linear-gradient(90deg, transparent, rgba(30,201,138,0.08), #0a7350, transparent);
+  box-shadow: 0 0 8px 1px rgba(30,201,138,0.22);
 }
 
 .grid-packet-light.grid-packet-v.grid-packet-blue {
-  background: linear-gradient(180deg, transparent, rgba(37, 99, 235, 0.08), #2563EB, transparent);
+  background: linear-gradient(180deg, transparent, rgba(30,201,138,0.08), #0a7350, transparent);
 }
 
 .grid-packet-light.grid-packet-emerald {

@@ -17,7 +17,7 @@ export default function Problem() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-10 lg:gap-16 items-start">
           <div className="lg:sticky lg:top-28">
             <SectionHeader eyebrow={t.problem.eyebrow} title={t.problem.h2} para={t.problem.para} className="!mb-8" />
-            <blockquote className="relative m-0 rounded-2xl border border-amber-200 bg-[#fff8ea] p-6 pt-8 text-[1.05rem] leading-[1.65] text-[#0f172a] font-medium">
+            <blockquote className="relative m-0 rounded-2xl border border-amber-200 bg-[#fbf6ea] p-6 pt-8 text-[1.05rem] leading-[1.65] text-[#10131a] font-medium">
               <span className="absolute left-5 top-2 font-display text-5xl leading-none text-[#b45309]/40 select-none" aria-hidden>“</span>
               {t.problem.quote}
             </blockquote>
@@ -25,11 +25,11 @@ export default function Problem() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {t.problem.cards.map((p, i) => (
-              <div key={p.title} className="rounded-2xl border border-black/[0.07] bg-[#fafbfd] p-6 hover:bg-white hover:shadow-[0_12px_32px_rgba(15,23,42,0.06)] transition-all">
-                <span className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white border border-black/[0.06] text-[#0f6cbd]">
+              <div key={p.title} className="rounded-2xl border border-black/[0.07] bg-[#f7f8f5] p-6 hover:bg-white hover:shadow-[0_12px_32px_rgba(15,23,42,0.06)] transition-all">
+                <span className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white border border-black/[0.06] text-[#0a7350]">
                   <span className="h-5 w-5">{ICONS[i % ICONS.length]}</span>
                 </span>
-                <h3 className="text-[1.05rem] font-semibold text-[#0f172a] mb-1.5 m-0 tracking-[-0.01em]">{p.title}</h3>
+                <h3 className="text-[1.05rem] font-semibold text-[#10131a] mb-1.5 m-0 tracking-[-0.01em]">{p.title}</h3>
                 <p className="text-[0.93rem] leading-relaxed text-[#5b6577] m-0">{p.body}</p>
               </div>
             ))}

@@ -54,7 +54,7 @@ export default function HeroPreview() {
 
         <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3 mb-4">
           <div className="rounded-xl border border-accent/25 bg-accent/[0.08] p-3.5">
-            <p className="text-[10px] uppercase tracking-[0.13em] text-blue-200/70 mb-2 m-0">{d.analysisLabel}</p>
+            <p className="text-[10px] uppercase tracking-[0.13em] text-[#d9f5ea]/70 mb-2 m-0">{d.analysisLabel}</p>
             <ul className="space-y-1.5 m-0 p-0 list-none">
               {d.analysis.map(item => (
                 <li key={item} className="text-[11px] text-white/60 leading-snug flex gap-2">

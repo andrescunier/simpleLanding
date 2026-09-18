@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { useLang } from '../i18n'
-import DarwinStaffCard from './DarwinStaffCard'
+import StaffCard from './StaffCard'
 
 const LANE_AVATAR = {
-  ops: ['#2563eb', '#0b1220'],
+  ops: ['#0a7350', '#0b1220'],
   sales: ['#0e7490', '#0b1220'],
   content: ['#b45309', '#0b1220'],
-  eng: ['#475569', '#0b1220'],
-  compliance: ['#1e40af', '#0b1220'],
+  eng: ['#4b5563', '#0b1220'],
+  compliance: ['#0a7350', '#0b1220'],
 }
 
 const LANE_RING = {
@@ -15,7 +15,7 @@ const LANE_RING = {
   sales: 'ring-cyan-600/45',
   content: 'ring-amber-600/45',
   eng: 'ring-slate-400/40',
-  compliance: 'ring-sky-600/45',
+  compliance: 'ring-[#0a7350]/45',
 }
 
 export function Avatar({ actor, size = 'md', ring = false, ringOffset = 'dark' }) {
@@ -77,13 +77,13 @@ export default function Actors() {
   const lanes = LANE_ORDER.filter((lane) => actors.some((a) => a.lane === lane))
 
   return (
-    <section id="agentes" className="relative overflow-hidden py-20 md:py-28 bg-[#f6f7fb] border-b border-black/[0.05]">
+    <section id="agentes" className="relative overflow-hidden py-20 md:py-28 bg-[var(--paper)] border-b border-black/[0.05]">
       <div className="relative z-[1] max-w-[1180px] mx-auto px-4 sm:px-6 min-w-0">
         <div className="max-w-[760px] mb-12">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#94a3b8] m-0 mb-4">{t.actors.eyebrow}</p>
-          <h2 className="text-[clamp(1.85rem,4vw,2.85rem)] font-semibold tracking-[-0.035em] text-[#0f172a] m-0 mb-4">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6f7680] m-0 mb-4">{t.actors.eyebrow}</p>
+          <h2 className="section-title text-[#10131a] m-0 mb-4">
             {t.actors.h2Before}
-            <span className="text-[#0f6cbd]">{t.actors.h2Highlight}</span>
+            <span className="text-[#0a7350]">{t.actors.h2Highlight}</span>
             {t.actors.h2After}
           </h2>
           <p className="m-0 text-base sm:text-lg leading-relaxed text-[#5b6577] max-w-[60ch]">{t.actors.para}</p>
@@ -93,14 +93,14 @@ export default function Actors() {
           {lanes.map((lane) => (
             <div key={lane}>
               <div className="flex items-center gap-3 mb-5">
-                <h3 className="m-0 text-sm font-semibold uppercase tracking-[0.12em] text-[#0f172a]">
+                <h3 className="m-0 text-sm font-semibold uppercase tracking-[0.12em] text-[#10131a]">
                   {t.actors.lanes[lane]}
                 </h3>
                 <span className="h-px flex-1 bg-black/[0.08]" aria-hidden />
               </div>
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
                 {actors.filter((a) => a.lane === lane).map((a) => (
-                  <DarwinStaffCard key={a.id} actor={a} cta={t.actors.compactCta + ' →'} />
+                  <StaffCard key={a.id} actor={a} cta={t.actors.compactCta} />
                 ))}
               </div>
             </div>
@@ -109,17 +109,17 @@ export default function Actors() {
 
         <div className="mt-12 rounded-2xl border border-black/[0.06] bg-white p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center gap-5 shadow-[0_4px_24px_rgba(15,23,42,0.04)]">
           <div className="flex-1">
-            <h3 className="text-lg font-semibold text-[#0f172a] m-0 mb-1.5 tracking-tight">{t.actors.hubTitle}</h3>
+            <h3 className="text-lg font-semibold text-[#10131a] m-0 mb-1.5 tracking-tight">{t.actors.hubTitle}</h3>
             <p className="text-[0.95rem] text-[#5b6577] leading-relaxed m-0">{t.actors.hubPara}</p>
           </div>
           <a
             href="/contacto"
-            className="no-underline inline-flex h-11 items-center justify-center rounded-full bg-[#0f6cbd] px-6 text-sm font-semibold text-white hover:bg-[#115ea3] transition-colors shrink-0"
+            className="no-underline inline-flex h-11 items-center justify-center rounded-full bg-[#0a7350] px-6 text-sm font-semibold text-white hover:bg-[#085c40] transition-colors shrink-0"
           >
             {t.actors.platformCta} →
           </a>
         </div>
-        <p className="mt-4 text-xs text-[#94a3b8] m-0">{t.actors.platformNote}</p>
+        <p className="mt-4 text-xs text-[#6f7680] m-0">{t.actors.platformNote}</p>
       </div>
     </section>
   )

@@ -35,7 +35,7 @@ export default function OperatingModel() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-5">
           <PitchCard dark className="rounded-2xl p-6 sm:p-7">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-blue-300 m-0 mb-2">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1ec98a] m-0 mb-2">
               {isEs ? 'Taylor' : 'Taylor'}
             </p>
             <h3 className="text-white text-xl tracking-[-0.02em] mb-4 m-0">
@@ -44,7 +44,7 @@ export default function OperatingModel() {
             <ul className="m-0 p-0 list-none space-y-2.5">
               {taylorItems.map((item) => (
                 <li key={item} className="text-sm text-white/70 leading-relaxed flex items-start gap-2.5">
-                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-300 shrink-0" aria-hidden="true" />
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#1ec98a] shrink-0" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
