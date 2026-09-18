@@ -1,0 +1,7 @@
+node_modules
+.git
+services
+_tmp_*
+documentacion/n8n_backups
+**/.venv
+**/__pycache__

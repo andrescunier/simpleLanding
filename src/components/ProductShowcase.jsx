@@ -39,7 +39,7 @@ export default function ProductShowcase() {
         </motion.div>
 
         <div className="text-center mt-10 sm:mt-12">
-          <Button href="#contacto" variant="pill">{s.cta}</Button>
+          <Button href="/contacto" variant="pill">{s.cta}</Button>
         </div>
       </div>
     </section>

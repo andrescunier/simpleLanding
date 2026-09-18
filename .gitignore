@@ -1,0 +1,30 @@
+# deps / build
+node_modules/
+dist/
+.vite/
+
+# scratch / auditorías locales (screenshots, scripts temporales)
+_tmp_*
+_*.png
+_*/
+_*.py
+*.local
+
+# QA / backups pesados o sensibles
+documentacion/n8n_backups/
+documentacion/campana_qa/
+documentacion/*.pdf
+documentacion/*.docx
+documentacion/*_qr.png
+documentacion/*_qr.txt
+documentacion/*_qr_fresh.png
+*_qr.png
+qr_*.png
+form_dc_check.png
+check-*.png
+francisco-section.png
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log

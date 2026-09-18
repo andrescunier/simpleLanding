@@ -1,72 +1,69 @@
-import { motion } from 'framer-motion'
 import { useLang } from '../i18n'
 import SectionHeader from './ui/SectionHeader'
-import Card from './ui/Card'
-import FlowBackdrop from './FlowBackdrop'
 
-const HIGHLIGHT_INDEX = 1
+function Check({ accent }) {
+  return (
+    <span className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${accent ? 'bg-[#0f6cbd] text-white' : 'bg-[#eef4ff] text-[#0f6cbd]'}`} aria-hidden>
+      <svg width="10" height="10" viewBox="0 0 14 14" fill="none">
+        <path d="M3 7.5l2.5 2.5L11 4.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
+  )
+}
 
 export default function Pricing() {
   const { t } = useLang()
+  const p = t.pricing
 
   return (
-    <section id="precios" className="relative overflow-hidden py-14 md:py-20 bg-white">
-      <FlowBackdrop variant="light" opacity={0.16} />
-      <div className="relative z-[1] max-w-[1080px] mx-auto px-4 sm:px-6 min-w-0">
+    <section id="precios" className="relative overflow-hidden border-b border-black/[0.05] bg-white py-20 md:py-28">
+      <div className="relative z-[1] max-w-[1180px] mx-auto px-4 sm:px-6 min-w-0">
+        <SectionHeader center eyebrow={p.eyebrow} title={p.h2} para={p.para} className="!mb-8" />
+        {p.anchor && (
+          <p className="mx-auto mb-12 m-0 max-w-[720px] rounded-2xl border border-[#0f6cbd]/20 bg-[#eef4ff] px-6 py-4 text-center text-[0.95rem] font-medium text-[#0f172a] leading-relaxed">
+            {p.anchor}
+          </p>
+        )}
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45 }}
-        >
-          <SectionHeader
-            center
-            eyebrow={t.pricing.eyebrow}
-            title={t.pricing.h2}
-            para={t.pricing.para}
-            className="mb-12"
-          />
-        </motion.div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 min-w-0">
-          {t.pricing.tiers.map((tier, i) => {
-            const highlight = i === HIGHLIGHT_INDEX
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+          {p.tiers.map((tier, i) => {
+            const featured = i === 0
             return (
-              <Card key={tier.tag} highlight={highlight} className="flex flex-col p-6">
-                <span className="text-xs font-medium text-text-muted uppercase tracking-wide mb-4">
+              <div
+                key={tier.tag}
+                className={`flex flex-col rounded-2xl border p-7 ${
+                  featured
+                    ? 'border-[#0f6cbd]/30 bg-white shadow-[0_24px_60px_-20px_rgba(15,108,189,0.35)] ring-1 ring-[#0f6cbd]/15'
+                    : 'border-black/[0.07] bg-[#fafbfd]'
+                }`}
+              >
+                <span className={`inline-flex self-start rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] mb-5 ${
+                  featured ? 'bg-[#0f6cbd] text-white' : 'bg-white border border-black/[0.08] text-[#64748b]'
+                }`}>
                   {tier.tag}
                 </span>
-
-                <div className="flex items-baseline gap-1 mb-3">
-                  <span className="text-2xl font-semibold tracking-tight text-text-primary leading-none">
-                    {tier.price}
-                  </span>
-                  {tier.unit && (
-                    <span className="text-sm text-text-muted">{tier.unit}</span>
-                  )}
+                <div className="flex items-baseline gap-1.5 mb-3 flex-wrap">
+                  <span className="text-[2rem] font-semibold tracking-[-0.03em] text-[#0f172a] leading-none">{tier.price}</span>
+                  {tier.unit && <span className="text-sm text-[#94a3b8]">{tier.unit}</span>}
                 </div>
-
-                <p className="text-sm text-text-secondary leading-relaxed mb-6">
-                  {tier.desc}
-                </p>
-
-                <ul className="space-y-2 m-0 p-0 list-none mt-auto">
-                  {tier.features.map((f, j) => (
-                    <li key={j} className="text-sm text-text-secondary leading-snug pl-3 border-l border-border">
-                      {f}
+                <p className="text-[0.95rem] text-[#5b6577] leading-relaxed mb-7 m-0 min-h-14">{tier.desc}</p>
+                <ul className="space-y-3 m-0 p-0 list-none mt-auto">
+                  {tier.features.map((f) => (
+                    <li key={f} className="text-[0.92rem] text-[#334155] leading-snug flex items-start gap-2.5">
+                      <Check accent={featured} />
+                      <span>{f}</span>
                     </li>
                   ))}
                 </ul>
-              </Card>
+              </div>
             )
           })}
         </div>
 
-        <p className="text-center text-sm text-text-muted mt-8 mb-0">
-          {t.pricing.footerText}
-          <a href="#contacto" className="text-accent font-medium hover:text-accent-hover transition-colors">
-            {t.pricing.footerLink}
+        <p className="text-sm text-[#94a3b8] mt-10 mb-0 text-center">
+          {p.footerText}
+          <a href="/contacto" className="text-[#0f6cbd] font-semibold hover:text-[#115ea3]">
+            {p.footerLink}
           </a>
         </p>
       </div>

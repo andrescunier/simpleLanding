@@ -2,15 +2,13 @@ import { motion } from 'framer-motion'
 import { useLang } from '../i18n'
 import SectionHeader from './ui/SectionHeader'
 import PreviewScreenshot from './PreviewScreenshot'
-import FlowBackdrop from './FlowBackdrop'
 
 export default function Dashboard() {
   const { t } = useLang()
   const shot = t.hero.preview.screenshots.dashboard
 
   return (
-    <section id="dashboard" className="relative overflow-hidden py-14 md:py-20 bg-white">
-      <FlowBackdrop variant="light" opacity={0.16} />
+    <section id="dashboard" className="relative overflow-hidden py-20 md:py-28 bg-white">
       <div className="relative z-[1] max-w-[1080px] mx-auto px-4 sm:px-6 min-w-0">
 
         <motion.div
@@ -47,7 +45,7 @@ export default function Dashboard() {
 
         <div className="flex flex-wrap justify-center gap-2 mt-8">
           {t.dashboard.pills.map(f => (
-            <span key={f} className="px-3 py-1.5 rounded-md border border-border bg-surface-muted text-text-secondary text-xs font-medium">
+            <span key={f} className="px-3.5 py-1.5 rounded-full border border-black/[0.08] bg-[#fafbfd] text-[#334155] text-xs font-semibold">
               {f}
             </span>
           ))}

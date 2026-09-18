@@ -1,91 +1,63 @@
-import { motion, AnimatePresence } from 'framer-motion'
-import { useState, useEffect } from 'react'
 import { useLang } from '../i18n'
 import SectionHeader from './ui/SectionHeader'
-import Card from './ui/Card'
-import ConnectionFlow from './ConnectionFlow'
-import FlowBackdrop from './FlowBackdrop'
 
-const ease = [0.16, 1, 0.3, 1]
+function Arrow() {
+  return (
+    <span
+      className="hidden lg:flex absolute top-1/2 -right-[22px] z-[2] h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-black/[0.08] bg-white text-[#94a3b8] shadow-[0_2px_8px_rgba(15,23,42,0.06)]"
+      aria-hidden
+    >
+      <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
+        <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
+  )
+}
 
 export default function Solution() {
   const { t } = useLang()
-  const [active, setActive] = useState(0)
-  const steps = t.solution.steps
-
-  useEffect(() => {
-    const timer = setInterval(() => setActive(a => (a + 1) % steps.length), 4000)
-    return () => clearInterval(timer)
-  }, [steps.length])
-
-  const step = steps[active]
-  const progress = ((active + 1) / steps.length) * 100
+  const steps = t.solution.steps || t.solution.connectionNodes
 
   return (
-    <section id="flujo" className="relative overflow-hidden py-14 md:py-20 bg-surface-muted">
-      <div className="hero-waves pointer-events-none" aria-hidden="true" />
-      <FlowBackdrop variant="light" opacity={0.12} />
-      <div className="relative z-[1] max-w-[1080px] mx-auto px-4 sm:px-6 min-w-0">
+    <section id="circuito" className="relative overflow-hidden bg-[#f6f7fb] py-20 md:py-28 border-b border-black/[0.05]">
+      <div className="relative z-[1] max-w-[1180px] mx-auto px-4 sm:px-6 min-w-0">
+        <SectionHeader
+          center
+          eyebrow={t.solution.eyebrow}
+          title={t.solution.h2Before}
+          titleHighlight={t.solution.h2Highlight}
+          titleAfter={t.solution.h2After}
+          para={t.solution.para}
+        />
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45 }}
-        >
-          <SectionHeader
-            center
-            eyebrow={t.solution.eyebrow}
-            title={t.solution.h2Before}
-            titleHighlight={t.solution.h2Highlight}
-            titleAfter={t.solution.h2After}
-            para={t.solution.para}
-          />
-        </motion.div>
-
-        <div className="max-w-[880px] mx-auto mb-6">
-          <div className="h-1 rounded-full bg-border overflow-hidden">
-            <motion.div
-              className="h-full bg-accent rounded-full"
-              animate={{ width: `${progress}%` }}
-              transition={{ duration: 0.6, ease }}
-            />
-          </div>
-        </div>
-
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_minmax(0,320px)] gap-8 lg:gap-12 items-start max-w-[880px] mx-auto">
-          <div className="order-2 lg:order-1 min-w-0">
-            <p className="text-xs font-medium text-text-muted uppercase tracking-wide mb-4 text-center lg:text-left">
-              {t.solution.flowLabel}
-            </p>
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={active}
-                initial={{ opacity: 0, x: -12 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 12 }}
-                transition={{ duration: 0.35, ease }}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-[18px]">
+          {steps.map((n, i) => {
+            const last = i === steps.length - 1
+            const brain = n.title === 'Brainiac' || n.id === 'brainiac'
+            return (
+              <div
+                key={n.title || n.id}
+                className={`relative rounded-2xl border p-6 ${
+                  last
+                    ? 'border-amber-200 bg-[#fff8ea]'
+                    : brain
+                      ? 'border-[#0f6cbd]/25 bg-[#eef4ff]'
+                      : 'border-black/[0.07] bg-white shadow-[0_4px_24px_rgba(15,23,42,0.04)]'
+                }`}
               >
-                <Card highlight className="p-5 sm:p-6">
-                  <span className="inline-flex w-8 h-8 items-center justify-center rounded-full bg-accent text-white text-xs font-semibold mb-3">
-                    {String(active + 1).padStart(2, '0')}
-                  </span>
-                  <h3 className="text-lg font-semibold text-text-primary mb-2">{step.title}</h3>
-                  <p className="text-sm text-text-secondary leading-relaxed m-0">{step.body}</p>
-                </Card>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          <div className="order-1 lg:order-2 min-w-0">
-            <ConnectionFlow
-              nodes={t.solution.connectionNodes}
-              variant="light"
-              layout="v"
-              activeIndex={active}
-            />
-          </div>
+                <span
+                  className={`inline-flex h-8 w-8 items-center justify-center rounded-full text-[11px] font-semibold tabular-nums ${
+                    last ? 'bg-[#b45309] text-white' : 'bg-[#0f6cbd] text-white'
+                  }`}
+                >
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <h3 className="mt-5 mb-1.5 text-[1.05rem] font-semibold text-[#0f172a] m-0 tracking-[-0.01em]">{n.title || n.label}</h3>
+                {n.body && <p className="m-0 text-[0.92rem] leading-relaxed text-[#5b6577]">{n.body}</p>}
+                {!last && <Arrow />}
+              </div>
+            )
+          })}
         </div>
       </div>
     </section>

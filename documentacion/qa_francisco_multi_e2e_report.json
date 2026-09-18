@@ -1,0 +1,182 @@
+{
+  "suite": "francisco-multi-e2e",
+  "ts": "2026-08-07T14:39:06Z",
+  "counts": {
+    "PASS": 8,
+    "FAIL": 0,
+    "SKIP": 0,
+    "BLOCKED": 2,
+    "PENDING": 0
+  },
+  "cases": [
+    {
+      "id": "P1",
+      "title": "Preflight workflow + env + instances",
+      "status": "PASS",
+      "detail": "active=true path=francisco pk=bot_instance,phone states={'FRANCISCOBOT5': 'close', 'FRANCISCOBOT7': 'open'}",
+      "evidence": {
+        "webhooks": {
+          "FRANCISCOBOT5": "https://n8n.cumar.com.ar/webhook/francisco",
+          "FRANCISCOBOT7": "https://n8n.cumar.com.ar/webhook/francisco"
+        },
+        "media_base": "http://media-understand:8089",
+        "has_media_token": true,
+        "states": {
+          "FRANCISCOBOT5": "close",
+          "FRANCISCOBOT7": "open"
+        }
+      }
+    },
+    {
+      "id": "W1",
+      "title": "Webhook /francisco returns 200",
+      "status": "PASS",
+      "detail": "status=200 body={\"message\":\"Workflow was started\"}",
+      "evidence": {
+        "status": 200,
+        "body": "{\"message\":\"Workflow was started\"}"
+      }
+    },
+    {
+      "id": "T1",
+      "title": "Text sticky FRANCISCOBOT7",
+      "status": "PASS",
+      "detail": "exec=190387 sticky=FRANCISCOBOT7 should_send=True send_attempted=True send_ok=False",
+      "evidence": {
+        "exec": 190387,
+        "sticky": "FRANCISCOBOT7",
+        "should_send": true,
+        "next_message": "Hola, hacen instalar un disco que me regaló mi nieto y dejar la notebook andando más rápida? No sé si es SSD o HDD.",
+        "send_error": "400 - \"{\\\"status\\\":400,\\\"error\\\":\\\"Bad Request\\\",\\\"response\\\":{\\\"message\\\":[{\\\"jid\\\":\\\"54911999001122@s.whatsapp.net\\\",\\\"exists\\\":false,\\\"number\\\":\\\"54911999001122@s.whatsapp.net\\\"}]}}\""
+      }
+    },
+    {
+      "id": "T2",
+      "title": "Text sticky FRANCISCOBOT5",
+      "status": "BLOCKED",
+      "detail": "instance state=close (needs QR)",
+      "evidence": {}
+    },
+    {
+      "id": "S1",
+      "title": "State isolation same phone BOT5+BOT7",
+      "status": "PASS",
+      "detail": "two isolated rows: FRANCISCOBOT5|54911999001122@s.whatsapp.net|active ; FRANCISCOBOT7|54911999001122@s.whatsapp.net|active",
+      "evidence": {
+        "rows": "FRANCISCOBOT5|54911999001122@s.whatsapp.net|active\nFRANCISCOBOT7|54911999001122@s.whatsapp.net|active"
+      }
+    },
+    {
+      "id": "M1",
+      "title": "media-understand audio base64 (Whisper)",
+      "status": "PASS",
+      "detail": "http=200 ok=True kind=audio text=[Audio transcripto] Subtítulos realizados por la comunidad de Amara.org",
+      "evidence": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "kind": "audio",
+          "text": "[Audio transcripto] Subtítulos realizados por la comunidad de Amara.org",
+          "mimetype": "audio/wav",
+          "model": "whisper-1",
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "M2",
+      "title": "media-understand image base64 (Vision)",
+      "status": "PASS",
+      "detail": "http=200 ok=True kind=image text=[Imagen] La imagen muestra un ícono o símbolo relacionado con la calidad, posiblemente un gráfico que representa un proc",
+      "evidence": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "kind": "image",
+          "text": "[Imagen] La imagen muestra un ícono o símbolo relacionado con la calidad, posiblemente un gráfico que representa un proceso de aseguramiento de calidad. Es simple y se puede utilizar en contextos de gestión o control de calidad. Su diseño es minimalista y fácil de reconocer.\n(Caption: QA image)",
+          "mimetype": "image/jpeg",
+          "model": "gpt-4o-mini",
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "M3",
+      "title": "Workflow audio path reaches media node (sticky instance)",
+      "status": "PASS",
+      "detail": "exec=190396 sticky=FRANCISCOBOT7 has_audio=True media_node=True understood=False err=media-understand: Request failed with status code 502",
+      "evidence": {
+        "exec": 190396,
+        "nodes": [
+          "Webhook WhatsApp",
+          "Normalizar mensaje entrante1",
+          "Construir evento inbound1",
+          "Registrar inbound y ticket1",
+          "Restaurar contexto inbound1",
+          "Esperar 8-10s1",
+          "PostgreSQL - Buscar estado por teléfono1",
+          "¿Soy el último?1",
+          "Preparar estado de conversación1",
+          "¿Media para entender?1",
+          "Entender media Evolution+OpenAI1",
+          "Fusionar texto media1",
+          "OpenAI Chat Model1",
+          "AI Agent1",
+          "Parsear respuesta IA1",
+          "¿Enviar pregunta?1",
+          "Evolution API - Enviar pregunta1",
+          "Marcar mensaje como enviado1",
+          "PostgreSQL - Guardar estado1",
+          "¿Necesita ayuda humana?1"
+        ],
+        "norm_has_audio": true,
+        "media": {
+          "media_understood": false,
+          "media_understanding_error": "media-understand: Request failed with status code 502",
+          "media_understanding": "",
+          "evolution_send_instance": "FRANCISCOBOT7",
+          "instance": "FRANCISCOBOT7"
+        }
+      }
+    },
+    {
+      "id": "T3",
+      "title": "Real WhatsApp delivery via BOT7 sticky (best effort)",
+      "status": "BLOCKED",
+      "detail": "exec=190397 sticky OK but AI anti-dupe blocked: Respuesta bloqueada porque vuelve a preguntar un tema ya consultado o ya obtenido: hacen_actualizacion",
+      "evidence": {
+        "exec": 190397,
+        "should_send": false,
+        "reason": "Respuesta bloqueada porque vuelve a preguntar un tema ya consultado o ya obtenido: hacen_actualizacion",
+        "next": ""
+      }
+    },
+    {
+      "id": "T4",
+      "title": "Direct Evolution sendText BOT5/BOT7 infra",
+      "status": "PASS",
+      "detail": "FRANCISCOBOT7=201, FRANCISCOBOT5=SKIP(state=close)",
+      "evidence": {}
+    },
+    {
+      "id": "T3b",
+      "title": "Real WhatsApp delivery BOT7 (fresh topic follow-up)",
+      "status": "BLOCKED",
+      "detail": "exec=190398 should_send=False reason=Respuesta bloqueada porque vuelve a preguntar un tema ya consultado o ya obtenido: hacen_actualizacion send_ok=False",
+      "evidence": {
+        "next": ""
+      }
+    }
+  ],
+  "followups": [
+    {
+      "id": "T3b",
+      "title": "Real WhatsApp delivery BOT7 (fresh topic follow-up)",
+      "status": "BLOCKED",
+      "detail": "exec=190398 should_send=False reason=Respuesta bloqueada porque vuelve a preguntar un tema ya consultado o ya obtenido: hacen_actualizacion send_ok=False",
+      "evidence": {
+        "next": ""
+      }
+    }
+  ]
+}

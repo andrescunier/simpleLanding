@@ -1,0 +1,10 @@
+﻿# landing — mapa para LLMs / herramientas
+
+> Portable: no depende de Cursor.
+
+- AGENTS.md
+- COORDINADOR.md
+- ../cumar.manifest.json
+- ../AGENTS.md
+- ../MEJORAS.md
+- ../COORDINADOR.md

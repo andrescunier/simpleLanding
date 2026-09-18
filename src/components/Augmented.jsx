@@ -33,7 +33,7 @@ export default function Augmented() {
             <ul className="space-y-2.5 m-0 p-0 list-none">
               {t.augmented.before.map((item, i) => (
                 <li key={i} className="flex items-start gap-2.5 text-sm text-white/55 leading-relaxed">
-                  <span className="text-white/30 mt-0.5 shrink-0">—</span>
+                  <span className="text-white/30 mt-0.5 shrink-0">â€”</span>
                   {item}
                 </li>
               ))}
@@ -45,7 +45,7 @@ export default function Augmented() {
             <ul className="space-y-2.5 m-0 p-0 list-none">
               {t.augmented.after.map((item, i) => (
                 <li key={i} className="flex items-start gap-2.5 text-sm text-white/70 leading-relaxed">
-                  <span className="text-accent mt-0.5 shrink-0">·</span>
+                  <span className="text-accent mt-0.5 shrink-0">Â·</span>
                   {item}
                 </li>
               ))}
@@ -56,15 +56,15 @@ export default function Augmented() {
         <div>
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-6">
             <h3 className="text-xl font-semibold text-white m-0">{t.augmented.layersTitle}</h3>
-            <p className="text-sm text-white/45 m-0">{t.augmented.layersSub}</p>
+            <p className="text-sm text-white/60 m-0">{t.augmented.layersSub}</p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
             {t.augmented.layers.map((layer, i) => (
               <Card key={layer.name} dark className="p-4">
                 <span className="block text-xs text-text-muted mb-1">{String(i + 1).padStart(2, '0')}</span>
                 <span className="block text-sm font-medium text-white mb-1">{layer.name}</span>
-                <span className="block text-xs text-white/45 leading-snug">{layer.desc}</span>
+                <span className="block text-xs text-white/60 leading-snug">{layer.desc}</span>
               </Card>
             ))}
           </div>

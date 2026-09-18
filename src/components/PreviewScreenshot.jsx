@@ -1,10 +1,16 @@
 function PreviewShell({ label, badge, children, dark = false }) {
   return (
-    <div className={`rounded-lg overflow-hidden border w-full min-w-0 ${dark ? 'border-border-dark bg-surface-dark' : 'border-border bg-white shadow-sm'}`}>
-      <div className={`flex items-center justify-between px-3 sm:px-4 py-2.5 border-b gap-2 min-w-0 ${dark ? 'border-border-dark' : 'border-border bg-surface-muted/60'}`}>
+    <div
+      className={`rounded-2xl overflow-hidden w-full min-w-0 ring-1 ${
+        dark
+          ? 'ring-white/10 bg-surface-dark shadow-[0_28px_80px_-28px_rgba(0,0,0,0.85)]'
+          : 'ring-black/[0.08] bg-white shadow-[0_28px_80px_-24px_rgba(15,20,25,0.45)]'
+      }`}
+    >
+      <div className={`flex items-center justify-between px-3 sm:px-4 py-2.5 border-b gap-2 min-w-0 ${dark ? 'border-white/10' : 'border-black/[0.06] bg-[#FAFAF9]'}`}>
         <span className={`text-xs font-semibold truncate min-w-0 ${dark ? 'text-white/80' : 'text-text-primary'}`}>{label}</span>
         {badge && (
-          <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full shrink-0 whitespace-nowrap ${dark ? 'bg-accent/20 text-blue-200' : 'bg-accent/10 text-accent'}`}>
+          <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full shrink-0 whitespace-nowrap ${dark ? 'bg-emerald-400/15 text-emerald-200' : 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/70'}`}>
             {badge}
           </span>
         )}
@@ -16,14 +22,14 @@ function PreviewShell({ label, badge, children, dark = false }) {
 
 function BrowserChrome({ dark = false, url }) {
   return (
-    <div className={`flex items-center gap-2 px-3 py-2 border-b shrink-0 ${dark ? 'border-white/10 bg-[#0B0E14]' : 'border-border bg-surface-muted/80'}`}>
+    <div className={`flex items-center gap-3 px-3.5 py-2.5 border-b shrink-0 ${dark ? 'border-white/10 bg-[#11151c]' : 'border-black/[0.06] bg-[#EEF0F3]'}`}>
       <div className="flex gap-1.5 shrink-0" aria-hidden="true">
-        <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
-        <span className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
-        <span className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
+        <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F57] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.15)]" />
+        <span className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.12)]" />
+        <span className="w-2.5 h-2.5 rounded-full bg-[#28C840] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.12)]" />
       </div>
       {url && (
-        <span className={`flex-1 text-center text-[10px] truncate px-2 py-0.5 rounded ${dark ? 'bg-white/5 text-white/35' : 'bg-white text-text-muted border border-border'}`}>
+        <span className={`flex-1 text-center text-[11px] tracking-tight truncate px-3 py-1 rounded-md ${dark ? 'bg-white/[0.06] text-white/60' : 'bg-white text-text-muted border border-black/[0.06] shadow-sm'}`}>
           {url}
         </span>
       )}
@@ -44,7 +50,7 @@ export default function PreviewScreenshot({
 }) {
   return (
     <PreviewShell label={label} badge={badge} dark={dark}>
-      <div className={`overflow-hidden ${dark ? 'bg-[#0B0E14]' : 'bg-surface-muted'}`}>
+      <div className={`overflow-hidden ${dark ? 'bg-[#0B0E14]' : 'bg-[#F4F5F7]'}`}>
         {url && <BrowserChrome dark={dark} url={url} />}
         <div className={fullHeight ? 'w-full' : `${aspect} w-full relative`}>
           <img

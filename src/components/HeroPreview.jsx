@@ -1,107 +1,85 @@
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { useLang } from '../i18n'
-import AgentFeed from './AgentFeed'
-import PreviewScreenshot, { PreviewShell } from './PreviewScreenshot'
 
-const ease = [0.16, 1, 0.3, 1]
-
-function OverviewPreview() {
+export default function HeroPreview() {
   const { t } = useLang()
-  const layers = t.hero.preview.overviewLayers
+  const d = t.hero.liveDemo
 
   return (
-    <PreviewShell label={t.hero.preview.labels.overview} badge={t.hero.preview.badges.included}>
-      <div className="p-3 sm:p-4 grid grid-cols-1 min-[420px]:grid-cols-2 gap-2 sm:gap-2.5">
-        {layers.map(layer => (
-          <div key={layer.title} className="rounded-lg border border-border bg-white p-3 sm:p-3.5 flex flex-col gap-1 min-w-0">
-            <span className="text-[10px] font-medium text-accent uppercase tracking-wide">{layer.tag}</span>
-            <span className="text-sm font-semibold text-text-primary">{layer.title}</span>
-            <span className="text-[11px] text-text-secondary leading-snug">{layer.desc}</span>
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.55, delay: 0.1 }}
+      className="w-full min-w-0 rounded-2xl border border-border-dark bg-[#0b1118] text-white shadow-[0_30px_80px_-35px_rgba(0,0,0,0.65)] overflow-hidden"
+    >
+      <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-white/10 bg-white/[0.025]">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="relative flex h-2.5 w-2.5 shrink-0">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-50" />
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
+          </span>
+          <span className="text-xs font-semibold text-white/80 truncate">{d.title}</span>
+        </div>
+        <span className="text-[10px] uppercase tracking-[0.14em] text-emerald-300 shrink-0">{d.status}</span>
+      </div>
+
+      <div className="p-4 sm:p-5">
+        <div className="rounded-xl border border-white/10 bg-white/[0.035] p-3.5 mb-4">
+          <p className="text-[10px] uppercase tracking-[0.13em] text-white/35 mb-1.5 m-0">{d.requestLabel}</p>
+          <p className="text-sm text-white/80 leading-relaxed m-0">{d.request}</p>
+        </div>
+
+        <div className="mb-4">
+          {d.flowLabel && (
+            <p className="text-[10px] uppercase tracking-[0.13em] text-white/35 mb-2 m-0">{d.flowLabel}</p>
+          )}
+          <div className="flex items-center">
+            {d.steps.map((step, i) => (
+              <div key={step} className="flex min-w-0 flex-1 items-center">
+                <div className={`min-w-0 flex-1 rounded-lg border px-1 py-2 text-center ${
+                  i === d.steps.length - 1
+                    ? 'border-emerald-400/40 bg-emerald-500/10 text-emerald-100'
+                    : 'border-white/10 bg-[#0b1118] text-white/70'
+                }`}>
+                  <span className="block text-[8px] tabular-nums text-white/35">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="block text-[9px] sm:text-[11px] leading-tight font-medium whitespace-nowrap">{step}</span>
+                </div>
+                {i < d.steps.length - 1 && (
+                  <span className="shrink-0 px-0.5 text-[10px] text-white/30" aria-hidden="true">→</span>
+                )}
+              </div>
+            ))}
           </div>
+        </div>
+
+        <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3 mb-4">
+          <div className="rounded-xl border border-accent/25 bg-accent/[0.08] p-3.5">
+            <p className="text-[10px] uppercase tracking-[0.13em] text-blue-200/70 mb-2 m-0">{d.analysisLabel}</p>
+            <ul className="space-y-1.5 m-0 p-0 list-none">
+              {d.analysis.map(item => (
+                <li key={item} className="text-[11px] text-white/60 leading-snug flex gap-2">
+                  <span className="text-emerald-300 shrink-0">✓</span>{item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-white/[0.025] p-3.5">
+            <p className="text-[10px] uppercase tracking-[0.13em] text-white/35 mb-2 m-0">{d.curationLabel}</p>
+            <p className="text-[11px] text-white/60 leading-relaxed m-0">{d.curation}</p>
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-emerald-400/20 bg-emerald-400/[0.07] p-3.5">
+          <p className="text-[10px] uppercase tracking-[0.13em] text-emerald-300/75 mb-1.5 m-0">{d.responseLabel}</p>
+          <p className="text-sm text-white/80 leading-relaxed m-0">{d.response}</p>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 px-4 py-3 border-t border-white/10 bg-white/[0.02]">
+        {d.audit.map(item => (
+          <span key={item} className="text-[10px] text-white/35">{item}</span>
         ))}
       </div>
-    </PreviewShell>
+    </motion.div>
   )
 }
-
-const SLIDES = ['overview', 'dashboard', 'front', 'agents', 'apis']
-
-export default function HeroPreview({ index = 0 }) {
-  const { t } = useLang()
-  const p = t.hero.preview
-  const slide = SLIDES[index % SLIDES.length]
-
-  const content = {
-    overview: <OverviewPreview />,
-    dashboard: (
-      <PreviewScreenshot
-        src="/preview-dashboard.png"
-        alt={p.screenshots.dashboard.alt}
-        label={p.labels.dashboard}
-        badge={p.badges.live}
-        dark
-        url={p.screenshots.dashboard.url}
-        aspect="aspect-[16/11]"
-      />
-    ),
-    front: (
-      <PreviewScreenshot
-        src="/preview-front.png"
-        alt={p.screenshots.front.alt}
-        label={p.labels.front}
-        badge={p.badges.template}
-        url={p.screenshots.front.url}
-        aspect="aspect-[16/11]"
-        objectPosition="object-top"
-      />
-    ),
-    agents: (
-      <PreviewShell label={p.labels.agents} badge={p.badges.live} dark>
-        <AgentFeed embedded />
-      </PreviewShell>
-    ),
-    apis: (
-      <PreviewScreenshot
-        src="/preview-apis.png"
-        alt={p.screenshots.apis.alt}
-        label={p.labels.apis}
-        badge={p.badges.available}
-        url={p.screenshots.apis.url}
-        aspect="aspect-[16/11]"
-      />
-    ),
-  }[slide]
-
-  return (
-    <div className="w-full min-w-0">
-      <div className="flex items-center justify-center gap-1.5 mb-3" role="tablist" aria-label="Vista previa">
-        {SLIDES.map((id, i) => (
-          <span
-            key={id}
-            role="presentation"
-            className={`h-1.5 rounded-full transition-all duration-300 ${
-              i === index % SLIDES.length ? 'w-6 bg-accent' : 'w-1.5 bg-border'
-            }`}
-            aria-hidden="true"
-          />
-        ))}
-      </div>
-      <div className="min-h-[220px] sm:min-h-[260px] md:min-h-[300px]">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={slide}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full min-w-0"
-          >
-            {content}
-          </motion.div>
-        </AnimatePresence>
-      </div>
-    </div>
-  )
-}
-
-export { SLIDES as HERO_PREVIEW_SLIDES }

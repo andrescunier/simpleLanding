@@ -1,73 +1,65 @@
-import { motion } from 'framer-motion'
-import { useState, useEffect } from 'react'
 import { useLang } from '../i18n'
 import SectionHeader from './ui/SectionHeader'
-import Button from './ui/Button'
-import Card from './ui/Card'
-import ConnectionFlow from './ConnectionFlow'
-import FlowBackdrop from './FlowBackdrop'
+import PitchBackdrop from './PitchBackdrop'
 
 export default function Brainiac() {
   const { t } = useLang()
-  const nodeCount = t.platform.connectionNodes.length
-  const [active, setActive] = useState(0)
-
-  useEffect(() => {
-    const timer = setInterval(() => setActive(a => (a + 1) % nodeCount), 4000)
-    return () => clearInterval(timer)
-  }, [nodeCount])
+  const b = t.brainiac
 
   return (
-    <section id="brainiac" className="relative overflow-hidden py-14 md:py-20 bg-surface-dark">
-      <FlowBackdrop variant="dark" opacity={0.2} />
-      <div className="relative z-[1] max-w-[1080px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-10 lg:gap-14 items-start min-w-0">
-
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45 }}
-        >
-          <SectionHeader
-            dark
-            eyebrow={t.brainiac.eyebrow}
-            title={t.brainiac.h2}
-            para={t.brainiac.para}
-            className="mb-5"
-          />
-          <Card dark className="p-4 mb-6">
-            <p className="text-sm text-white/60 leading-relaxed m-0">
-              <span className="text-white font-medium">{t.brainiac.liveTitle}</span>
-              {t.brainiac.liveText}
+    <section id="brainiac" className="relative overflow-hidden bg-[#0f172a] py-20 md:py-28">
+      <PitchBackdrop />
+      <div className="relative z-[1] max-w-[1180px] mx-auto px-4 sm:px-6 min-w-0">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-10 lg:gap-16 items-start">
+          <div className="lg:sticky lg:top-28">
+            <SectionHeader dark eyebrow={b.eyebrow} title={b.h2} para={b.para} className="mb-6" />
+            <p className="max-w-[560px] text-[0.95rem] leading-relaxed text-white/70 m-0 mb-8 border-l-2 border-blue-400/60 pl-4">
+              {b.policy}
             </p>
-          </Card>
-          <Button href="#contacto" variant="ghost" className="text-white/60 hover:text-white px-0 h-auto">
-            {t.brainiac.link} →
-          </Button>
-        </motion.div>
+            <p className="text-sm leading-relaxed text-white/60 m-0">
+              <span className="text-blue-300 font-medium">{b.liveTitle}</span>
+              {b.liveText}{' '}
+              <a href="/contacto" className="text-blue-300 hover:text-blue-200 font-medium">
+                {b.link} â†’
+              </a>
+            </p>
+          </div>
 
-        <div className="min-w-0">
-          <Card dark className="overflow-hidden mb-6">
-            {t.brainiac.rows.map((row, i) => {
-              const activeRow = i === active % t.brainiac.rows.length
-              return (
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60 m-0 mb-3">{b.factsLabel}</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+              {b.facts.map((col, i) => (
                 <div
-                  key={i}
-                  className={`flex flex-col sm:flex-row items-start gap-2 sm:gap-4 px-5 py-4 border-b border-border-dark last:border-0 ${
-                    activeRow ? 'bg-white/[0.03]' : ''
+                  key={col.tag}
+                  className={`rounded-2xl border p-6 ${
+                    i === 0 ? 'border-blue-400/25 bg-blue-500/[0.09]' : 'border-amber-400/25 bg-amber-500/[0.09]'
                   }`}
                 >
-                  <span className={`shrink-0 text-xs font-medium uppercase tracking-wide ${
-                    activeRow ? 'text-accent' : 'text-text-muted'
-                  }`}>
-                    {row.label}
-                  </span>
-                  <p className="text-sm text-white/60 leading-relaxed m-0 min-w-0">{row.text}</p>
+                  <p className={`text-[11px] font-semibold uppercase tracking-[0.14em] m-0 mb-2 ${i === 0 ? 'text-blue-300' : 'text-amber-300'}`}>
+                    {col.tag}
+                  </p>
+                  <h3 className="text-lg font-semibold text-white m-0 mb-4 tracking-tight">{col.title}</h3>
+                  <ul className="m-0 p-0 list-none grid gap-2">
+                    {col.items.map((item) => (
+                      <li key={item} className="text-sm leading-relaxed text-white/60 pl-3 border-l border-white/15">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              )
-            })}
-          </Card>
-          <ConnectionFlow nodes={t.platform.connectionNodes} variant="dark" activeIndex={active} />
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {b.loop.map((item) => (
+                <div key={item.tag} className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+                  <p className="text-[11px] font-semibold tabular-nums text-blue-300 mb-2 m-0">{item.tag}</p>
+                  <h3 className="text-base font-semibold text-white mb-1.5 m-0">{item.title}</h3>
+                  <p className="text-sm leading-relaxed text-white/55 m-0">{item.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

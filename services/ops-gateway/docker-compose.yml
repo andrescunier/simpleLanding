@@ -1,0 +1,38 @@
+name: ops-gateway
+
+networks:
+  cumar:
+    external: true
+    name: docker_cumar
+
+services:
+  ops-gateway:
+    build: .
+    image: ops-gateway:0.1.0
+    container_name: ops-gateway
+    restart: unless-stopped
+    env_file:
+      - /opt/docker/secrets/ops-gateway.env
+    environment:
+      OPS_AUDIT_DB: /data/ops_turns.db
+      MCP_URL: https://mcp.cumar.com.ar/mcp
+      MCP_TIMEOUT_SECONDS: "45"
+      CLASSIFY_MODEL: gpt-4o-mini
+      OPS_TZ: America/Argentina/Buenos_Aires
+      EVOLUTION_BASE_URL: http://evolution-api:8080
+    volumes:
+      - ops_gateway_data:/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    mem_limit: 256m
+    networks:
+      - cumar
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8091/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  ops_gateway_data:

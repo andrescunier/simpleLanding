@@ -1,66 +1,49 @@
-import Icon from './Icons'
 import { useLang } from '../i18n'
 import SectionHeader from './ui/SectionHeader'
-import Card from './ui/Card'
-import FlowBackdrop from './FlowBackdrop'
-
-const DIFF_ICONS = ['puzzle', 'sliders', 'building', 'handshake']
+import { Avatar } from './Actors'
 
 export default function UseCases() {
   const { t } = useLang()
+  const stories = t.useCases.stories || []
 
   return (
-    <section id="casos" className="relative overflow-hidden py-14 md:py-20 bg-white">
-      <FlowBackdrop variant="light" opacity={0.16} />
-      <div className="relative z-[1] max-w-[1080px] mx-auto px-4 sm:px-6 min-w-0">
+    <section id="casos" className="relative overflow-hidden bg-white py-20 md:py-28 border-b border-black/[0.05]">
+      <div className="relative z-[1] max-w-[1180px] mx-auto px-4 sm:px-6 min-w-0">
+        <SectionHeader eyebrow={t.useCases.eyebrow} title={t.useCases.h2} para={t.useCases.para} />
 
-        <SectionHeader
-          eyebrow={t.useCases.eyebrow}
-          title={t.useCases.h2}
-          para={t.useCases.para}
-          className="mb-10"
-        />
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 mb-16 min-w-0">
-          {t.useCases.differentials.map((d, i) => (
-            <Card key={i} className="p-5 flex flex-col">
-              <span className="w-9 h-9 mb-4 flex items-center justify-center rounded-md bg-surface-muted text-text-secondary">
-                <Icon name={DIFF_ICONS[i]} className="w-5 h-5" />
-              </span>
-              <h3 className="text-sm font-medium text-text-primary mb-2 leading-snug">{d.title}</h3>
-              <p className="text-sm text-text-secondary leading-relaxed m-0">{d.body}</p>
-            </Card>
-          ))}
-        </div>
-
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-8">
-          <h3 className="text-xl font-semibold text-text-primary m-0">{t.useCases.happening}</h3>
-          <p className="text-sm text-text-muted m-0">{t.useCases.happeningSub}</p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mb-10 pb-8 border-b border-border">
-          <span className="text-xs font-medium text-text-muted uppercase tracking-wide">
-            {t.useCases.industriesLabel}
-          </span>
-          {t.useCases.clients.map(c => (
-            <span key={c} className="text-sm font-medium text-text-secondary">{c}</span>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 min-w-0">
-          {t.useCases.cases.map((c, i) => (
-            <Card key={i} className="p-6 flex flex-col">
-              <h4 className="text-base font-medium text-text-primary mb-3 leading-snug">{c.sector}</h4>
-              <p className="text-sm text-text-secondary leading-relaxed mb-5 flex-1">{c.body}</p>
-              <div className="flex flex-wrap gap-1.5">
-                {c.tags.map(tag => (
-                  <span key={tag} className="px-2 py-0.5 rounded-md border border-border bg-surface-muted text-xs text-text-secondary">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </Card>
-          ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {stories.map((s, i) => {
+            const cast = (s.actors || [])
+              .map((id) => t.actors.list.find((a) => a.id === id))
+              .filter(Boolean)
+            return (
+              <a
+                key={s.id}
+                href={`/casos/${s.id}`}
+                className="group no-underline flex flex-col rounded-2xl border border-black/[0.07] bg-[#fafbfd] p-7 hover:bg-white hover:border-[#0f6cbd]/30 hover:shadow-[0_14px_36px_rgba(15,108,189,0.10)] hover:-translate-y-0.5 transition-all"
+              >
+                <div className="flex items-center justify-between gap-3 mb-5">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#94a3b8]">{s.sector}</span>
+                  <span className="text-[11px] font-semibold tabular-nums text-[#0f6cbd]">{String(i + 1).padStart(2, '0')}</span>
+                </div>
+                <h3 className="text-[1.35rem] font-semibold tracking-[-0.025em] leading-snug text-[#0f172a] m-0 mb-2">
+                  {s.headline}
+                </h3>
+                {s.metric && <p className="text-sm font-semibold text-[#0f6cbd] m-0 mb-4">{s.metric}</p>}
+                {s.result && <p className="text-[0.95rem] leading-relaxed text-[#5b6577] m-0 mb-7">{s.result}</p>}
+                <div className="mt-auto flex items-center justify-between gap-3">
+                  <div className="flex -space-x-2">
+                    {cast.map((a) => (
+                      <span key={a.id} className="rounded-full ring-2 ring-white">
+                        <Avatar actor={a} size="sm" />
+                      </span>
+                    ))}
+                  </div>
+                  <span className="text-sm font-semibold text-[#0f6cbd]">{t.useCases.viewCase} →</span>
+                </div>
+              </a>
+            )
+          })}
         </div>
       </div>
     </section>
