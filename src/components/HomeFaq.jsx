@@ -2,7 +2,6 @@ import { useId, useState } from 'react'
 import { useLang } from '../i18n'
 import Eyebrow from './ui/Eyebrow'
 import Reveal from './ui/Reveal'
-import Button from './ui/Button'
 
 function Item({ q, a, open, onToggle, id }) {
   return (
@@ -44,8 +43,19 @@ function Item({ q, a, open, onToggle, id }) {
 }
 
 export default function HomeFaq() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const f = t.home.faq
+  const items = lang === 'es' ? [
+    { q: '¿Tengo que reemplazar mis sistemas?', a: 'No. Conectamos los sistemas que ya usás mediante conectores, APIs o webhooks. Revisamos permisos y operaciones disponibles antes de implementar cada flujo.' },
+    { q: '¿Sirve para varias empresas y monedas?', a: 'Sí: la plataforma es multitenant, con configuración y acceso por cuenta. Permite trabajar con monedas y tipos de cambio; las vistas y conversiones se acuerdan según cada operación.' },
+    { q: '¿Las conexiones se activan de inmediato?', a: 'No se activan automáticamente. Cada integración requiere credenciales, configuración y pruebas. Si no hay conector, evaluamos la API o webhook del proveedor.' },
+    { q: '¿Qué puede hacer un agente sin consultarme?', a: 'Se definen herramientas, permisos y reglas por tarea. Las acciones sensibles pueden requerir aprobación o derivarse a tu equipo. La demo de esta página es guiada y no ejecuta cambios reales.' },
+  ] : [
+    { q: 'Do I need to replace my systems?', a: 'No. We connect the systems you already use through connectors, APIs or webhooks. Permissions and available operations are reviewed before implementing each workflow.' },
+    { q: 'Can I work with multiple businesses and currencies?', a: 'Yes: the platform is multi-tenant, with configuration and access per account. Currencies and exchange rates are supported; views and conversions are agreed for each operation.' },
+    { q: 'Are connections activated immediately?', a: 'Connections are not activated automatically. Every integration needs credentials, configuration and testing. If no connector exists, we assess the provider’s API or webhook.' },
+    { q: 'What can an agent do without asking me?', a: 'Tools, permissions and rules are defined per task. Sensitive actions can require approval or handoff to your team. This website’s demo is guided and makes no real changes.' },
+  ]
   const [open, setOpen] = useState(0)
   const baseId = useId()
 
@@ -61,11 +71,10 @@ export default function HomeFaq() {
             {f.title}
           </h2>
           <p className="m-0 mb-5 text-base leading-relaxed text-[#4b5563] sm:text-lg">{f.body}</p>
-          <Button href="/contacto" variant="secondary">{f.cta}</Button>
         </Reveal>
 
         <Reveal delay={100} className="min-w-0 border-t border-black/[0.08]">
-          {f.items.map((it, i) => (
+          {items.map((it, i) => (
             <Item
               key={it.q}
               id={`${baseId}-${i}`}

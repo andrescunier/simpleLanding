@@ -2,6 +2,7 @@ import { useLang } from '../i18n'
 import Button from './ui/Button'
 import Reveal from './ui/Reveal'
 import StaffCard from './StaffCard'
+import OperationVisual from './OperationVisual'
 
 function splitResult(result) {
   if (!result) return null
@@ -30,7 +31,7 @@ export default function CasePage({ story }) {
   const ba = splitResult(story.result)
 
   return (
-    <div className="bg-white">
+    <div className="case-detail-v3 bg-white">
       <section className="relative overflow-hidden bg-[var(--ink)] text-white pt-10 pb-14 md:pt-14 md:pb-20">
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.5]"
@@ -83,6 +84,7 @@ export default function CasePage({ story }) {
               </div>
             </Reveal>
 
+            <div className="case-hero-evidence"><OperationVisual kind={story.id} />
             {ba ? (
               <Reveal delay={150} fade={false} className="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:self-center">
                 <div className="rounded-2xl border border-white/10 bg-white/[0.05] p-6 sm:p-7">
@@ -99,6 +101,7 @@ export default function CasePage({ story }) {
                 <p className="m-0 text-[0.95rem] leading-relaxed text-white font-medium">{story.result}</p>
               </div>
             ) : null}
+            </div>
           </div>
         </div>
       </section>

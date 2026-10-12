@@ -1,14 +1,7 @@
 import { useState } from 'react'
 import { useLang } from '../i18n'
 import StaffCard from './StaffCard'
-
-const LANE_AVATAR = {
-  ops: ['#0a7350', '#0b1220'],
-  sales: ['#0e7490', '#0b1220'],
-  content: ['#b45309', '#0b1220'],
-  eng: ['#4b5563', '#0b1220'],
-  compliance: ['#0a7350', '#0b1220'],
-}
+import Portrait from './Portrait'
 
 const LANE_RING = {
   ops: 'ring-accent/50',
@@ -19,7 +12,6 @@ const LANE_RING = {
 }
 
 export function Avatar({ actor, size = 'md', ring = false, ringOffset = 'dark' }) {
-  const [broken, setBroken] = useState(false)
   const cls = {
     sm: 'w-9 h-9 rounded-full text-[10px]',
     md: 'w-12 h-12 rounded-full text-xs',
@@ -30,40 +22,12 @@ export function Avatar({ actor, size = 'md', ring = false, ringOffset = 'dark' }
     xl: 'w-36 h-36 sm:w-44 sm:h-44 rounded-2xl text-2xl',
     hero: 'w-full aspect-[4/5] max-h-[300px] rounded-2xl text-3xl',
   }[size]
-  const initials = (actor.name || '?')
-    .split(/[\s·]+/)
-    .filter((p) => /^[\p{L}]/u.test(p))
-    .map((p) => p[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase()
-  const [tone, base] = LANE_AVATAR[actor.lane] || LANE_AVATAR.ops
   const ringCls = ring
     ? `ring-2 ${LANE_RING[actor.lane] || LANE_RING.ops} ring-offset-2 ${ringOffset === 'light' ? 'ring-offset-white' : 'ring-offset-surface-dark'}`
     : ''
 
-  if (broken) {
-    return (
-      <span
-        className={`${cls} ${ringCls} relative inline-flex items-center justify-center shrink-0 overflow-hidden border border-white/10 text-white font-semibold tracking-wide`}
-        style={{ background: `radial-gradient(circle at 28% 22%, ${tone} 0%, ${base} 78%)` }}
-        aria-label={actor.name}
-      >
-        <span
-          className="pointer-events-none absolute inset-0 opacity-[0.16]"
-          style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.9) 0.6px, transparent 0.6px)', backgroundSize: '6px 6px' }}
-          aria-hidden
-        />
-        <span className="relative">{initials}</span>
-      </span>
-    )
-  }
-
   return (
-    <img
-      src={`/${actor.id}.jpg`}
-      alt={actor.name}
-      onError={() => setBroken(true)}
+    <Portrait actor={actor} size={['sm', 'md', 'picker'].includes(size) ? 96 : 256}
       className={`${cls} ${ringCls} object-cover object-top shrink-0 border border-white/10 bg-surface-card`}
     />
   )
@@ -72,12 +36,13 @@ export function Avatar({ actor, size = 'md', ring = false, ringOffset = 'dark' }
 const LANE_ORDER = ['ops', 'sales', 'content', 'compliance', 'eng']
 
 export default function Actors() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
+  const [filter, setFilter] = useState('all')
   const actors = t.actors.list
   const lanes = LANE_ORDER.filter((lane) => actors.some((a) => a.lane === lane))
 
   return (
-    <section id="agentes" className="relative overflow-hidden py-20 md:py-28 bg-[var(--paper)] border-b border-black/[0.05]">
+    <section id="agentes" className="staff-directory relative overflow-hidden py-20 md:py-28 bg-[var(--paper)] border-b border-black/[0.05]">
       <div className="relative z-[1] max-w-[1180px] mx-auto px-4 sm:px-6 min-w-0">
         <div className="max-w-[760px] mb-12">
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6f7680] m-0 mb-4">{t.actors.eyebrow}</p>
@@ -89,8 +54,12 @@ export default function Actors() {
           <p className="m-0 text-base sm:text-lg leading-relaxed text-[#5b6577] max-w-[60ch]">{t.actors.para}</p>
         </div>
 
+        <div className="staff-filter" role="group" aria-label={lang === 'es' ? 'Filtrar por especialidad' : 'Filter by specialty'}>
+          <button aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>{lang === 'es' ? 'Todo el equipo' : 'Full team'} <span>{actors.length}</span></button>
+          {lanes.map(lane => <button key={lane} aria-pressed={filter === lane} onClick={() => setFilter(lane)}>{t.actors.lanes[lane]} <span>{actors.filter(a => a.lane === lane).length}</span></button>)}
+        </div>
         <div className="space-y-12">
-          {lanes.map((lane) => (
+          {lanes.filter(lane => filter === 'all' || filter === lane).map((lane) => (
             <div key={lane}>
               <div className="flex items-center gap-3 mb-5">
                 <h3 className="m-0 text-sm font-semibold uppercase tracking-[0.12em] text-[#10131a]">

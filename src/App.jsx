@@ -3,17 +3,20 @@ import { LangProvider, useLang } from './i18n'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import Footer from './components/Footer'
-import MobileCtaBar from './components/MobileCtaBar'
+import { DemoProvider, DemoLauncher } from './demo/DemoContext'
 import HomeStaffPreview from './components/HomeStaffPreview'
-import HomePillars from './components/HomePillars'
 import HomeFaq from './components/HomeFaq'
 import HomeClosingCta from './components/HomeClosingCta'
-import HomeProof from './components/HomeProof'
 import HomeShowcase from './components/HomeShowcase'
+import HomeIntelligence from './components/HomeIntelligence'
+import OperationVisual from './components/OperationVisual'
+import FitMap from './components/FitMap'
+import IntegrationExplorer from './components/IntegrationExplorer'
+import OperationsScale from './components/OperationsScale'
+import BusinessModuleExplorer from './components/BusinessModuleExplorer'
+import { siteMetadata } from './siteMetadata'
 
 // Páginas secundarias: code-split (no pesan en el home)
-const HomeStories = lazy(() => import('./components/HomeStories'))
-const HomeConcepts = lazy(() => import('./components/HomeConcepts'))
 const Channels = lazy(() => import('./components/Channels'))
 const IntegrationsCloud = lazy(() => import('./components/IntegrationsCloud'))
 const Problem = lazy(() => import('./components/Problem'))
@@ -94,10 +97,13 @@ function HomePage() {
   return (
     <>
       <Hero />
-      <HomeProof />
-      <HomeStaffPreview />
+      <FitMap />
+      <HomeIntelligence />
       <HomeShowcase />
-      <HomePillars />
+      <BusinessModuleExplorer />
+      <IntegrationExplorer />
+      <OperationsScale />
+      <HomeStaffPreview />
       <HomeFaq />
       <HomeClosingCta />
     </>
@@ -118,6 +124,7 @@ function StrategyPage({ isEs }) {
         ctaPrimaryHref="/plataforma"
         ctaSecondary={isEs ? 'Solicitar reunión' : 'Request meeting'}
         ctaSecondaryHref="/contacto"
+        art={<OperationVisual kind="holding" />}
       />
       <Problem />
       <Thesis />
@@ -130,7 +137,7 @@ function PlatformPage({ isEs }) {
     <>
       <PageIntro
         eyebrow={isEs ? 'Plataforma' : 'Platform'}
-        title={isEs ? 'Una arquitectura para operar, no para mostrar demos.' : 'An architecture made to operate, not to show demos.'}
+        title={isEs ? 'El trabajo conectado. La operación a la vista.' : 'Connected work. Operations in view.'}
         description={isEs
           ? 'Un tablero con toda tu empresa, reportes y alertas proactivas, y un staff digital que atiende todos tus canales conectado a los sistemas que ya usás.'
           : 'One dashboard with your whole company, reports and proactive alerts, and a digital staff that covers every channel, connected to the systems you already use.'}
@@ -139,18 +146,19 @@ function PlatformPage({ isEs }) {
         ctaPrimaryHref="/casos"
         ctaSecondary={isEs ? 'Hablar con el equipo' : 'Talk to the team'}
         ctaSecondaryHref="/contacto"
+        art={<OperationVisual kind="retail" />}
       />
       <Dashboard />
       <PlatformReportsAlerts />
-      <HomeStories />
-      <HomeConcepts />
-      <Channels compact />
       <IntegrationsCloud />
-      <SimpleBotsHub compact />
-      <Solution />
       <Fronts />
-      <Brainiac />
-      <Human />
+      <details className="platform-depth"><summary>{isEs ? 'Explorar arquitectura, canales y supervisión' : 'Explore architecture, channels and oversight'} <span aria-hidden="true">＋</span></summary>
+        <Channels compact />
+        <SimpleBotsHub compact />
+        <Solution />
+        <Brainiac />
+        <Human />
+      </details>
     </>
   )
 }
@@ -170,8 +178,8 @@ function StaffPage({ isEs }) {
         ctaSecondary={isEs ? 'Ver plataforma' : 'See platform'}
         ctaSecondaryHref="/plataforma"
       />
-      <StaffGovernance />
       <Actors />
+      <StaffGovernance />
       <Team />
     </>
   )
@@ -182,15 +190,16 @@ function CasesPage({ isEs }) {
     <>
       <PageIntro
         eyebrow={isEs ? 'Casos' : 'Cases'}
-        title={isEs ? 'Resultados operativos con evidencia.' : 'Operational results with evidence.'}
+        title={isEs ? 'Un mismo equipo. Distintas formas de trabajar.' : 'One team. Different ways of working.'}
         description={isEs
-          ? 'Mostramos mejoras medibles en tiempo, error y capacidad de gestion. Cada caso muestra cómo Simple ayuda a llevar mejor el negocio.'
-          : 'We show measurable improvements in time, error rates, and SME operational capacity. Each case documents how digital staff integrated with real systems.'}
-        highlights={isEs ? ['B2B y B2C', 'Cross-border', 'KPIs verificables'] : ['B2B and B2C', 'Cross-border', 'Verifiable KPIs']}
+          ? 'Explorá los recorridos por rubro: qué información entra, qué prepara el staff y dónde decide tu equipo.'
+          : 'Explore workflows by industry: what information comes in, what the staff prepares and where your team decides.'}
+        highlights={isEs ? ['Recorridos por rubro', 'Sistemas conectados', 'Supervisión humana'] : ['Industry workflows', 'Connected systems', 'Human oversight']}
         ctaPrimary={isEs ? 'Hablar con ventas' : 'Talk to sales'}
         ctaPrimaryHref="/contacto"
         ctaSecondary={isEs ? 'Ver staff' : 'See staff'}
         ctaSecondaryHref="/staff"
+        art={<OperationVisual kind="hoteleria" />}
       />
       <UseCases />
     </>
@@ -237,9 +246,36 @@ function Router() {
 
   const isPitch = path.startsWith('/pitch')
   const subpage = actor || story
-  const hideMobileCta = isPitch
+  const hideDemo = isPitch || path === '/contacto' || ['/privacidad', '/privacy', '/terminos', '/terms'].includes(path)
 
   useEffect(() => {
+    const meta = siteMetadata[isEs ? 'es' : 'en']
+    const section = ['/privacidad', '/privacy'].includes(path) ? meta.privacy : ['/terminos', '/terms'].includes(path) ? meta.terms : null
+    const title = section ? `${section} · ${meta.title}` : meta.title
+    document.title = title
+    for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
+      document.querySelector(selector)?.setAttribute('content', title)
+    }
+    for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+      document.querySelector(selector)?.setAttribute('content', meta.description)
+    }
+  }, [path, isEs])
+
+  useEffect(() => {
+    if (window.location.hash && !isPitch) {
+      let id
+      try { id = decodeURIComponent(window.location.hash.slice(1)) } catch { return }
+      const scroll = () => {
+        const target = document.getElementById(id)
+        if (!target) return false
+        target.scrollIntoView({ behavior: 'instant', block: 'start' })
+        return true
+      }
+      if (scroll()) return
+      const observer = new MutationObserver(() => { if (scroll()) observer.disconnect() })
+      observer.observe(document.body, { childList: true, subtree: true })
+      return () => observer.disconnect()
+    }
     if (isPitch || subpage || path !== '/') {
       window.scrollTo({ top: 0 })
       return
@@ -279,14 +315,15 @@ function Router() {
 
   return (
     <>
+      <a className="skip-content" href="#main-content">{isEs ? 'Saltar al contenido' : 'Skip to content'}</a>
       <Header />
-      <main className="relative min-w-0 overflow-x-hidden pb-20 md:pb-0">
+      <main id="main-content" tabIndex={-1} className="relative min-w-0 overflow-x-hidden">
         <div className="relative z-[1]">
           <Suspense fallback={<div className="min-h-[60vh]" aria-hidden="true" />}>{content}</Suspense>
         </div>
       </main>
       <Footer />
-      <MobileCtaBar hidden={hideMobileCta} />
+      {!hideDemo && <DemoLauncher />}
     </>
   )
 }
@@ -294,7 +331,7 @@ function Router() {
 export default function App() {
   return (
     <LangProvider>
-      <Router />
+      <DemoProvider><Router /></DemoProvider>
     </LangProvider>
   )
 }

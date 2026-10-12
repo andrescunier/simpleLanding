@@ -35,10 +35,10 @@ export default function Button({
   const pad = showArrow
     ? (tall ? 'pl-3.5 pr-1 gap-2' : 'pl-5 pr-1.5 gap-3')
     : (tall ? 'px-4' : 'px-5')
-  const height = tall ? 'h-9 text-[13px]' : 'h-11 text-sm'
+  const height = tall ? 'min-h-9 py-2 text-[13px]' : 'min-h-11 py-2 text-sm'
 
   const cls = [
-    'inline-flex items-center justify-center font-semibold rounded-full transition-all duration-200',
+    'inline-flex max-w-full items-center justify-center font-semibold rounded-full transition-all duration-200',
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--voltage)]/45',
     height,
     pad,
@@ -48,7 +48,7 @@ export default function Button({
 
   const content = (
     <>
-      <span className={showArrow ? 'truncate' : undefined}>{children}</span>
+      <span className="min-w-0 whitespace-normal break-words leading-normal">{children}</span>
       {showArrow && <ArrowIcon size={size} />}
     </>
   )

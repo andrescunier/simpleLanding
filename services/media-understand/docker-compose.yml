@@ -8,7 +8,7 @@ networks:
 services:
   media-understand:
     build: .
-    image: media-understand:0.1.0
+    image: media-understand:0.3.0
     container_name: media-understand
     restart: unless-stopped
     env_file:
@@ -16,7 +16,8 @@ services:
     environment:
       EVOLUTION_BASE_URL: http://evolution-api:8080
       REQUEST_TIMEOUT_SECONDS: "120"
-    mem_limit: 256m
+      CV_CONFIDENCE_OK: "0.55"
+    mem_limit: 768m
     networks:
       - cumar
     healthcheck:

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import BrandLogo from './BrandLogo'
+import OperationVisual from './OperationVisual'
 
 const TOTAL = 12
 
@@ -25,7 +26,7 @@ function parseSlide(hash) {
 function Shell({ dark, kicker, children }) {
   return (
     <section
-      className={`relative flex h-[100dvh] w-full shrink-0 flex-col overflow-hidden ${
+      className={`pitch-shell relative flex w-full shrink-0 flex-col ${
         dark ? 'bg-[#080c12] text-white' : 'bg-[#FAFAF9] text-[#0F1419]'
       }`}
     >
@@ -153,6 +154,7 @@ function FrontsMap() {
 function SlideCover() {
   return (
     <Shell dark kicker="Pitch · v8">
+      <div className="pitch-cover-grid"><div>
       <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-[#d9f5ea]/70">
         IA + data first
       </p>
@@ -171,6 +173,7 @@ function SlideCover() {
       <p className="mt-6 text-sm text-white/60">
         10 módulos en producción. Una API pública en vivo.
       </p>
+      </div><OperationVisual kind="holding" /></div>
     </Shell>
   )
 }
@@ -406,7 +409,7 @@ function SlideHire() {
 
 function SlidePricing() {
   const tiers = [
-    { tag: 'Cloud', price: 'USD 200 /mes', d: 'Infraestructura Simple, cupo de tokens, staff y Brainiac incluidos.' },
+    { tag: 'Cloud', price: 'Desde USD 200 /mes', d: 'Infraestructura Simple y staff. Cupo, excedentes, alcance y puesta en marcha a confirmar en la propuesta.' },
     { tag: 'On-premise', price: 'A medida', d: 'En tu entorno. Datos y red bajo tu control.' },
     { tag: 'Grandes cuentas', price: '% por transacción', d: 'El costo se alinea al resultado, no a una licencia fija.' },
   ]
@@ -435,7 +438,7 @@ function SlideClose() {
   return (
     <Shell dark kicker="Siguiente paso">
       <h2 className="max-w-[16ch] text-[clamp(2.2rem,5.5vw,4rem)] font-semibold leading-[1.02] tracking-[-0.05em]">
-        Tu primer puesto digital, en 30 minutos.
+        Diseñemos tu primer puesto digital.
       </h2>
       <p className="mt-6 max-w-[560px] text-lg text-white/55">
         Contanos qué objetivo querés cumplir. Te mostramos el circuito sobre tu operación real.
@@ -484,6 +487,7 @@ export default function PitchDeck() {
   useEffect(() => {
     if (print) return undefined
     const onKey = (e) => {
+      if (e.target instanceof Element && e.target.closest('button, a, input, textarea, select')) return
       if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
         e.preventDefault()
         go(index + 1)
@@ -521,7 +525,7 @@ export default function PitchDeck() {
   return (
     <div className="relative min-h-[100dvh] bg-[#080c12]">
       <Slide />
-      <nav className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-center justify-between px-6 py-5 md:px-10">
+      <nav aria-label="Diapositivas" className="pitch-controls pointer-events-none inset-x-0 bottom-0 z-10 flex items-center justify-between px-6 py-5 md:px-10">
         <a
           href="/"
           className="pointer-events-auto text-xs text-white/60 transition-colors hover:text-white/80"

@@ -1,5 +1,7 @@
 import { useLang } from '../i18n'
+import { useDemo } from '../demo/DemoContext'
 import SectionHeader from './ui/SectionHeader'
+import Button from './ui/Button'
 
 function Check({ accent }) {
   return (
@@ -12,18 +14,15 @@ function Check({ accent }) {
 }
 
 export default function Pricing() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
+  const { setSelection } = useDemo()
   const p = t.pricing
 
   return (
-    <section id="precios" className="relative overflow-hidden border-b border-black/[0.05] bg-white py-20 md:py-28">
+    <section id="precios" className="pricing-v3 relative overflow-hidden border-b border-black/[0.05] bg-white py-20 md:py-28">
       <div className="relative z-[1] max-w-[1180px] mx-auto px-4 sm:px-6 min-w-0">
         <SectionHeader center eyebrow={p.eyebrow} title={p.h2} para={p.para} className="!mb-8" />
-        {p.anchor && (
-          <p className="mx-auto mb-12 m-0 max-w-[720px] rounded-2xl border border-[#0a7350]/20 bg-[#e8f7f0] px-6 py-4 text-center text-[0.95rem] font-medium text-[#10131a] leading-relaxed">
-            {p.anchor}
-          </p>
-        )}
+        <p className="pricing-scope-note">{lang === 'es' ? 'Cada propuesta define cuentas, conexiones, automatizaciones, consumo y puesta en marcha. No es uso ilimitado.' : 'Every proposal defines accounts, connections, automations, usage and setup. Usage is not unlimited.'}</p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
           {p.tiers.map((tier, i) => {
@@ -31,7 +30,7 @@ export default function Pricing() {
             return (
               <div
                 key={tier.tag}
-                className={`flex flex-col rounded-2xl border p-7 ${
+                className={`pricing-tier ${featured ? 'is-featured' : ''} flex flex-col rounded-2xl border p-7 ${
                   featured
                     ? 'border-[#0a7350]/30 bg-white shadow-[0_24px_60px_-20px_rgba(30,201,138,0.35)] ring-1 ring-[#0a7350]/15'
                     : 'border-black/[0.07] bg-[#f7f8f5]'
@@ -55,6 +54,11 @@ export default function Pricing() {
                     </li>
                   ))}
                 </ul>
+                <Button href="/contacto" onClick={() => {
+                  if (Number.isInteger(i) && i >= 0 && i < p.tiers.length) {
+                    setSelection(current => ({ ...current, planIndex: i }))
+                  }
+                }} variant={featured ? 'pill' : 'secondary'} className="mt-7 w-full">{lang === 'es' ? 'Consultar este plan' : 'Ask about this plan'}</Button>
               </div>
             )
           })}

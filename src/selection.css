@@ -1,0 +1,28 @@
+/* Optional contact selection: no layout or motion changes outside these controls. */
+.integration-selected-count { color: #285e40; font-weight: 600; }
+.integration-catalog .integration-select {
+  min-height: 44px;
+  max-width: 100%;
+  margin-top: 14px;
+  padding: 8px 12px;
+  border: 1px solid #759a66;
+  border-radius: 12px;
+  background: white;
+  color: #285e40;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.integration-catalog .integration-select[aria-pressed="true"] { background: #17392b; border-color: #17392b; color: white; }
+.contact-selection { min-width: 0; padding: 18px; border: 1px solid #bdcdb7; border-radius: 12px; background: #f3f6ef; color: #17392b; overflow-wrap: anywhere; }
+.contact-selection ul { margin: 12px 0; padding-left: 20px; font-size: 14px; line-height: 1.6; }
+.contact-selection p { margin: 12px 0; color: #415947; font-size: 13px; line-height: 1.6; }
+.selection-consent { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding-block: 10px; font-size: 14px; line-height: 1.5; cursor: pointer; }
+.selection-consent input { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 2px; accent-color: #0a7350; }
+.selection-remove { min-height: 44px; padding: 8px 0; color: #096543; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.integration-select:focus-visible, .selection-remove:focus-visible, .selection-consent input:focus-visible { outline: 2px solid #0a7350; outline-offset: 3px; }
+.contact-selection:has(input:disabled) { opacity: .65; }
+.contact-selection input:disabled, .contact-selection button:disabled { cursor: wait; }

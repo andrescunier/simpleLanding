@@ -1,0 +1,30 @@
+# Temporary override: host user cannot read /opt/docker/secrets (mode 600 root).
+# Deploy copies secrets via docker volume mount into /tmp/media-understand.env first.
+name: media-understand
+
+networks:
+  cumar:
+    external: true
+    name: docker_cumar
+
+services:
+  media-understand:
+    build: .
+    image: media-understand:0.3.0
+    container_name: media-understand
+    restart: unless-stopped
+    env_file:
+      - /tmp/media-understand.env
+    environment:
+      EVOLUTION_BASE_URL: http://evolution-api:8080
+      REQUEST_TIMEOUT_SECONDS: "120"
+      CV_CONFIDENCE_OK: "0.55"
+    mem_limit: 768m
+    networks:
+      - cumar
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8089/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s

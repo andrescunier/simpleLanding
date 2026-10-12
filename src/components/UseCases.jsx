@@ -1,6 +1,7 @@
 import { useLang } from '../i18n'
 import SectionHeader from './ui/SectionHeader'
 import { Avatar } from './Actors'
+import CaseCover from './CaseCover'
 
 export default function UseCases() {
   const { t } = useLang()
@@ -20,8 +21,9 @@ export default function UseCases() {
               <a
                 key={s.id}
                 href={`/casos/${s.id}`}
-                className="group no-underline flex flex-col rounded-2xl border border-black/[0.07] bg-[#f7f8f5] p-7 hover:bg-white hover:border-[#0a7350]/30 hover:shadow-[0_14px_36px_rgba(30,201,138,0.10)] hover:-translate-y-0.5 transition-all"
+                className="case-editorial-card group no-underline flex flex-col rounded-2xl border border-black/[0.07] bg-[#f7f8f5] p-7 hover:bg-white hover:border-[#0a7350]/30 hover:-translate-y-0.5 transition-all"
               >
+                <CaseCover kind={s.id} />
                 <div className="flex items-center justify-between gap-3 mb-5">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6f7680]">{s.sector}</span>
                   <span className="text-[11px] font-semibold tabular-nums text-[#0a7350]">{String(i + 1).padStart(2, '0')}</span>

@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@import "./landing-v2.css";
+@import "./visual-refinement.css";
+@import "./ecosystem.css";
 
 :root {
   --ink: #10131a;
@@ -6,12 +9,12 @@
   --voltage: #1ec98a;
   --voltage-deep: #0a7350;
   --font-sans: 'Outfit', 'Segoe UI', sans-serif;
-  --font-display: 'Syne', 'Outfit', sans-serif;
+  --font-display: 'Outfit', 'Segoe UI', sans-serif;
 }
 
 @theme {
   --font-sans: 'Outfit', 'Segoe UI', sans-serif;
-  --font-display: 'Syne', 'Outfit', sans-serif;
+  --font-display: 'Outfit', 'Segoe UI', sans-serif;
 
   --color-surface-light: #f2f3f0;
   --color-surface-muted: #e6e8e2;
@@ -65,7 +68,8 @@ img[class*="w-"] {
 h1, h2, h3, h4 {
   font-family: var(--font-display);
   font-weight: 600;
-  font-feature-settings: 'cv02', 'cv03', 'cv04';
+  font-feature-settings: normal;
+  overflow-wrap: anywhere;
 }
 
 a {
@@ -76,7 +80,7 @@ a {
   font-size: clamp(1.9rem, 4vw, 2.9rem);
   font-weight: 700;
   letter-spacing: -0.04em;
-  line-height: 1.05;
+  line-height: 1.2;
 }
 
 .section-para {

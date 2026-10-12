@@ -1,4 +1,10 @@
 node_modules
+dist
+test-results
+playwright-report
+tests
+.vscode
+_*.png
 .git
 services
 _tmp_*

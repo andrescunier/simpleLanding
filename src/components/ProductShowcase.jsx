@@ -30,9 +30,9 @@ export default function ProductShowcase() {
           transition={{ duration: 0.5 }}
           className="relative mx-auto max-w-[880px] min-h-[240px] sm:min-h-[320px] md:min-h-[380px]"
         >
-          <div className="absolute left-0 top-4 sm:top-8 w-[72%] sm:w-[68%] rounded-xl overflow-hidden border border-border shadow-lg bg-[#0B0E14] z-[1]">
-            <img src="/preview-dashboard.png" alt={s.dashboardAlt} className="w-full h-auto block object-cover object-top" loading="lazy" />
-          </div>
+          <a href="https://dash.cumar.com.ar/" target="_blank" rel="noopener noreferrer" className="absolute left-0 top-4 sm:top-8 w-[72%] sm:w-[68%] rounded-xl overflow-hidden border border-border shadow-lg bg-white z-[1]">
+            <img src="/fronts/dash.jpg" alt={s.dashboardAlt} className="w-full h-auto block object-cover object-top" loading="lazy" />
+          </a>
           <div className="absolute right-0 bottom-0 w-[58%] sm:w-[52%] rounded-xl overflow-hidden border border-border shadow-xl bg-white z-[2]">
             <img src="/preview-front.png" alt={s.frontAlt} className="w-full h-auto block object-cover object-top" loading="lazy" />
           </div>

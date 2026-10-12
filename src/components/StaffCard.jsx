@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import Portrait from './Portrait'
 
 const LANE_DOT = {
   ops: 'bg-[var(--voltage)]',
@@ -9,35 +9,24 @@ const LANE_DOT = {
 }
 
 export default function StaffCard({ actor, cta, className = '' }) {
-  const [broken, setBroken] = useState(false)
   const name = actor.name.split(' · ')[0]
   const dot = LANE_DOT[actor.lane] || LANE_DOT.ops
 
   return (
     <a
       href={`/actor/${actor.id}`}
-      className={`group card-hover flex flex-col overflow-hidden rounded-[1.4rem] border border-black/[0.07] bg-white no-underline shadow-[0_10px_34px_-16px_rgba(16,19,26,0.25)] hover:border-[var(--voltage)]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--voltage)] ${className}`}
+      data-lane={actor.lane}
+      className={`staff-editorial-card group card-hover flex flex-col overflow-hidden rounded-[1.4rem] border border-black/[0.07] bg-white no-underline hover:border-[var(--voltage)]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--voltage)] ${className}`}
     >
       <div className="relative aspect-[4/5] overflow-hidden bg-[#161a22]">
-        {!broken ? (
-          <img
-            src={`/${actor.id}.jpg`}
-            alt={actor.name}
-            loading="lazy"
-            decoding="async"
-            onError={() => setBroken(true)}
+          <Portrait actor={actor} size={480}
             className="block h-full w-full object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
           />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center text-3xl font-bold text-white/70">
-            {name.slice(0, 1)}
-          </div>
-        )}
         <div
           className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#10131a]/85 to-transparent"
           aria-hidden="true"
         />
-        <span className="absolute left-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-white backdrop-blur">
+        <span className="staff-role-badge absolute left-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-[#10131a]/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-white">
           <span className={`inline-block h-1.5 w-1.5 rounded-full ${dot}`} aria-hidden="true" />
           {actor.badge}
         </span>

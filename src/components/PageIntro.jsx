@@ -19,7 +19,7 @@ export default function PageIntro({
 }) {
   return (
     <section
-      className={`relative overflow-hidden bg-[var(--ink)] text-white ${
+      className={`page-intro-v3 relative overflow-hidden bg-[var(--ink)] text-white ${
         compact ? 'pt-12 pb-10 md:pt-16 md:pb-14' : 'pt-14 pb-14 md:pt-20 md:pb-20'
       }`}
     >
@@ -44,7 +44,7 @@ export default function PageIntro({
       />
 
       <div className="relative z-[1] mx-auto min-w-0 max-w-[1180px] px-4 sm:px-6">
-        <div className={`grid grid-cols-1 items-center gap-10 ${art ? 'lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]' : ''}`}>
+        <div className={`page-intro-layout grid grid-cols-1 items-center gap-10 ${art ? 'has-art lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]' : ''}`}>
           <Reveal stagger={80} fade={false} className="min-w-0 max-w-[760px]">
             {eyebrow ? (
               <p className="m-0 mb-5 inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60">

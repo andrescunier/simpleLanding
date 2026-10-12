@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { useLang } from '../i18n'
 import { legal } from '../legal/content'
 
@@ -6,14 +5,6 @@ export default function LegalPage({ kind }) {
   const { lang } = useLang()
   const pack = legal[lang] || legal.es
   const doc = pack[kind]
-
-  useEffect(() => {
-    if (!doc) return
-    document.title = `${doc.title} · Simple`
-    return () => {
-      document.title = 'Simple Intelligent Innovation'
-    }
-  }, [doc])
 
   if (!doc) return null
 
@@ -42,6 +33,9 @@ export default function LegalPage({ kind }) {
               ))}
             </ul>
           </nav>
+          <details className="legal-mobile-toc lg:hidden"><summary>{lang === 'es' ? 'En esta página' : 'On this page'}</summary>
+            <nav aria-label={lang === 'es' ? 'Índice del documento' : 'Document contents'}>{doc.sections.map(section => <a key={section.id} href={`#${section.id}`}>{section.title}</a>)}</nav>
+          </details>
         </aside>
 
         <div className="min-w-0 max-w-[46rem]">

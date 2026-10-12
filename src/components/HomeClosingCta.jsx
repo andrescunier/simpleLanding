@@ -3,7 +3,7 @@ import Button from './ui/Button'
 import Reveal from './ui/Reveal'
 
 export default function HomeClosingCta() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const { closing } = t.home
 
   return (
@@ -25,7 +25,7 @@ export default function HomeClosingCta() {
       <Reveal stagger={90} className="relative z-[1] mx-auto max-w-[1180px] px-4 text-center sm:px-6">
         <p className="m-0 mb-5 inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.05] px-3.5 py-1.5 text-sm font-medium text-white">
           <span className="h-1.5 w-1.5 rounded-full bg-[var(--voltage)]" aria-hidden="true" />
-          {closing.chip}
+          {lang === 'es' ? 'Tu operación, no otra herramienta aislada' : 'Your operation, not another isolated tool'}
         </p>
         <h2
           className="m-0 mx-auto mb-4 max-w-[18ch] text-[clamp(1.9rem,4.2vw,3rem)] font-semibold leading-[1.02] tracking-[-0.04em]"
@@ -39,9 +39,6 @@ export default function HomeClosingCta() {
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Button href="/contacto" variant="pill" className="!h-12 !px-8 !text-base">
             {closing.cta}
-          </Button>
-          <Button href="/precios" variant="outline" className="!h-12 !px-6">
-            {closing.ctaSecondary}
           </Button>
         </div>
         <p className="m-0 mt-5 text-xs text-white/55">{closing.fine}</p>

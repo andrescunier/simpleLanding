@@ -40,7 +40,7 @@ function WhatsAppThread({ thread, badge }) {
 }
 
 export default function Fronts() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const f = t.fronts
   const flows = f.gallery.filter((g) => g.lane === 'flow')
   const dash = f.gallery.find((g) => g.id === 'dash')
@@ -63,6 +63,7 @@ export default function Fronts() {
                 key={op.id}
                 type="button"
                 onClick={() => setLane(op.id)}
+                aria-pressed={on}
                 className={`rounded-full py-2.5 px-1 text-[11px] font-semibold tracking-tight ${
                   on ? 'bg-accent text-white' : 'bg-white text-text-primary border border-black/[0.08]'
                 }`}
@@ -84,6 +85,7 @@ export default function Fronts() {
                 key={op.id}
                 type="button"
                 onClick={() => setLane(op.id)}
+                aria-pressed={on}
                 className={`text-left rounded-2xl border px-5 py-5 transition-all min-h-[132px] ${
                   on
                     ? 'border-[#0a7350]/40 bg-[#e8f7f0] shadow-[0_12px_32px_rgba(30,201,138,0.10)]'
@@ -110,6 +112,7 @@ export default function Fronts() {
                   key={g.id}
                   type="button"
                   onClick={() => setFlowIdx(i)}
+                  aria-pressed={i === flowIdx}
                   className={`snap-start shrink-0 rounded-full px-3.5 py-2 text-xs font-medium border transition-colors ${
                     i === flowIdx
                       ? 'bg-accent text-white border-transparent'
@@ -129,6 +132,7 @@ export default function Fronts() {
                   key={w.id}
                   type="button"
                   onClick={() => setWaIdx(i)}
+                  aria-pressed={i === waIdx}
                   className={`snap-start shrink-0 rounded-full px-3.5 py-2 text-xs font-medium border transition-colors ${
                     i === waIdx
                       ? 'bg-accent text-white border-transparent'
@@ -149,8 +153,8 @@ export default function Fronts() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.22 }}
             >
-              {lane === 'whatsapp' && <WhatsAppThread thread={thread} badge={f.liveBadge} />}
-              {lane === 'dash' && dash && (
+              {lane === 'whatsapp' && <WhatsAppThread thread={thread} badge={lang === 'es' ? 'Conversación de ejemplo' : 'Sample conversation'} />}
+              {lane === 'dash' && dash && (<div className="dashboard-original">
                 <PreviewScreenshot
                   src={dash.image}
                   alt={dash.alt}
@@ -158,10 +162,10 @@ export default function Fronts() {
                   badge={f.liveBadge}
                   dark
                   url={dash.url}
-                  aspect="aspect-[5/4] md:aspect-[16/9]"
+                  fullHeight
                   objectPosition="object-top"
                 />
-              )}
+              </div>)}
               {lane === 'flows' && (
                 <PreviewScreenshot
                   src={flow.image}

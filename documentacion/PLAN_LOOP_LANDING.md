@@ -2,6 +2,18 @@
 
 Referencia de calidad: [getdarwin.ai/es](https://www.getdarwin.ai/es). No copiar: igualar **síntesis, claridad de conceptos, componentes y animaciones**.
 
+## Actualización publicada · 2026-09-19 · 12:30 UTC
+
+Ecosistema explícito: ecommerce, pagos, conversaciones, datos, ERP y CRM. Título/metadata y tarjeta social «IA para el trabajo de todos los días». Versión `20260919T123002Z-aba0ddba`, 72 pruebas públicas aprobadas. [Estado y rollback](RELEASE_PULIDO_2026-09-19.md).
+
+## Último pulido publicado · 2026-09-19 · 12:05 UTC
+
+[Detalle y rollback](RELEASE_PULIDO_2026-09-19.md). 32 marcas, sin referencia comercial a n8n en home, operación centralizada, más movimiento finito, footer sin enlaces repetidos y titular con descendentes completos. Versión `20260919T120519Z-256b44aa`; 70 pruebas de navegador aprobadas contra producción. Mantiene la demo guiada y los límites de integración.
+
+## Estado actual · 2026-09-19 · tres loops publicados
+
+[Release de ecosistema](RELEASE_ECOSISTEMA_2026-09-19.md): home sin precio repetido, 22 conexiones explorables con alcance explícito, automatizaciones animadas, multitenant, multimoneda y análisis. Rediseño global y demo guiada publicados con autorización. 68 pruebas de navegador aprobadas tanto localmente como en producción; 4 unitarias. Versión pública `20260919T030732Z-b78f478b`. Backend de chat libre pendiente. Los loops siguientes son historial, no certificación de calidad visual absoluta ni mediciones actuales de Lighthouse.
+
 ## Estado 2026-09-17 · loop 1 completo (10/10 en producción)
 
 Lighthouse mobile (preview local): **Perf 92 · A11y 100 · BP 100 · SEO 100**. Bundle inicial 646 → 368 KB (EN bajo demanda, páginas secundarias con `lazy`).

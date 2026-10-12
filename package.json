@@ -6,7 +6,11 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test tests/contact.test.js",
+    "test:e2e": "playwright test",
+    "assets:prepare": "node scripts/prepare-visual-assets.mjs",
+    "review:captures": "node scripts/review-visual-captures.mjs"
   },
   "dependencies": {
     "framer-motion": "^11.18.0",
@@ -14,8 +18,12 @@
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.63.0",
     "@tailwindcss/vite": "^4.1.6",
     "@vitejs/plugin-react": "^4.4.1",
+    "sharp": "^0.35.4",
+    "simple-icons": "^16.31.0",
     "tailwindcss": "^4.1.6",
     "vite": "^6.3.5"
   }

@@ -8,6 +8,9 @@
   <url><loc>https://simple.cumar.com.ar/casos/alimentos</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://simple.cumar.com.ar/casos/hoteleria</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://simple.cumar.com.ar/casos/holding</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://simple.cumar.com.ar/casos/oficios</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://simple.cumar.com.ar/casos/prestamos</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://simple.cumar.com.ar/casos/obra</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://simple.cumar.com.ar/precios</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://simple.cumar.com.ar/contacto</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://simple.cumar.com.ar/privacidad</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>

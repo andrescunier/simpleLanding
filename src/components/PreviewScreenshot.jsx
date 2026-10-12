@@ -1,3 +1,6 @@
+import { useEffect, useId, useRef, useState } from 'react'
+import { useLang } from '../i18n'
+
 function PreviewShell({ label, badge, children, dark = false }) {
   return (
     <div
@@ -41,28 +44,55 @@ export default function PreviewScreenshot({
   src,
   alt,
   label,
-  badge,
   dark = false,
   url,
   aspect = 'aspect-[16/10]',
   objectPosition = 'object-top',
   fullHeight = false,
 }) {
+  const { lang } = useLang()
+  const es = lang === 'es'
+  const dialog = useRef(null)
+  const trigger = useRef(null)
+  const titleId = useId()
+  const [open, setOpen] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const [original, setOriginal] = useState(false)
+  const optimized = /^\/fronts\/[^/]+\.(jpg|png)$/.test(src) ? src.replace('/fronts/', '/screens/').replace(/\.(jpg|png)$/, '.webp') : src
+  useEffect(() => { setFailed(false); setOriginal(false) }, [src])
+  useEffect(() => {
+    if (!open) return
+    const element = dialog.current
+    const overflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    element.showModal()
+    return () => { element.close(); document.body.style.overflow = overflow; trigger.current?.focus() }
+  }, [open])
   return (
-    <PreviewShell label={label} badge={badge} dark={dark}>
+    <figure className="media-figure">
+    <PreviewShell label={label} badge={es ? 'Captura de producto' : 'Product screenshot'} dark={dark}>
       <div className={`overflow-hidden ${dark ? 'bg-[#0B0E14]' : 'bg-[#F4F5F7]'}`}>
         {url && <BrowserChrome dark={dark} url={url} />}
+        {failed ? <div className="media-unavailable">{es ? 'Vista no disponible' : 'Preview unavailable'}</div> : <button type="button" className="media-trigger" onClick={event => { trigger.current = event.currentTarget; setOpen(true) }} aria-label={`${es ? 'Ampliar' : 'Enlarge'}: ${label || alt}`}>
         <div className={fullHeight ? 'w-full' : `${aspect} w-full relative`}>
           <img
-            src={src}
+            src={original ? src : optimized}
             alt={alt}
+            onError={() => original ? setFailed(true) : setOriginal(true)}
             className={`w-full ${fullHeight ? 'h-auto block' : `h-full ${objectPosition} object-cover`}`}
             loading="lazy"
             decoding="async"
           />
         </div>
+        </button>}
       </div>
+      <div className="media-caption"><span>{es ? 'Captura de referencia · no es una sesión en vivo' : 'Reference screenshot · not a live session'}</span>{!failed && <button type="button" onClick={event => { trigger.current = event.currentTarget; setOpen(true) }}>{es ? 'Ampliar ↗' : 'Enlarge ↗'}</button>}</div>
     </PreviewShell>
+    <dialog className="media-dialog" ref={dialog} aria-labelledby={titleId} onCancel={() => setOpen(false)} onClose={() => setOpen(false)}>
+      <div className="media-dialog-bar"><h2 id={titleId}>{label || alt}</h2><button type="button" autoFocus onClick={() => setOpen(false)} aria-label={es ? 'Cerrar imagen' : 'Close image'}>×</button></div>
+      {open && <img src={src} alt={alt} decoding="async" />}
+    </dialog>
+    </figure>
   )
 }
 

@@ -1,0 +1,218 @@
+[
+  {
+    "id": "shopify",
+    "name": "Shopify",
+    "via": "n8n",
+    "source": "https://n8n.io/integrations/shopify/",
+    "iconSource": "Simple Icons 16.31.0"
+  },
+  {
+    "id": "woocommerce",
+    "name": "WooCommerce",
+    "via": "n8n",
+    "source": "https://n8n.io/integrations/woocommerce/",
+    "iconSource": "Simple Icons 16.31.0"
+  },
+  {
+    "id": "mercadolibre",
+    "name": "Mercado Libre",
+    "via": "api",
+    "source": "https://developers.mercadolibre.com.ar/"
+  },
+  {
+    "id": "tiendanube",
+    "name": "Tiendanube",
+    "via": "api",
+    "source": "https://dev.tiendanube.com/"
+  },
+  {
+    "id": "vtex",
+    "name": "VTEX",
+    "via": "api",
+    "source": "https://developers.vtex.com/",
+    "iconSource": "Simple Icons 16.31.0"
+  },
+  {
+    "id": "bigcommerce",
+    "name": "BigCommerce",
+    "via": "api",
+    "source": "https://developer.bigcommerce.com/",
+    "iconSource": "Simple Icons 16.31.0"
+  },
+  {
+    "id": "prestashop",
+    "name": "PrestaShop",
+    "via": "api",
+    "source": "https://devdocs.prestashop-project.org/9/webservice/",
+    "iconSource": "Simple Icons 16.31.0"
+  },
+  {
+    "id": "tango",
+    "name": "Tango",
+    "via": "simple"
+  },
+  {
+    "id": "xubio",
+    "name": "Xubio",
+    "via": "simple"
+  },
+  {
+    "id": "hubspot",
+    "name": "HubSpot",
+    "via": "n8n",
+    "source": "https://n8n.io/integrations/hubspot/",
+    "iconSource": "Simple Icons 16.31.0"
+  },
+  {
+    "id": "stripe",
+    "name": "Stripe",
+    "via": "n8n",
+    "source": "https://n8n.io/integrations/stripe/",
+    "iconSource": "Simple Icons 16.31.0"
+  },
+  {
+    "id": "paypal",
+    "name": "PayPal",
+    "via": "n8n",
+    "source": "https://n8n.io/integrations/paypal/",
+    "iconSource": "Simple Icons 16.31.0"
+  },
+  {
+    "id": "mercadopago",
+    "name": "Mercado Pago",
+    "via": "api",
+    "source": "https://www.mercadopago.com.ar/developers/",
+    "iconSource": "Simple Icons 16.31.0"
+  },
+  {
+    "id": "googlesheets",
+    "name": "Google Sheets",
+    "via": "n8n",
+    "source": "https://n8n.io/integrations/google-sheets/",
+    "iconSource": "Simple Icons 16.31.0"
+  },
+  {
+    "id": "googledrive",
+    "name": "Google Drive",
+    "via": "n8n",
+    "source": "https://n8n.io/integrations/google-drive/",
+    "iconSource": "Simple Icons 16.31.0"
+  },
+  {
+    "id": "airtable",
+    "name": "Airtable",
+    "via": "n8n",
+    "source": "https://n8n.io/integrations/airtable/",
+    "iconSource": "Simple Icons 16.31.0"
+  },
+  {
+    "id": "notion",
+    "name": "Notion",
+    "via": "n8n",
+    "source": "https://n8n.io/integrations/notion/",
+    "iconSource": "Simple Icons 16.31.0"
+  },
+  {
+    "id": "postgresql",
+    "name": "PostgreSQL",
+    "via": "n8n",
+    "source": "https://n8n.io/integrations/postgres/",
+    "iconSource": "Simple Icons 16.31.0"
+  },
+  {
+    "id": "mysql",
+    "name": "MySQL",
+    "via": "n8n",
+    "source": "https://n8n.io/integrations/mysql/",
+    "iconSource": "Simple Icons 16.31.0"
+  },
+  {
+    "id": "whatsapp",
+    "name": "WhatsApp",
+    "via": "simple"
+  },
+  {
+    "id": "gmail",
+    "name": "Gmail",
+    "via": "n8n",
+    "source": "https://n8n.io/integrations/gmail/",
+    "iconSource": "Simple Icons 16.31.0"
+  },
+  {
+    "id": "telegram",
+    "name": "Telegram",
+    "via": "n8n",
+    "source": "https://n8n.io/integrations/telegram/",
+    "iconSource": "Simple Icons 16.31.0"
+  },
+  {
+    "id": "zoom",
+    "name": "Zoom",
+    "via": "n8n",
+    "source": "https://n8n.io/integrations/zoom/",
+    "iconSource": "Simple Icons 16.31.0"
+  },
+  {
+    "id": "mailchimp",
+    "name": "Mailchimp",
+    "via": "n8n",
+    "source": "https://n8n.io/integrations/mailchimp/",
+    "iconSource": "Simple Icons 16.31.0"
+  },
+  {
+    "id": "brevo",
+    "name": "Brevo",
+    "via": "n8n",
+    "source": "https://n8n.io/integrations/brevo/",
+    "iconSource": "Simple Icons 16.31.0"
+  },
+  {
+    "id": "odoo",
+    "name": "Odoo",
+    "via": "n8n",
+    "source": "https://n8n.io/integrations/odoo/",
+    "iconSource": "Simple Icons 16.31.0"
+  },
+  {
+    "id": "zendesk",
+    "name": "Zendesk",
+    "via": "n8n",
+    "source": "https://n8n.io/integrations/zendesk/",
+    "iconSource": "Simple Icons 16.31.0"
+  },
+  {
+    "id": "trello",
+    "name": "Trello",
+    "via": "n8n",
+    "source": "https://n8n.io/integrations/trello/",
+    "iconSource": "Simple Icons 16.31.0"
+  },
+  {
+    "id": "asana",
+    "name": "Asana",
+    "via": "n8n",
+    "source": "https://n8n.io/integrations/asana/",
+    "iconSource": "Simple Icons 16.31.0"
+  },
+  {
+    "id": "clickup",
+    "name": "ClickUp",
+    "via": "n8n",
+    "source": "https://n8n.io/integrations/clickup/",
+    "iconSource": "Simple Icons 16.31.0"
+  },
+  {
+    "id": "dropbox",
+    "name": "Dropbox",
+    "via": "n8n",
+    "source": "https://n8n.io/integrations/dropbox/",
+    "iconSource": "Simple Icons 16.31.0"
+  },
+  {
+    "id": "calendly",
+    "name": "Calendly",
+    "via": "api",
+    "source": "https://n8n.io/integrations/calendly/",
+    "iconSource": "Simple Icons 16.31.0"
+  }
+]

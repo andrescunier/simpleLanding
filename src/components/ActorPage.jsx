@@ -59,14 +59,14 @@ function ChatExample({ actor, labels }) {
 }
 
 export default function ActorPage({ actor }) {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const labels = t.actors.page
   const page = actor.page
-  const others = t.actors.list.filter((a) => a.id !== actor.id)
+  const others = t.actors.list.filter((a) => a.id !== actor.id).sort((a,b) => Number(b.lane === actor.lane) - Number(a.lane === actor.lane)).slice(0, 3)
   const pill = LANE_PILL[actor.lane] || LANE_PILL.ops
 
   return (
-    <div className="bg-white">
+    <div className="actor-detail-v3 bg-white">
       <section className="relative overflow-hidden bg-[var(--ink)] text-white pt-10 pb-16 md:pt-14 md:pb-24">
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.5]"
@@ -98,6 +98,14 @@ export default function ActorPage({ actor }) {
             <span aria-hidden="true">/</span>
             <span className="text-white">{page.hi}</span>
           </nav>
+
+          <aside className="mb-8 rounded-2xl border border-white/15 bg-white/[0.06] p-4 sm:p-5" aria-labelledby="actor-scope-title">
+            <h2 id="actor-scope-title" className="m-0 mb-2 text-sm font-semibold text-white">{labels.scopeTitle}</h2>
+            <p className="m-0 text-sm leading-relaxed text-white/80">{labels.scopeNote}</p>
+            <a href="/#modulos" className="mt-3 inline-flex text-sm font-semibold text-[var(--voltage)] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+              {labels.scopeLink} →
+            </a>
+          </aside>
 
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-12 lg:gap-16 items-center">
             <Reveal stagger={80} fade={false} className="flex flex-col sm:flex-row gap-7 sm:gap-8 items-start">
@@ -198,6 +206,7 @@ export default function ActorPage({ actor }) {
       <section className="py-20 md:py-24 border-b border-black/[0.05]">
         <div className="max-w-[1180px] mx-auto px-4 sm:px-6">
           <h2 className="text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-[-0.03em] text-[#10131a] m-0 mb-8">{labels.othersTitle}</h2>
+          <a href="/staff" className="text-link-v2 mb-6">{lang === 'es' ? 'Explorar todo el staff' : 'Explore the full staff'} →</a>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {others.map((a) => (
               <a

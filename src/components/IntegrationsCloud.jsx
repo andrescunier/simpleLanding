@@ -1,20 +1,10 @@
 import { useLang } from '../i18n'
+import { businessModules } from '../businessModules'
 import Reveal from './ui/Reveal'
-
-const ES_TOOLS = [
-  'ERP', 'CRM', 'WhatsApp', 'Ecommerce', 'Pasarela', 'BI', 'Marketplace', 'WMS',
-  'Tango', 'Xubio', 'HubSpot', 'Mercado Libre', 'Shopify', 'Tiendanube', 'Meta Ads', 'Google Sheets',
-]
-
-const EN_TOOLS = [
-  'ERP', 'CRM', 'WhatsApp', 'Ecommerce', 'Gateway', 'BI', 'Marketplace', 'WMS',
-  'Tango', 'Xubio', 'HubSpot', 'Mercado Libre', 'Shopify', 'Tiendanube', 'Meta Ads', 'Google Sheets',
-]
 
 export default function IntegrationsCloud() {
   const { lang } = useLang()
   const isEs = lang === 'es'
-  const tools = isEs ? ES_TOOLS : EN_TOOLS
   const copy = isEs
     ? {
         eyebrow: 'Integraciones',
@@ -42,17 +32,8 @@ export default function IntegrationsCloud() {
           </p>
         </Reveal>
 
-        <Reveal stagger={35} className="flex flex-wrap justify-center gap-2.5">
-          {tools.map((tool) => (
-            <span
-              key={tool}
-              className="inline-flex items-center gap-2 rounded-full border border-black/[0.08] bg-white px-4 py-2 text-xs font-semibold text-[var(--ink)]"
-            >
-              <span className="inline-block h-2 w-2 rounded-[2px] bg-[var(--ink)]" aria-hidden="true" />
-              {tool}
-            </span>
-          ))}
-        </Reveal>
+        <a className="text-link-v2" href="/#integraciones">{isEs ? 'Explorar ecommerce, pagos, CRM y datos' : 'Explore ecommerce, payments, CRM and data'} ↗</a>
+        <p className="mt-5"><a className="text-link-v2" href="/#modulos">{isEs ? `Ver los ${businessModules.length} módulos y sus recorridos` : `See all ${businessModules.length} modules and workflows`} ↗</a></p>
       </div>
     </section>
   )

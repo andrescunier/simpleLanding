@@ -1,51 +1,12 @@
 import { useLang } from '../i18n'
-import Eyebrow from './ui/Eyebrow'
-import Button from './ui/Button'
-import Reveal from './ui/Reveal'
-import StaffCard from './StaffCard'
-
+import { demoContent } from '../demo/content'
+import Portrait from './Portrait'
 export default function HomeStaffPreview() {
-  const { t } = useLang()
-  const { staff } = t.home
-  const featured = staff.featured
-    .map((id) => t.actors.list.find((a) => a.id === id))
-    .filter(Boolean)
-
-  return (
-    <section className="relative overflow-hidden bg-white py-14 md:py-20 border-b border-black/[0.05]">
-      <div className="relative z-[1] max-w-[1180px] mx-auto px-4 sm:px-6 min-w-0">
-        <Reveal className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-[48ch]">
-            <Eyebrow className="!mb-3">{staff.eyebrow}</Eyebrow>
-            <h2
-              className="text-[clamp(1.75rem,3.8vw,2.6rem)] font-semibold tracking-[-0.035em] m-0 mb-2 text-[var(--ink)]"
-              style={{ fontFamily: 'var(--font-display)' }}
-            >
-              {staff.title}
-            </h2>
-            <p className="m-0 text-base leading-relaxed text-[#5b6370] sm:text-lg">{staff.subtitle}</p>
-          </div>
-          <Button href="/staff" variant="secondary" className="shrink-0 self-start md:self-auto">
-            {staff.cta}
-          </Button>
-        </Reveal>
-
-        <div className="-mx-4 px-4 sm:mx-0 sm:px-0 mt-8">
-          <Reveal
-            stagger={70}
-            className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:pb-0"
-          >
-            {featured.map((actor) => (
-              <StaffCard
-                key={actor.id}
-                actor={actor}
-                cta={staff.hireCta.replace('{name}', actor.name.split(' · ')[0])}
-                className="w-[74%] xs:w-[60%] sm:w-[44%] md:w-[34%] shrink-0 snap-start lg:w-auto"
-              />
-            ))}
-          </Reveal>
-        </div>
-      </div>
-    </section>
-  )
+  const { t, lang } = useLang()
+  const c = demoContent[lang].staff
+  const featured = t.home.staff.featured.map(id => t.actors.list.find(actor => actor.id === id)).filter(Boolean)
+  return <section className="staff-v2 section-v2"><div className="page-shell">
+    <div className="staff-heading-v2"><div className="section-heading-v2"><p className="eyebrow-v2">{c.eyebrow}</p><h2>{c.title}</h2><p>{c.body}</p></div><a className="text-link-v2" href="/staff">{c.more} ↗</a></div>
+    <div className="staff-grid-v2">{featured.map(actor => <a href={`/actor/${actor.id}`} key={actor.id} className="staff-card-v2"><div className="staff-person-v2"><Portrait actor={actor} size={96} decorative /><div><h3>{actor.name.split(' · ')[0]}</h3><span>{c.role} ↗</span></div></div><p>{c.tasks[actor.id]}</p></a>)}</div>
+  </div></section>
 }

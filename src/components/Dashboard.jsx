@@ -1,11 +1,10 @@
 import { motion } from 'framer-motion'
 import { useLang } from '../i18n'
 import SectionHeader from './ui/SectionHeader'
-import PreviewScreenshot from './PreviewScreenshot'
+import Button from './ui/Button'
 
 export default function Dashboard() {
-  const { t } = useLang()
-  const shot = t.hero.preview.screenshots.dashboard
+  const { t, lang } = useLang()
 
   return (
     <section id="dashboard" className="relative overflow-hidden py-20 md:py-28 bg-white">
@@ -32,15 +31,12 @@ export default function Dashboard() {
           transition={{ duration: 0.5, delay: 0.08 }}
           className="min-w-0"
         >
-          <PreviewScreenshot
-            src="/preview-dashboard.png"
-            alt={shot.alt}
-            label={t.hero.preview.labels.dashboard}
-            badge={t.hero.preview.badges.live}
-            dark
-            url={shot.url}
-            fullHeight
-          />
+          <a href="https://dash.cumar.com.ar/" target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-[20px] border border-[#cedacc] bg-white shadow-[0_24px_70px_-40px_#17392b70]">
+            <img src="/fronts/dash.jpg" alt={lang === 'es' ? 'SimpleDash, el tablero con el resumen del negocio' : 'SimpleDash, the business summary board'} className="block w-full h-auto" />
+          </a>
+          <div className="mt-6 flex justify-center">
+            <Button href="https://dash.cumar.com.ar/" variant="secondary">{t.dashboard.cta}</Button>
+          </div>
         </motion.div>
 
         <div className="flex flex-wrap justify-center gap-2 mt-8">
