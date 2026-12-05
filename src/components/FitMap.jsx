@@ -3,8 +3,8 @@ import { useLang } from '../i18n'
 const copy = {
   es: {
     eyebrow: 'La idea',
-    title: 'Conectá tu ecosistema con todos los medios de América.',
-    body: 'Coordiná tus operaciones desde ahí: stock, cobros, reservas y el análisis en vivo. Un negocio o varios.',
+    title: 'Ese margen sale de tus sistemas y de tus canales.',
+    body: 'Simple junta las ventas y los costos en el medio.',
     ecosystem: 'Tu ecosistema',
     ecosystemNote: 'Lo que ya usás',
     systems: ['ERP', 'Tienda', 'Hotel', 'CRM'],
@@ -21,8 +21,8 @@ const copy = {
   },
   en: {
     eyebrow: 'The idea',
-    title: 'Connect your ecosystem with every channel in the Americas.',
-    body: 'Coordinate your operations from there: stock, collections, bookings and live analysis. One business or several.',
+    title: 'That margin comes from your systems and your channels.',
+    body: 'Simple brings sales and costs together in the middle.',
     ecosystem: 'Your ecosystem',
     ecosystemNote: 'What you already use',
     systems: ['ERP', 'Store', 'Hotel', 'CRM'],

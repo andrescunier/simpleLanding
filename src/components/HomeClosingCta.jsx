@@ -7,7 +7,7 @@ export default function HomeClosingCta() {
   const { closing } = t.home
 
   return (
-    <section className="relative overflow-hidden bg-[var(--ink)] py-16 md:py-20 text-white">
+    <section id="cierre" className="relative overflow-hidden bg-[var(--ink)] py-16 md:py-20 text-white">
       {/* ● ■ ▲ estructurales, sin blur */}
       <div
         className="pointer-events-none absolute -left-10 top-1/2 hidden h-56 w-56 -translate-y-1/2 rounded-full border border-[var(--voltage)]/25 lg:block"

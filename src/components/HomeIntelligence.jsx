@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useLang } from '../i18n'
 import { useDemo } from '../demo/DemoContext'
 import { decisionExamples } from '../decisionExamples'
-import { businessModules } from '../businessModules'
 
 export default function HomeIntelligence() {
   const { lang } = useLang()
@@ -16,8 +15,8 @@ export default function HomeIntelligence() {
     <div className="page-shell">
       <div className="section-heading-v2 intelligence-heading">
         <p className="eyebrow-v2">{es ? 'IA aplicada a las decisiones' : 'AI applied to decisions'}</p>
-        <h2 id="intelligence-title">{es ? 'No solo hacer tareas. Entender qué conviene hacer.' : 'Beyond doing tasks. Understand what to do next.'}</h2>
-        <p>{es ? 'Conectá la operación con el análisis: comparar canales, detectar oportunidades, ordenar prioridades y preparar sugerencias con fundamento. Vos definís el objetivo y aprobás la acción.' : 'Connect operations with analysis: compare channels, identify opportunities, set priorities and prepare evidence-based suggestions. You define the goal and approve the action.'}</p>
+        <h2 id="intelligence-title">{es ? 'Con el margen a la vista, ¿qué conviene hacer?' : 'With the margin in view, what should you do?'}</h2>
+        <p>{es ? 'Una pregunta, la evidencia y el paso siguiente. Vos definís el objetivo y aprobás la acción.' : 'One question, the evidence and the next step. You set the goal and approve the action.'}</p>
       </div>
       <div className="decision-options" role="group" aria-label={es ? 'Preguntas de negocio' : 'Business questions'}>
         {decisionExamples.map((item, i) => <button key={item.id} aria-pressed={selected === item.id} aria-controls="decision-example" onClick={() => setSelected(item.id)}><span aria-hidden="true">0{i + 1}</span>{item[lang].label}</button>)}
@@ -43,7 +42,6 @@ export default function HomeIntelligence() {
         </div>
         <div className="decision-footer"><p>{copy.scope}</p><a href="/contacto" onClick={() => setSelection(s => ({ ...s, moduleId: example.moduleId }))}>{es ? 'Diseñar este análisis para mi negocio' : 'Design this analysis for my business'} <span aria-hidden="true">↗</span></a></div>
       </article>
-      <p className="decision-bridge">{es ? `La inteligencia necesita contexto: ventas y CRM, compras y stock, caja y cobranzas, créditos y préstamos, reservas, campañas y reportes. Abajo podés explorar los ${businessModules.length} módulos y su alcance.` : `Intelligence needs context: sales and CRM, purchasing and inventory, cash and collections, credit and loans, bookings, campaigns and reports. Explore all ${businessModules.length} modules and their scope below.`} <a href="#modulos">{es ? 'Ver el mapa completo' : 'See the full map'} ↓</a></p>
     </div>
   </section>
 }
