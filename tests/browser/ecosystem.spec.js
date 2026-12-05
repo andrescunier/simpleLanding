@@ -89,8 +89,8 @@ test('ecosystem copy and page titles stay consistent across language and legal n
   for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
     await expect(page.locator(selector)).toHaveAttribute('content', siteMetadata.es.title)
   }
-  await expect(page.locator('.hero-body-v2')).toContainText('ecommerce, pagos, conversaciones, datos, ERP y CRM')
-  await expect(page.locator('#integraciones h2')).toHaveText('Todo tu ecosistema. Una operación centralizada.')
+  await expect(page.locator('.hero-body-v2')).toContainText('agentes y tu equipo al mando')
+  await expect(page.locator('#integraciones h2')).toHaveText('Las herramientas, por nombre.')
   await page.locator('footer a[href="/privacidad"]').click()
   await expect(page).toHaveTitle(`Política de privacidad · ${siteMetadata.es.title}`)
   await page.locator('footer a[href="/plataforma"]').click()
@@ -99,6 +99,6 @@ test('ecosystem copy and page titles stay consistent across language and legal n
   await expect(page).toHaveTitle(siteMetadata.en.title)
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content',siteMetadata.en.description)
   await page.locator('header a[href="/"]').click()
-  await expect(page.locator('.hero-body-v2')).toContainText('ecommerce, payments, conversations, data, ERP and CRM')
+  await expect(page.locator('.hero-body-v2')).toContainText('your team in charge')
   await expect(page).toHaveTitle(siteMetadata.en.title)
 })

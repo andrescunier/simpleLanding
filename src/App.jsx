@@ -7,6 +7,7 @@ import { DemoProvider, DemoLauncher } from './demo/DemoContext'
 import HomeStaffPreview from './components/HomeStaffPreview'
 import HomeFaq from './components/HomeFaq'
 import HomeClosingCta from './components/HomeClosingCta'
+import HomeRail from './components/HomeRail'
 import HomeShowcase from './components/HomeShowcase'
 import HomeIntelligence from './components/HomeIntelligence'
 import OperationVisual from './components/OperationVisual'
@@ -100,10 +101,10 @@ function HomePage() {
       <FitMap />
       <HomeIntelligence />
       <HomeShowcase />
+      <HomeStaffPreview />
+      <OperationsScale />
       <BusinessModuleExplorer />
       <IntegrationExplorer />
-      <OperationsScale />
-      <HomeStaffPreview />
       <HomeFaq />
       <HomeClosingCta />
     </>
@@ -317,6 +318,7 @@ function Router() {
     <>
       <a className="skip-content" href="#main-content">{isEs ? 'Saltar al contenido' : 'Skip to content'}</a>
       <Header />
+      {path === '/' && <HomeRail />}
       <main id="main-content" tabIndex={-1} className="relative min-w-0 overflow-x-hidden">
         <div className="relative z-[1]">
           <Suspense fallback={<div className="min-h-[60vh]" aria-hidden="true" />}>{content}</Suspense>
